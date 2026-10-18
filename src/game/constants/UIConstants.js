@@ -775,6 +775,7 @@ define(['ash',
 			if (hasCosts) {
 				for (let key in costs) {
 					let name = UIConstants.getCostDisplayName(key).toLowerCase();
+					if (!name) continue;
 					let value = costs[key];
 					result += "<span class='action-cost action-cost-" + key + "'>" + name + ": <span class='action-cost-value'>" + UIConstants.getDisplayValue(value) + "</span><br/></span>";
 				}
