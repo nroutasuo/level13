@@ -3280,6 +3280,7 @@
 			"status_visitor_message": "There is a visitor ({characterType}) currently on level {level}."
 		},
 		"tutorial": {
+			"acquired_herbs_message": "Herbs will help keep disease at bay for awhile.",
 			"built_apothecary_message": "Built an apothecary.",
 			"built_aqueduct_message": "Built an aqueduct.",
 			"built_barracks_message": "We can now recruit soldiers to defend the camp.",

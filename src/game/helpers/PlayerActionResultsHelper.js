@@ -2850,11 +2850,14 @@ define([
 			let resMax = 10;
 			let minRandomAmoutFactor = 1/3*2;
 			let maxRandomAmountFactor  = 1/3*4;
+
+			if (name == resourceNames.herbs) resMin = 2;
 			
 			let randomAmountFactor  = MathUtils.map(randomVal, 0, 1, minRandomAmoutFactor, maxRandomAmountFactor);
 			let resultAmount = baseAmount * efficiency * randomAmountFactor;
 			resultAmount = Math.round(resultAmount);
 			resultAmount = MathUtils.clamp(resultAmount, resMin, resMax);
+
 			return resultAmount;
 		},
 

@@ -207,6 +207,12 @@ define(['ash'], function (Ash) {
 				logMessage: "ui.tutorial.produced_robot_message",
 				conditions: { featureUnlocked: { resource_robots: true }, inCamp: true, campInventory: { resource_robots: [ 1, -1 ] } }
 			},
+			TUTORIAL_ACQUIRED_HERBS: {
+				triggers: [ "feature_unlocked", "action_any", "action_enter_camp" ],
+				repeats: "NEVER",
+				logMessage: "ui.tutorial.acquired_herbs_message",
+				conditions: { inCamp: true, campInventory: { resource_herbs: [ 0.01, -1 ] } }
+			},
 			TUTORIAL_CAN_MAKE_LIGHT: {
 				triggers: [ "change_inventory" ],
 				repeats: "COOLDOWN",
