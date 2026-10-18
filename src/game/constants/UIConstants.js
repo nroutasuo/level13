@@ -690,9 +690,9 @@ define(['ash',
 		},
 
 		getItemBonusText: function (item, bonusType, bonusValue) {
-			var baseValue = item.getBaseBonus(bonusType);
+			let baseValue = item.getBaseBonus(bonusType);
 			
-			if (ItemConstants.isStaticValue(baseValue)) {
+			if (ItemConstants.isStaticValue(bonusType)) {
 				return " " + bonusValue;
 			} else if (bonusValue === 0) {
 				return "+0";
