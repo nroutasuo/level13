@@ -141,7 +141,7 @@ define([
 				ctx.drawImage(this.icons["beacon" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				return true;
 			} else if (options.showIngredientIcons && features.hasIngredients) {
-				if (features.hasKnownIngredients) {
+				if (!features.hasKnownIngredients) {
 					ctx.globalAlpha = disabledAlpha;
 				}
 				ctx.drawImage(this.icons["ingredient" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
