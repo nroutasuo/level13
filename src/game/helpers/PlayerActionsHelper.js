@@ -1961,7 +1961,7 @@ define([
 				let itemID = name.replace(costNameParts[0] + "_", "");
 				if (itemID == "broken") {
 					return itemsComponent.getCountBroken(inCamp | anyInventory);
-				} else if (itemID == "item_disassemblable") {
+				} else if (itemID == "disassemblable") {
 					return itemsComponent.getAll(inCamp | anyInventory).filter(itemVO => ItemConstants.isDisassemblable(itemVO)).length;
 				} else {
 					return itemsComponent.getCountById(itemID, inCamp | anyInventory);
