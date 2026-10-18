@@ -1608,12 +1608,13 @@ define([
 			// consolation prize: if found nothing (useful) at this point, add 1 resource every few tries
 			if (!this.isSomethingUsefulResources(results)) {
 				let excursionComponent = this.playerResourcesNodes.head.entity.get(ExcursionComponent);
-				if (excursionComponent && excursionComponent.numConsecutiveScavengeUselessSameLocation > 0) {
+				let numConsecutiveScavengeUselessSameLocation = excursionComponent.numConsecutiveScavengeUselessSameLocation;
+				if (excursionComponent && numConsecutiveScavengeUselessSameLocation > 0) {
 					let highestResources = availableResources.getResourcesWithHighestAmount();
 					if (highestResources.length > 0) {
 						let resourceName = highestResources[Math.floor(Math.random() * highestResources.length)];
 						let resourceAmount = availableResources.getResource(resourceName);
-						if (resourceAmount > WorldConstants.resourcePrevalence.RARE) {
+						if (resourceAmount > WorldConstants.resourcePrevalence.RARE || numConsecutiveScavengeUselessSameLocation > 3) {
 							results.setResource(resourceName, 1);
 						}
 					}
