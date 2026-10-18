@@ -3313,10 +3313,8 @@
         "scavenge": {
             "busy": false,
             "sector": {
-                "scavengedPercent": [
-                    -1,
-                    1
-                ]
+                "scavengedPercent": [ -1, 1 ],
+                "isRevealedToByEmpty": false
             },
             "vision": [
                 8,

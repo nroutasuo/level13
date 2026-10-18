@@ -1475,6 +1475,13 @@ define([
 							if (result) return result;
 						}
 					}
+
+					if (typeof requirements.sector.isRevealedToByEmpty !== "undefined") {
+						let requiredValue = requirements.sector.isRevealedToByEmpty;
+						let currentValue = GameGlobals.sectorHelper.isSectorRevealedToBeEmpty(sector);
+						let result = this.checkRequirementsBoolean(requiredValue, currentValue, "ui.action.disabled_reason_sector_revealed_empty");
+						if (result) return result;
+					}
 				}
 
 				if (requirements.district) {

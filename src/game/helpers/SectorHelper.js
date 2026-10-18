@@ -266,6 +266,18 @@ define([
 			}
 			return false;
 		},
+
+		isSectorRevealedToBeEmpty: function (sector, scavengedPercent) {
+			if (scavengedPercent === undefined) {
+				let sectorStatus = sector.get(SectorStatusComponent);
+				scavengedPercent = sectorStatus.getScavengedPercent();
+			}
+			let sectorFeatures = sector.get(SectorFeaturesComponent);
+			let sectorResources = sectorFeatures.resourcesScavengable;
+			let sectorItems = sectorFeatures.itemsScavengeable;		
+			let warningThresholdNoScavengeResources = ExplorationConstants.THRESHOLD_SCAVENGED_PERCENT_REVEAL_NO_RESOURCES;
+			return sectorResources.getTotal() <= 0 && sectorItems.length <= 0 && scavengedPercent >= warningThresholdNoScavengeResources;
+		},
 		
 		getHazardDisabledReason: function (featuresComponent, statusComponent, itemsComponent) {
 			if (GameConstants.cheatModeHazards) return null;
