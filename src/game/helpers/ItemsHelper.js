@@ -314,9 +314,13 @@ define([
 					usableIngredients.push(definition);
 				}
 			}
-			if (usableIngredients.length == 0) return this.getUsableIngredient();
-			let i = usableIngredients.length * rand;
-			return usableIngredients[parseInt(i)];
+			if (usableIngredients.length == 0) {
+				log.w("no usable ingredients found", this);
+				return this.getUsableIngredient();
+			}
+
+			let i = Math.floor(usableIngredients.length * rand);
+			return usableIngredients[i];
 		},
 		
 		isUsableIngredient: function (item, campOrdinal) {
