@@ -165,6 +165,15 @@ function (Ash, PlayerActionConstants, ItemConstants, UpgradeConstants, BagConsta
 			if (value > 0) {
 				value = Math.max(value, TradeConstants.VALUE_INGREDIENTS);
 			}
+
+			if (item.wear > 0) {
+				let wearPercent = ItemConstants.getWearPercentage(item);
+				let wearModifier = 1;
+				if (wearPercent > 50) wearModifier = 0.5;
+				if (wearPercent > 75) wearModifier = 0.25;
+				if (wearPercent > 90) wearModifier = 0;
+				value = value * wearModifier;
+			}
 			
 			if (isTrader)
 				value = value + value * TradeConstants.VALUE_MARKUP_INCOMING_CARAVANS;
