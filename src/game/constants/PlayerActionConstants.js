@@ -275,13 +275,6 @@ function (Ash, PlayerActionData, ObjectUtils, GameConstants, ImprovementConstant
 					return action;
 				return action.substring(0, action.lastIndexOf("_"));
 			}
-
-			if (parts.length > 1) {
-				let postfix = parts[parts.length - 1];
-				if (/^\d+$/.test(postfix)) {
-					return parts.slice(0, -1).join("_");
-				}
-			}
 			
 			return action;
 		},
