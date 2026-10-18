@@ -2747,6 +2747,8 @@
 			"clear_toll_gate_completed_message": "Paid for passage.",
 			"clear_waste_completed_message": "Cleared the waste. The area is now safe to pass through.",
 			"clear_waste_failed_message": "Tried to clear the waste.",
+			"clear_waste_r_completed_message": "Waste cleared.",
+			"clear_waste_t_completed_message": "Waste cleared.",
 			"generic_defeated_addendum": "Got attacked and lost the fight.",
 			"generic_fled_addendum": "Got attacked and fled.",
 			"recruit_explorer_completed_message": "Recruited a new explorer.",

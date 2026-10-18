@@ -1755,10 +1755,12 @@ define(['ash',
 
 			let isSuccess = result == PlayerActionConstants.OUT_ACTION_RESULT_SUCCESS;
 
+			let baseActionID = PlayerActionConstants.getBaseActionID(action);
+
 			// base: custom or default based on success / failure
 			if (!baseMessageKey) {
-				let defaultFailedKey = "ui.actions." + action + "_failed_message";
-				let defaultSuccessKey = "ui.actions." + action + "_completed_message";
+				let defaultFailedKey = "ui.actions." + baseActionID + "_failed_message";
+				let defaultSuccessKey = "ui.actions." + baseActionID + "_completed_message";
 
 				if (isSuccess || !Text.hasKey(defaultFailedKey)) baseMessageKey = defaultSuccessKey;
 				else baseMessageKey = defaultFailedKey;
