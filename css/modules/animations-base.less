@@ -1,0 +1,44 @@
+@duration-ui-feedback: 800ms;
+
+.ui-animate-highlight {
+	animation: ui-animate-highlight @duration-ui-feedback ease-out;
+}
+
+@keyframes ui-animate-highlight {
+	0% {
+		background-color: transparent;
+	}
+	20% {
+		background-color: var(--color-bg-highlight, transparent);
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+.ui-animate-reveal {
+	animation: ui-animate-reveal 300ms ease-out 100ms both;
+}
+
+.ui-animate-reveal-pending {
+	opacity: 0;
+}
+
+@keyframes ui-animate-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}

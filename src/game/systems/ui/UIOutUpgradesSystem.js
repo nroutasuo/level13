@@ -8,7 +8,8 @@ define([
 	'game/constants/UpgradeConstants',
 	'game/constants/TextConstants',
 	'game/nodes/tribe/TribeUpgradesNode',
-], function (Ash, Text, GameGlobals, GlobalSignals, GameConstants, UIConstants, UpgradeConstants, TextConstants, TribeUpgradesNode) {
+	'utils/UIAnimations',
+], function (Ash, Text, GameGlobals, GlobalSignals, GameConstants, UIConstants, UpgradeConstants, TextConstants, TribeUpgradesNode, UIAnimations) {
 	
 	let UIOutUpgradesSystem = Ash.System.extend({
 
@@ -225,10 +226,24 @@ define([
 			if (isActive) this.refresh();
 		},
 		
-		onBlueprintsChanged: function () {
-			var isActive = GameGlobals.gameState.uiStatus.currentTab === GameGlobals.uiFunctions.elementIDs.tabs.upgrades;
-			if (isActive) this.refresh();
-			else this.updateUpgradeCounts(false);
+		onBlueprintsChanged: function (upgradeID) {
+			let isActive = GameGlobals.gameState.uiStatus.currentTab === GameGlobals.uiFunctions.elementIDs.tabs.upgrades;
+			if (isActive) {
+				this.refresh();
+				
+				if (upgradeID) {
+					let $row = this.getBlueprintUpgradeRow(upgradeID);
+					UIAnimations.animateElement($row, UIAnimations.HIGHLIGHT_ANIMATION_CLASS);
+				}
+			} else {
+				this.updateUpgradeCounts(false);
+			}
+		},
+
+		getBlueprintUpgradeRow: function (upgradeID) {
+			return $("#blueprints-list tr[data-upgrade-id], #upgrades-list tr[data-upgrade-id]").filter(function () {
+				return $(this).attr("data-upgrade-id") === upgradeID;
+			});
 		},
 		
 		getUpgradeTR: function (upgradeDefinition, status) {

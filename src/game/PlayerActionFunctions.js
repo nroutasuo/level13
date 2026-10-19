@@ -70,7 +70,8 @@ define(['ash',
 	'game/systems/FaintingSystem',
 	'text/Text',
 	'utils/MathUtils',
-	'utils/StringUtils'
+	'utils/StringUtils',
+	'utils/UIAnimations'
 ], function (Ash, ExceptionHandler, GameGlobals, GlobalSignals,
 	GameConstants, CampConstants, DialogueConstants, ExplorationConstants, ExplorerConstants, LogConstants, ImprovementConstants, PositionConstants, MovementConstants, PlayerActionConstants, PlayerStatConstants, ItemConstants, PerkConstants, FightConstants, StoryConstants, TradeConstants, TribeConstants, UIConstants, UpgradeConstants, TextConstants,
 	CharacterVO, PositionVO, LocaleVO, ResultVO,
@@ -83,7 +84,7 @@ define(['ash',
 	PassagesComponent, OutgoingCaravansComponent, CampEventTimersComponent, RefugeesComponent, VisitorComponent, TraderComponent, LevelStatusComponent,
 	SequenceHelper,
 	UIOutHeaderSystem, UIOutTabBarSystem, UIOutLevelSystem, FaintingSystem,
-	Text, MathUtils, StringUtils
+	Text, MathUtils, StringUtils, UIAnimations
 ) {
 	var PlayerActionFunctions = Ash.System.extend({
 
@@ -3197,12 +3198,12 @@ define(['ash',
 
 		createBlueprint: function (upgradeID) {
 			this.tribeUpgradesNodes.head.upgrades.createBlueprint(upgradeID);
-			GlobalSignals.blueprintsChangedSignal.dispatch();
+			GlobalSignals.blueprintsChangedSignal.dispatch(upgradeID);
 		},
 
 		unlockUpgrade: function (upgradeID) {
 			this.tribeUpgradesNodes.head.upgrades.useBlueprint(upgradeID);
-			GlobalSignals.blueprintsChangedSignal.dispatch();
+			GlobalSignals.blueprintsChangedSignal.dispatch(upgradeID);
 		},
 
 		buyUpgrade: function (upgradeID, automatic) {
@@ -3221,7 +3222,7 @@ define(['ash',
 			let title = "ui.upgrades.upgrade_bought_popup_title";
 			let upgradeName = TextConstants.getUpgradeDisplayName(upgradeID);
 			let message = "<p>You've researched <span class='hl-functionality'>" + upgradeName + "</span>.</p>";
-			message += "<p class='p-meta'>" + GameGlobals.upgradeEffectsHelper.getEffectDescription(upgradeID, true) + "</p>";
+			message += "<p class='p-meta upgrade-effects-reveal " + UIAnimations.REVEAL_PENDING_CLASS + "'>" + GameGlobals.upgradeEffectsHelper.getEffectDescription(upgradeID, true) + "</p>";
 			
 			if (unlockedResearchIDs.length > 0) {
 				let unlockedResearchNames = unlockedResearchIDs
@@ -3235,7 +3236,11 @@ define(['ash',
 			let hints = GameGlobals.upgradeEffectsHelper.getEffectHints(upgradeID);
 			if (hints && hints.length > 0) message += "<p class='p-meta'>" + hints + "</p>";
 			
-			GameGlobals.uiFunctions.showInfoPopup(title, message, "Continue", null, null, true, false);
+			GameGlobals.uiFunctions.showInfoPopup(title, message, "Continue", null, null, true, false, function () {
+				let $effect = $("#common-popup .upgrade-effects-reveal");
+				$effect.removeClass(UIAnimations.REVEAL_PENDING_CLASS);
+				UIAnimations.animateElement($effect, UIAnimations.REVEAL_ANIMATION_CLASS);
+			});
 			
 			let unlockedGeneralActions = GameGlobals.upgradeEffectsHelper.getUnlockedFeatures(upgradeID);
 			this.unlockFeatures(unlockedGeneralActions);

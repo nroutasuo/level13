@@ -9,6 +9,7 @@
 @import "modules/input-base";
 @import "modules/layout-base";
 @import "modules/loader-base";
+@import "modules/animations-base";
 @import "modules/vision-base";
 
 // GLOBAL SETTINGS
@@ -52,6 +53,7 @@ body.sunlit {
 // MODULES USING THEMES
 
 .color-theme(@theme) {
+	--color-bg-highlight: @color-bg-highlight;
 	@import "modules/buttons-themed";
 	@import "modules/classes-themed";
 	@import "modules/elements-common-themed";

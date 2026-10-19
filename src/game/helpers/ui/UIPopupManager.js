@@ -35,6 +35,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 		// - forceShowInventoryManagement (bool) - default false
 		// - hideInventoryManagement (bool) - default false
 		// - setupCallback - callback to set up the popup before it's actually shown
+		// - onShownCallback - callback after the popup is visible
 		showPopup: function (title, msg, okButtonLabel, cancelButtonLabel, resultVO, okCallback, cancelCallback, options) {
 			options = options || {};
 			let isMeta = options.isMeta || false;
@@ -160,6 +161,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 				GameGlobals.uiFunctions.slideToggleIf($popup, null, true, slideTime, slideTime, () => {
 					log.i("showed popup", "ui");
 					popUpManager.repositionPopup($popup);
+					if (options.onShownCallback) options.onShownCallback();
 					GlobalSignals.popupShownSignal.dispatch("common-popup");
 				});
 

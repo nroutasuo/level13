@@ -1733,11 +1733,12 @@ define(['ash',
 				this.generateInfoCallouts("#" + popupID);
 			},
 
-			showInfoPopup: function (title, msg, buttonLabel, resultVO, callback, isMeta, isDismissable) {
+			showInfoPopup: function (title, msg, buttonLabel, resultVO, callback, isMeta, isDismissable, onShownCallback) {
 				if (!buttonLabel) buttonLabel = "Continue";
 				let options = {
 					isMeta: isMeta,
 					isDismissable: isDismissable,
+					onShownCallback: onShownCallback,
 				};
 				this.popupManager.showPopup(title, msg, buttonLabel, false, resultVO, callback, null, options);
 			},

@@ -2142,6 +2142,45 @@ ul#game-options-extended li {
   transition: opacity 0s;
   opacity: 0;
 }
+.ui-animate-highlight {
+  animation: ui-animate-highlight 800ms ease-out;
+}
+@keyframes ui-animate-highlight {
+  0% {
+    background-color: transparent;
+  }
+  20% {
+    background-color: var(--color-bg-highlight, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.ui-animate-reveal {
+  animation: ui-animate-reveal 300ms ease-out 100ms both;
+}
+.ui-animate-reveal-pending {
+  opacity: 0;
+}
+@keyframes ui-animate-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
 img,
 p,
 span,
@@ -2508,6 +2547,7 @@ canvas {
 body.dark {
   background: #202220;
   color: #fdfdfd;
+  --color-bg-highlight: rgba(253, 253, 253, 0.12);
   /* WEBKIT BROWSERS */
 }
 body.dark button {
@@ -3289,6 +3329,7 @@ body.dark div ::-webkit-resizer:hover {
 body.dusky {
   background: #7c7c7c;
   color: #202220;
+  --color-bg-highlight: rgba(32, 34, 32, 0.12);
   /* WEBKIT BROWSERS */
 }
 body.dusky button {
@@ -4070,6 +4111,7 @@ body.dusky div ::-webkit-resizer:hover {
 body.sunlit {
   background: #fbfbfb;
   color: #202220;
+  --color-bg-highlight: rgba(32, 34, 32, 0.12);
   /* WEBKIT BROWSERS */
 }
 body.sunlit button {
