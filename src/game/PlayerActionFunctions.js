@@ -2204,6 +2204,10 @@ define(['ash',
 			let action = "fight_gang_" + direction;
 			let messages = { addToLog: false };
 
+			if (sectorStatus.currentCharacters.length > 0) {
+				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_npc_addedum");
+			}
+			
 			let successCallback = function () {
 				GameGlobals.playerActionFunctions.engine.getSystem(UIOutLevelSystem).rebuildVis();
 			}
