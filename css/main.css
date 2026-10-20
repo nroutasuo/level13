@@ -657,14 +657,18 @@ div.popup-meta {
   width: 10px;
   height: 10px;
 }
+.info-callout .item-comparison-indicator {
+  display: inline-block;
+}
 .item-comparison-badge {
-  top: -11px;
-  right: -11px;
+  top: -9px;
+  right: -9px;
   position: absolute;
   border-width: 1px;
   border-style: solid;
   padding: 2px;
   border-radius: 6px;
+  z-index: 3;
 }
 .change-indicator {
   width: 1em;
@@ -2810,7 +2814,8 @@ body.dark .indicator-even {
 body.dark .indicator-decrease {
   background-image: url('../img/eldorado/icon-decrease-dark.png');
 }
-body.dark .item-comparison-badge .indicator-decrease {
+body.dark .item-comparison-badge .indicator-decrease,
+body.dark .item-slot .indicator-decrease {
   opacity: 0.25;
 }
 body.dark .indicator-increase {
@@ -3592,7 +3597,8 @@ body.dusky .indicator-even {
 body.dusky .indicator-decrease {
   background-image: url('../img/eldorado/icon-decrease.png');
 }
-body.dusky .item-comparison-badge .indicator-decrease {
+body.dusky .item-comparison-badge .indicator-decrease,
+body.dusky .item-slot .indicator-decrease {
   opacity: 0.25;
 }
 body.dusky .indicator-increase {
@@ -4374,7 +4380,8 @@ body.sunlit .indicator-even {
 body.sunlit .indicator-decrease {
   background-image: url('../img/eldorado/icon-decrease.png');
 }
-body.sunlit .item-comparison-badge .indicator-decrease {
+body.sunlit .item-comparison-badge .indicator-decrease,
+body.sunlit .item-slot .indicator-decrease {
   opacity: 0.25;
 }
 body.sunlit .indicator-increase {

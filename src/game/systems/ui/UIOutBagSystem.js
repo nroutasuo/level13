@@ -311,8 +311,9 @@ define([
 		updateUseItems: function () {
 			let items = this.getAvailableItems();
 
-			items = items.sort(UIConstants.sortItemsByType);
 			items = items.filter(item => this.isUsable(item));
+			items = items.sort(UIConstants.sortItemsByID);
+			items = items.sort(UIConstants.sortItemsByType);
 
 			let itemsByBaseID = {};
 
@@ -549,7 +550,9 @@ define([
 			let canRepair = this.isRepairable(itemVO);
 			let options = { canEquip: false, isEquipped: true, canUnequip: true, canUse: false, canRepair: canRepair };
 			let itemName = ItemConstants.getItemDisplayName(itemVO);
-			$(slot).children(".item-slot-image").html(itemVO ? UIConstants.getItemDiv(itemsComponent, itemVO, null, UIConstants.getItemCallout(itemVO, false, true, options, "switch-bag"), true) : "");
+
+			let itemCallout = UIConstants.getItemCallout(itemVO, false, true, options, "switch-bag");
+			$(slot).children(".item-slot-image").html(itemVO ? UIConstants.getItemDiv(itemsComponent, itemVO, null, itemCallout, true) : "");
 			$(slot).children(".item-slot-name").html(itemVO ? itemName.toLowerCase() : "");
 
 			GameGlobals.uiFunctions.toggle($(slot).children(".item-slot-type-empty"), itemVO === null);

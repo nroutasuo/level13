@@ -193,7 +193,11 @@ define(['ash',
 		
 		getItemSlot: function (itemsComponent, item, count, isLost, simple, showBagOptions, bagOptions, tab) {
 			let itemCategory = ItemConstants.getItemCategory(item);
-			let itemDev = this.getItemDiv(itemsComponent, item, count, this.getItemCallout(item, false, showBagOptions, bagOptions, tab));
+			let comparisonItems = itemsComponent.getEquipped(item.type);
+			let comparisonItem = comparisonItems?.length > 0 ? comparisonItems[0] : null;
+
+			let callout = this.getItemCallout(item, false, showBagOptions, bagOptions, tab, comparisonItem);
+			let itemDev = this.getItemDiv(itemsComponent, item, count, callout);
 			let imageDiv = "<div class='item-slot-image'>"+ itemDev + "</div>";
 			let liclasses = "item-slot item-slot-small lvl13-box-1 ";
 			if (simple) liclasses += "item-slot-simple";
@@ -212,31 +216,48 @@ define(['ash',
 			GameGlobals.uiFunctions.toggle($slot, count > 0);
 		},
 
-		getItemCallout: function (item, smallCallout, showBagOptions, bagOptions, tab) {
+		getItemCallout: function (item, smallCallout, showBagOptions, bagOptions, tab, comparisonItem) {
 			if (!item) return "";
-			var detail = " (" + this.getItemBonusDescription(item, false) + ")";
-			if (detail.length < 5) detail = "";
-			var weight = BagConstants.getItemCapacity(item);
+
+			let weight = BagConstants.getItemCapacity(item);
 			let itemName = ItemConstants.getItemDisplayName(item);
-			var itemCalloutContent = "<b>" + itemName + "</b><br/>Type: " + ItemConstants.getItemTypeDisplayName(item.type, false) + " " + detail;
-			itemCalloutContent += "</br>Weight: " + weight;
+
+			let result = "";
+			
+			// - name
+			result += "<b>" + itemName + "</b><br/>";
+			
+			// - type and bonus description
+			let detail = " (" + this.getItemBonusDescription(item, false, comparisonItem, comparisonItem) + ")";
+			if (detail.length < 5) detail = "";
+			result += "Type: " + ItemConstants.getItemTypeDisplayName(item.type, false) + " " + detail;
+
+			// - weight
+			result += "</br>Weight: " + weight;
+
+			// - quality
 			if (ItemConstants.hasItemTypeQualityLevels(item.type)) {
 				let quality = ItemConstants.getItemQuality(item);
-				itemCalloutContent += "</br>Quality: " + ItemConstants.getQualityDisplayName(quality);
+				result += "</br>Quality: " + ItemConstants.getQualityDisplayName(quality);
 			}
 			
+			// - status
 			if (item.equippable && !item.broken) {
 				let wearPercent = ItemConstants.getWearPercentage(item);
 				let wearColor = wearPercent > 80 ? "warning" : "";
-				itemCalloutContent += "</br>Wear: <span class='" + wearColor + "'>" + wearPercent + "%</span>";
+				result += "</br>Wear: <span class='" + wearColor + "'>" + wearPercent + "%</span>";
 			}
 
-			if (item.broken) itemCalloutContent += "<br><span class='warning'>Broken</span>";
+			if (item.broken) result += "<br><span class='warning'>Broken</span>";
 
-			itemCalloutContent += "</br>" + ItemConstants.getItemDescription(item);
-			if (smallCallout) itemCalloutContent = itemName + (detail.length > 0 ? " " + detail : "");
+			// - description
+			result += "</br>" + ItemConstants.getItemDescription(item);
+
+			// - small callout override
+			if (smallCallout) result = itemName + (detail.length > 0 ? " " + detail : "");
 			
-			var makeButton = function (action, name) {
+			// - options
+			let makeButton = function (action, name) {
 				if (!tab) {
 					 return "<button class='action btn-narrow' action='" + action + "'>" + name + "</button>";
 				} else {
@@ -271,31 +292,10 @@ define(['ash',
 				}
 
 				options += "</div>";
-				itemCalloutContent += options;
+				result += options;
 			}
 
-			return itemCalloutContent;
-		},
-
-		getItemList: function (items) {
-			var html = "";
-			var itemsCounted = {};
-			var itemsById = {};
-			for (let i = 0; i < items.length; i++) {
-				if (typeof itemsCounted[items[i].id] === 'undefined') {
-					itemsCounted[items[i].id] = 1;
-					itemsById[items[i].id] = items[i];
-				} else {
-					itemsCounted[items[i].id]++;
-				}
-			}
-
-			for (var key in itemsById) {
-				var item = itemsById[key];
-				var amount = itemsCounted[key];
-				html += "<li>" + this.getItemDiv(itemsComponent, item, amount, this.getItemCallout(item, true)) + "</li>";
-			}
-			return html;
+			return result;
 		},
 
 		getExplorerDivWithOptions: function (explorerVO, isRecruited, isInCamp, questTextKey, isForced) {
@@ -628,12 +628,12 @@ define(['ash',
 			return html;
 		},
 
-		getItemBonusDescription: function (item, useLineBreaks) {
+		getItemBonusDescription: function (item, useLineBreaks, showComparison, comparisonItem) {
 			let result = "";
 			if (!item) return result;
-			let defaultType = ItemConstants.getItemDefaultBonus(item);
-			for (var bonusKey in ItemConstants.itemBonusTypes) {
-				var bonusType = ItemConstants.itemBonusTypes[bonusKey];
+
+			for (let bonusKey in ItemConstants.itemBonusTypes) {
+				let bonusType = ItemConstants.itemBonusTypes[bonusKey];
 				let baseValue = ItemConstants.getDefaultBonus(item, bonusType);
 				if (baseValue <= 0) continue;
 				let currentValue = ItemConstants.getCurrentBonus(item, bonusType);
@@ -649,6 +649,12 @@ define(['ash',
 					result += this.getItemBonusText(item, bonusType, currentValue);
 					result += "</span>";
 				}
+
+				if (showComparison) {
+					let equippedValue = ItemConstants.getCurrentBonus(comparisonItem, bonusType);
+					result += " " + this.getItemBonusComparisonText(item, bonusType, currentValue, equippedValue);
+				}
+				
 				result += useLineBreaks ? "<br/>" : ", ";
 			}
 
@@ -698,7 +704,7 @@ define(['ash',
 				return "+0";
 			} else if (ItemConstants.isMultiplier(bonusType) && ItemConstants.isIncreasing(bonusType)) {
 				// increasing multiplier: fight speed
-				var val = Math.abs(Math.round((1 - bonusValue) * 100));
+				let val = Math.abs(Math.round((1 - bonusValue) * 100));
 				return bonusValue == 1 ? "+0%" : (bonusValue < 1 ? "-" + val + "%" : "+" + val + "%");
 			} else if (baseValue >= 1) {
 				return " +" + bonusValue;
@@ -709,6 +715,13 @@ define(['ash',
 			} else {
 				return " " + bonusValue;
 			}
+		},
+
+		getItemBonusComparisonText: function (itemVO, bonusType, bonusValue, currentBonusValue) {
+			let diff = bonusValue - (currentBonusValue || 0);
+			if (diff > 0) return "<div class='item-comparison-indicator indicator-increase'></div>";
+			if (diff < 0) return "<div class='item-comparison-indicator indicator-decrease'></div>"
+			return "<div class='item-comparison-indicator indicator-even'></div>";		
 		},
 
 		getPerkDetailText: function (perk, isResting) {
@@ -815,6 +828,10 @@ define(['ash',
 			if (includeSign && value < 1) result = "-" + result;
 			if (includeSign && value > 1) result = "+" + result;
 			return result;
+		},
+
+		sortItemsByID: function (a, b) {
+			return (a, b) => a.id.compare(b.id);
 		},
 
 		sortItemsByType: function (a, b) {

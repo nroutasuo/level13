@@ -2884,7 +2884,7 @@ define([
 					var item = this.getItemForCraftAction(action);
 					if (!item) return "";
 					var itemDescription = ItemConstants.getItemDescription(item);
-					return itemDescription + (item.getBaseTotalBonus() === 0 ? "" : "<hr/>" + UIConstants.getItemBonusDescription(item, true));
+					return itemDescription + (item.getBaseTotalBonus() === 0 ? "" : "<hr/>" + UIConstants.getItemBonusDescription(item, true, false));
 				case "use_item":
 				case "use_item_fight":
 					var item = this.getItemForCraftAction(action);
