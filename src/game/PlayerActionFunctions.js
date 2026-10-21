@@ -664,8 +664,6 @@ define(['ash',
 
 		getScavengeMessageTextVO: function (sector, action, result, isOptional, scavengedPercentBefore, scavengedPercentAfter) {
 			let sectorFeatures = sector.get(SectorFeaturesComponent);
-			let sectorResources = sectorFeatures.resourcesScavengable;
-			let sectorItems = sectorFeatures.itemsScavengeable;			
 			let sunlit = sectorFeatures.sunlit;
 
 			let playerMaxVision = this.playerStatsNodes.head.vision.maximum;
@@ -858,6 +856,10 @@ define(['ash',
 			if (featuresComponent.heapResource) {
 				let heapDisplayName = TextConstants.getHeapDisplayName(featuresComponent.heapResource, featuresComponent);
 				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_heap_addedum", heapDisplayName);
+			}
+
+			if (sectorStatus.currentCharacters.length > 0) {
+				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_npc_addedum");
 			}
 			
 			let successCallback = function () {
@@ -1216,11 +1218,11 @@ define(['ash',
 			if (rewardVO.isVisuallyEmpty() && localeVO.type == localeTypes.shortcut) return null;
 
 			possibleKeys.push("ui.exploration.action_rewards_generic_message_01");
-			possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_01");
-			possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_02");
-			possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_03");
-			possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_04");
-			possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_05");
+				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_01");
+				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_02");
+				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_03");
+				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_04");
+				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_05");
 
 			switch (localeVO.type) {
 				case localeTypes.bunker:
@@ -2205,10 +2207,6 @@ define(['ash',
 			let action = "fight_gang_" + direction;
 			let messages = { addToLog: false };
 
-			if (sectorStatus.currentCharacters.length > 0) {
-				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_npc_addedum");
-			}
-			
 			let successCallback = function () {
 				GameGlobals.playerActionFunctions.engine.getSystem(UIOutLevelSystem).rebuildVis();
 			}
