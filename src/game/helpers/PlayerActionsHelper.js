@@ -2130,12 +2130,13 @@ define([
 				return 1;
 			}
 
-			var sector = otherSector || this.playerLocationNodes.head.entity;
-			var baseActionID = this.getBaseActionID(action);
+			let sector = otherSector || this.playerLocationNodes.head.entity;
+			let baseActionID = this.getBaseActionID(action);
+			let actionParam = this.getActionIDParam(action);
 			modifier = modifier || 0;
 
-			var levelComponent = sector ? GameGlobals.levelHelper.getLevelEntityForSector(sector).get(LevelComponent) : null;
-			var isOutpost = levelComponent ? levelComponent.habitability < 1 : false;
+			let levelComponent = sector ? GameGlobals.levelHelper.getLevelEntityForSector(sector).get(LevelComponent) : null;
+			let isOutpost = levelComponent ? levelComponent.habitability < 1 : false;
 			let level = levelComponent.position;
 
 			if (action.indexOf("build_in") >= 0) {
@@ -2170,7 +2171,9 @@ define([
 				case "build_out_passage_up_stairs":
 				case "build_out_passage_up_elevator":
 				case "build_out_passage_up_hole":
-					let campOrdinal = GameGlobals.worldState.getCampOrdinal(level);
+					let levelOrdinal = actionParam || GameGlobals.worldState.getLevelOrdinal(level);
+                    let campOrdinal = GameGlobals.worldState.getCampOrdinalForLevelOrdinal(levelOrdinal);
+					
 					// exception_ passage up from level 13
 					if (baseActionID.indexOf("_up_") >= 0) {
 						 if (campOrdinal <= WorldConstants.CAMP_ORDINAL_GROUND) {
