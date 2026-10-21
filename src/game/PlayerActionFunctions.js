@@ -8,6 +8,7 @@ define(['ash',
 	'game/constants/DialogueConstants',
 	'game/constants/ExplorationConstants',
 	'game/constants/ExplorerConstants',
+	'game/constants/LocaleConstants',
 	'game/constants/LogConstants',
 	'game/constants/ImprovementConstants',
 	'game/constants/PositionConstants',
@@ -36,7 +37,6 @@ define(['ash',
 	'game/nodes/sector/CampNode',
 	'game/nodes/tribe/TribeUpgradesNode',
 	'game/components/common/PositionComponent',
-	'game/components/common/ResourcesComponent',
 	'game/components/player/BagComponent',
 	'game/components/player/DialogueComponent',
 	'game/components/player/ExcursionComponent',
@@ -73,11 +73,11 @@ define(['ash',
 	'utils/StringUtils',
 	'utils/UIAnimations'
 ], function (Ash, ExceptionHandler, GameGlobals, GlobalSignals,
-	GameConstants, CampConstants, DialogueConstants, ExplorationConstants, ExplorerConstants, LogConstants, ImprovementConstants, PositionConstants, MovementConstants, PlayerActionConstants, PlayerStatConstants, ItemConstants, PerkConstants, FightConstants, StoryConstants, TradeConstants, TribeConstants, UIConstants, UpgradeConstants, TextConstants,
+	GameConstants, CampConstants, DialogueConstants, ExplorationConstants, ExplorerConstants, LocaleConstants, LogConstants, ImprovementConstants, PositionConstants, MovementConstants, PlayerActionConstants, PlayerStatConstants, ItemConstants, PerkConstants, FightConstants, StoryConstants, TradeConstants, TribeConstants, UIConstants, UpgradeConstants, TextConstants,
 	CharacterVO, PositionVO, LocaleVO, ResultVO,
 	PlayerPositionNode, FightNode, PlayerStatsNode, PlayerResourcesNode, PlayerLocationNode,
 	NearestCampNode, CampNode, TribeUpgradesNode,
-	PositionComponent, ResourcesComponent,
+	PositionComponent,
 	BagComponent, DialogueComponent, ExcursionComponent, ItemsComponent, HopeComponent, PlayerActionComponent, PlayerActionResultComponent,
 	CampComponent, CurrencyComponent, LevelComponent, BeaconComponent, SectorImprovementsComponent, SectorCollectorsComponent, WorkshopComponent,
 	ReputationComponent, SectorControlComponent, SectorFeaturesComponent, SectorLocalesComponent, SectorStatusComponent,
@@ -905,9 +905,7 @@ define(['ash',
 			let action = "scout_locale_" + localeVO.getCategory() + "_" + i;
 
 			let localeType = localeVO.type;
-
 			let localeName = TextConstants.getLocaleName(localeVO, sectorFeaturesComponent);
-			let localeNameShort = TextConstants.getLocaleName(localeVO, sectorFeaturesComponent, true);
 
 			let customRewardTexts = [];
 			
@@ -948,13 +946,16 @@ define(['ash',
 				return;
 			}
 
+			let isInhabited = LocaleConstants.isInhabited(localeType);
+			let fightChance = isInhabited ? 0 : GameGlobals.fightHelper.getRandomEncounterProbability(action);
+
 			let hasCustomReward = customRewardTexts.length > 0;
 			let rewardVO = GameGlobals.playerActionResultsHelper.getResultVOByAction(action, hasCustomReward);
 
 			let sequenceOptions = {
 				introDialogueID: this.getLocaleIntroDialogueID(localeVO),
 				obstacleDialogueID: this.getScoutLocaleObstacleDialogueID(localeVO),
-				fightChance: GameGlobals.fightHelper.getRandomEncounterProbability(action),
+				fightChance: fightChance,
 				rewardTextKey: this.getLocaleRewardTextKey(localeVO, rewardVO),
 				customRewardTexts: customRewardTexts,
 				rewardVO: rewardVO,

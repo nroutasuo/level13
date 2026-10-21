@@ -1,6 +1,6 @@
 define(['ash'], function (Ash) {
 
-	var LocaleConstants = {
+	let LocaleConstants = {
 
 		LOCALE_ID_WORKSHOP: "w",
 		LOCALE_ID_PASSAGE: "p",
@@ -27,6 +27,19 @@ define(['ash'], function (Ash) {
 				case localeTypes.shortcut: return true;
 			}
 			return false;
+		},
+
+		isInhabited: function (localeType) {
+			switch (localeType) {
+				case localeTypes.butcher:
+				case localeTypes.camp:
+				case localeTypes.clinic:
+				case localeTypes.tradingpartner:
+				case localeTypes.repairshop:
+					return true;
+				default: 
+					return false;
+			}
 		},
 
 		isInvestigatable: function (localeType) {
