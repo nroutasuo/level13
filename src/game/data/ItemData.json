@@ -2052,6 +2052,20 @@
         "type": "exploration",
         "weight": 0.1
     },
+    "exploration_4": {
+        "campOrdinalRequired": 2,
+        "icon": "img/items/bell.png",
+        "isCraftable": false,
+        "isEquippable": false,
+        "isUseable": false,
+        "rarityLocale": 2,
+        "rarityScavenge": 4,
+        "rarityTrade": -1,
+        "tags": [ "electric", "new", "equipment" ],
+        "tradePrice": 1,
+        "type": "exploration",
+        "weight": 0.2
+    },
     "first_aid_kit_1": {
         "campOrdinalRequired": 3,
         "icon": "img/items/firstaid-1.png",

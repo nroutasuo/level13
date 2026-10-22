@@ -32,11 +32,11 @@
 				},
 				{
 					"type": "GD",
-					"summary": "Add (slow) wear to equippable items"
+					"summary": "Add a few new items that help with exploration (and toll gates)"
 				},
 				{
 					"type": "GD",
-					"summary": "Add a way to permanently disable toll gates"
+					"summary": "Add (slow) wear to equippable items"
 				}
 			]
 		},

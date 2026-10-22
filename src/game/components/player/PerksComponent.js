@@ -14,6 +14,7 @@ function (Ash, GlobalSignals, PerkVO, PerkConstants) {
 			this.perks[PerkConstants.perkTypes.injury] = [];
 			this.perks[PerkConstants.perkTypes.movement] = [];
 			this.perks[PerkConstants.perkTypes.health] = [];
+			this.perks[PerkConstants.perkTypes.encounter] = [];
 		},
 
 		addPerk: function (perk) {

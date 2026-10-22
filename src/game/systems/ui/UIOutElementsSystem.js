@@ -215,21 +215,15 @@ define([
 		},
 
 		updateButtonCalloutRisks: function ($button, action, buttonElements) {
-			var sectorEntity = GameGlobals.buttonHelper.getButtonSectorEntity($button) || this.playerLocationNodes.head.entity;
-			var playerVision = this.playerStatsNodes.head.vision.value;
-			var hasEnemies = GameGlobals.fightHelper.hasEnemiesCurrentLocation(action);
-			var baseActionId = GameGlobals.playerActionsHelper.getBaseActionID(action);
-			var encounterFactor = GameGlobals.playerActionsHelper.getEncounterFactor(action);
-			var sectorDangerFactor = GameGlobals.sectorHelper.getDangerFactor(sectorEntity);
+			let sectorEntity = GameGlobals.buttonHelper.getButtonSectorEntity($button) || this.playerLocationNodes.head.entity;
+			let hasEnemies = GameGlobals.fightHelper.hasEnemiesCurrentLocation(action);
 
 			let inCamp = GameGlobals.playerHelper.isInCamp();
 
 			let injuryRisk = inCamp ? 0 : GameGlobals.playerActionsHelper.getInjuryProbability(action);
 			let inventoryRisk = inCamp ? 0 : GameGlobals.playerActionsHelper.getLoseInventoryProbability(action);
 			
-			var fightRisk = hasEnemies ? PlayerActionConstants.getRandomEncounterProbability(baseActionId, playerVision, sectorDangerFactor, encounterFactor) : 0;
-			var fightRiskBase = fightRisk > 0 ? PlayerActionConstants.getRandomEncounterProbability(baseActionId, playerVision, sectorDangerFactor, encounterFactor) : 0;
-			var fightRiskVision = fightRisk - fightRiskBase;
+			let fightRisk = hasEnemies ? GameGlobals.fightHelper.getRandomEncounterProbability(action, sectorEntity) : 0;
 			
 			GameGlobals.uiFunctions.toggle(buttonElements.calloutRiskInjury, injuryRisk > 0, this.buttonCalloutSignalParams);
 			if (injuryRisk > 0)
@@ -241,7 +235,7 @@ define([
 
 			GameGlobals.uiFunctions.toggle(buttonElements.calloutRiskFight, fightRisk > 0, this.buttonCalloutSignalParams);
 			if (fightRisk > 0)
-				buttonElements.calloutRiskFightValue.text(UIConstants.roundValue((fightRiskBase + fightRiskVision) * 100, true, true));
+				buttonElements.calloutRiskFightValue.text(UIConstants.roundValue(fightRisk * 100, true, true));
 		},
 		
 		updateButtonSpecialReqs: function ($button, action, buttonElements) {

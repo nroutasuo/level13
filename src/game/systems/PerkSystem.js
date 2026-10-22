@@ -91,6 +91,15 @@ define([
 			} else {
 				this.deactivatePerk(PerkConstants.perkIds.lucky, 0);
 			}
+
+			let hasFightChanceItem = this.playerNodes.head.items.getCountById("exploration_4") > 0;
+			let hasFightChancePerk = hasFightChanceItem && !playerPos.inCamp;
+
+			if (hasFightChancePerk) {
+				this.addOrUpdatePerk(PerkConstants.perkIds.rattlefunk);
+			} else {
+				this.deactivatePerk(PerkConstants.perkIds.rattlefunk, 0);
+			}
 		},
 		
 		updateStatusPerks: function () {
@@ -263,6 +272,7 @@ define([
 					break;
 					
 				case PerkConstants.perkIds.lightBeacon:
+				case PerkConstants.perkIds.rattlefunk:
 					return;
 					
 				default:
@@ -306,6 +316,7 @@ define([
 		},
 		
 		onPlayerPositionChanged: function () {
+			this.updateItemPerks();
 			this.updateLocationPerks();
 			this.updateHazardPerks();
 		},

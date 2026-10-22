@@ -8,6 +8,7 @@ define([
 	'game/constants/PlayerActionConstants',
 	'game/constants/FightConstants',
 	'game/constants/StoryConstants',
+	'game/constants/PerkConstants',
 	'game/constants/WorldConstants',
 	'game/components/sector/EnemiesComponent',
 	'game/components/sector/FightComponent',
@@ -18,7 +19,7 @@ define([
 	'game/systems/FaintingSystem',
 	'worldcreator/EnemyCreator',
 ], function (
-	Ash, GameGlobals, GlobalSignals, GameConstants, EnemyConstants, PlayerActionConstants, FightConstants, StoryConstants, WorldConstants,
+	Ash, GameGlobals, GlobalSignals, GameConstants, EnemyConstants, PlayerActionConstants, FightConstants, StoryConstants, PerkConstants, WorldConstants,
 	EnemiesComponent, FightComponent, FightEncounterComponent, GangComponent,
 	PlayerLocationNode, PlayerStatsNode,
 	FaintingSystem, EnemyCreator
@@ -83,15 +84,27 @@ define([
 			this.initFightSequence(action, numEnemies, winCallback, fleeCallback, loseCallback);
 		},
 
-		getRandomEncounterProbability: function (action) {
+		getRandomEncounterProbability: function (action, sectorEntity) {
 			let baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
+			let sector = sectorEntity || this.playerLocationNodes.head.entity;
 
 			let vision = this.playerStatsNodes.head.vision.value;
-			let sectorFactor = GameGlobals.sectorHelper.getDangerFactor(this.playerLocationNodes.head.entity);
+			let sectorFactor = GameGlobals.sectorHelper.getDangerFactor(sector);
 			let encounterFactor = GameGlobals.playerActionsHelper.getEncounterFactor(action);
 
 			let encounterProbability = PlayerActionConstants.getRandomEncounterProbability(baseActionID, vision, sectorFactor, encounterFactor);
-			return this.getFightChance(encounterProbability);
+			encounterProbability = this.getFightChance(encounterProbability);
+
+			if (encounterProbability <= 0) return 0;
+
+			let encounterBonus = this.getRandomEncounterBonus();
+			return  Math.min(1, encounterProbability * encounterBonus);
+		},
+
+		getRandomEncounterBonus: function () {
+			if (GameGlobals.playerHelper.isInCamp()) return 0;
+			let perk = this.playerStatsNodes.head.perks.getPerk(PerkConstants.perkIds.rattlefunk);
+			return perk ? PerkConstants.getCurrentEffect(perk) : 1;
 		},
 
 		getFightChance: function (chance) {

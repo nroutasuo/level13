@@ -9,6 +9,7 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 			stamina: "Stamina",
 			light: "Light",
 			luck: "Luck",
+			encounter: "Encounter",
 			visualNegative: "VisualN",
 			visualPositive: "VisualP",
 		},
@@ -36,6 +37,7 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 			staminaBonusPenalty: "headache",
 			lightBeacon: "beacon",
 			lucky: "lucky",
+			rattlefunk: "rattlefunk",
 		},
 		
 		perkDefinitions: {
@@ -44,6 +46,7 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 			stamina: [],
 			movement: [],
 			luck: [],
+			encounter: [],
 			visualNegative: [],
 			visualPositive: [],
 		},
@@ -155,6 +158,7 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 					return true;
 				case PerkConstants.perkTypes.luck:
 					return perk.effect < 0;
+				case PerkConstants.perkTypes.encounter:
 				case PerkConstants.perkTypes.movement:
 					return perk.effect > 1;
 				default:
@@ -245,6 +249,8 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 	PerkConstants.perkDefinitions.luck.push(new PerkVO(PerkConstants.perkIds.cursed, "Cursed", "Luck", -20, "img/items/perk-cursed.png"));
 	PerkConstants.perkDefinitions.luck.push(new PerkVO(PerkConstants.perkIds.restartBonusSmall, "Dreams of past lives", "Luck", 10, "img/items/perk-restart.png"));
 	PerkConstants.perkDefinitions.luck.push(new PerkVO(PerkConstants.perkIds.restartBonusCompletion, "Dreams of escape", "Luck", 30, "img/items/perk-restart.png"));
+
+	PerkConstants.perkDefinitions.encounter.push(new PerkVO(PerkConstants.perkIds.rattlefunk, "Rattlefunk", PerkConstants.perkTypes.encounter, 5, "img/items/transmitter.png"));
 	
 	PerkConstants.perkDefinitions.visualNegative.push(new PerkVO(PerkConstants.perkIds.tired, "Tired", "VisualN", 0, "img/items/perk-tired.png"));
 

@@ -637,6 +637,8 @@ define(['ash',
 				let baseValue = ItemConstants.getDefaultBonus(item, bonusType);
 				if (baseValue <= 0) continue;
 				let currentValue = ItemConstants.getCurrentBonus(item, bonusType);
+
+				if (bonusType == ItemConstants.itemBonusTypes.fight_speed && currentValue === 1) continue;
 				
 				result += this.getItemBonusName(bonusType, true);
 				if (currentValue == baseValue) {
@@ -702,8 +704,9 @@ define(['ash',
 				return " " + bonusValue;
 			} else if (bonusValue === 0) {
 				return "+0";
+			} else if (bonusType == ItemConstants.itemBonusTypes.fight_speed) {
+				return bonusValue < 1 ? " low" : bonusValue > 1 ? " high" : " normal";
 			} else if (ItemConstants.isMultiplier(bonusType) && ItemConstants.isIncreasing(bonusType)) {
-				// increasing multiplier: fight speed
 				let val = Math.abs(Math.round((1 - bonusValue) * 100));
 				return bonusValue == 1 ? "+0%" : (bonusValue < 1 ? "-" + val + "%" : "+" + val + "%");
 			} else if (baseValue >= 1) {
@@ -771,6 +774,8 @@ define(['ash',
 				case PerkConstants.perkTypes.health:
 					effect = "health";
 					break;
+				case PerkConstants.perkTypes.encounter:
+					return "Higher random encounter chance (" + Math.round(PerkConstants.getCurrentEffect(perk)) + "x)";
 				case PerkConstants.perkTypes.luck:
 					if (perk.effect > 0) {
 						return "Lower probability of negative random events when exploring";

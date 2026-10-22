@@ -286,7 +286,7 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, Play
 				case localeTypes.maintenance:
 					return [ ItemConstants.itemTags.maintenance, ItemConstants.itemTags.indutrial, ItemConstants.itemTags.electric ];
 				case localeTypes.junkyard:
-					return [ ItemConstants.itemTags.maintenance, ItemConstants.itemTags.valuable, ItemConstants.itemTags.household ];
+					return [ ItemConstants.itemTags.maintenance, ItemConstants.itemTags.valuable, ItemConstants.itemTags.household, ItemConstants.itemTags.old ];
 				case localeTypes.warehouse:
 				case localeTypes.depot:
 					return [ ItemConstants.itemTags.perishable, ItemConstants.itemTags.clothing ];
@@ -306,7 +306,7 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, Play
 				case localeTypes.healthCenter:
 					return [ ItemConstants.itemTags.medical, ItemConstants.itemTags.science ];
 				case localeTypes.restaurant:
-					return [ ItemConstants.itemTags.perishabl, ItemConstants.itemTags.community ];
+					return [ ItemConstants.itemTags.perishable, ItemConstants.itemTags.community ];
 				case localeTypes.train:
 					return [ ItemConstants.itemTags.maintenance, ItemConstants.itemTags.industrial ];
 				case localeTypes.transport:
@@ -318,7 +318,7 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, Play
 				case localeTypes.store:
 					return [ ItemConstants.itemTags.clothing, ItemConstants.itemTags.valuable, ItemConstants.itemTags.household ];
 				case localeTypes.shortcut:
-					return [ ItemConstants.itemTags.equipment, ItemConstants.itemTags.weapon ];
+					return [ ItemConstants.itemTags.equipment, ItemConstants.itemTags.weapon, ItemConstants.itemTags.new ];
 				default: return [];
 			}
 		},
