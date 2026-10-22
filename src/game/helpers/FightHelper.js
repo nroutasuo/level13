@@ -212,7 +212,7 @@ define([
 			} else {
 				GameGlobals.playerActionResultsHelper.collectRewards(isTakeAll, fightComponent.resultVO);
 				if (this.pendingLoseCallback) this.pendingLoseCallback();
-				this.engine.getSystem(FaintingSystem).fadeOutToLastVisitedCamp(false);
+				this.engine.getSystem(FaintingSystem).fadeOutToLastVisitedCamp(null, false);
 			}
 
 			GameGlobals.uiFunctions.popupManager.closePopup("fight-popup");

@@ -168,6 +168,7 @@ define([
 		},
 		
 		fadeOutToLastVisitedCamp: function (sector, handleResults, msgAdjective) {
+			sector = sector || this.lastVisitedCampNodes.head.entity;
 			var msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>When you wake up, you find yourself back in camp.";
 			var msgLog = "The world fades. You wake up with no memory of how you found your way back.";
 			this.fadeOut(msgMain, msgLog, handleResults, sector, 1, 1, 0.5, 0.25);
