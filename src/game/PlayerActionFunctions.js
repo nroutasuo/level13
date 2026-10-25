@@ -1217,12 +1217,17 @@ define(['ash',
 
 			if (rewardVO.isVisuallyEmpty() && localeVO.type == localeTypes.shortcut) return null;
 
+			let isInhabited = LocaleConstants.isInhabited(localeVO.type);
+
 			possibleKeys.push("ui.exploration.action_rewards_generic_message_01");
+
+			if (!isInhabited) {
 				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_01");
 				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_02");
 				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_03");
 				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_04");
 				possibleKeys.push("ui.exploration.action_rewards_message_locale_generic_05");
+			}
 
 			switch (localeVO.type) {
 				case localeTypes.bunker:
@@ -1239,6 +1244,7 @@ define(['ash',
 				case localeTypes.junkyard:
 					possibleKeys.push("ui.exploration.action_rewards_message_locale_walk_01");
 					break;
+				 case localeTypes.tradingpartner:
 				 case localeTypes.camp:
 					possibleKeys = [ "ui.exploration.action_rewards_message_locale_inhabited_01" ];
 					break;
