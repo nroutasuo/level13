@@ -962,7 +962,7 @@ define([
 			robots = robots || 0;
 			let robotsUpgradeConus = this.getWorkerUpgradeBonus("robotmaker", upgrades);
 			let levelBonus = this.getWorkerImprovementBonus(improvementsComponent, improvementNames.robotFactory);
-			let damagedBuildingsFactor = this.getDamagedBuildingsProductionFactor(improvementsComponent, improvementNames.cementmill);
+			let damagedBuildingsFactor = this.getDamagedBuildingsProductionFactor(improvementsComponent, improvementNames.robotFactory);
 			let robotFactor = this.getWorkerRobotFactor(robots);
 			return workers * CampConstants.PRODUCTION_ROBOTS_PER_WORKER_PER_S * robotsUpgradeConus * levelBonus * damagedBuildingsFactor * robotFactor;
 		},
