@@ -294,7 +294,7 @@ define([
 		},
 		
 		getResearchCenterEvidenceGenerationPerSecond: function (improvementsComponent) {
-			var centerCount = improvementsComponent.getCount(improvementNames.researchcenter);
+			var centerCount = improvementsComponent.getCountWithModifierForDamaged(improvementNames.researchcenter, 0.5);
 			var centerLevel = improvementsComponent.getLevel(improvementNames.researchcenter);
 			let centerMajorLevel = ImprovementConstants.getMajorLevel(improvementNames.researchcenter, centerLevel);
 			let multiplier = this.getCampProductionMultiplier();
@@ -302,7 +302,7 @@ define([
 		},
 		
 		getTempleHopeGenerationPerSecond: function (improvementsComponent) {
-			var templeCount = improvementsComponent.getCount(improvementNames.temple);
+			var templeCount = improvementsComponent.getCountWithModifierForDamaged(improvementNames.temple, 0.5);
 			var templeLevel = improvementsComponent.getLevel(improvementNames.temple);
 			let multiplier = this.getCampProductionMultiplier();
 			return CampConstants.getTempleHopeGenerationPerSecond(templeCount, templeLevel) * multiplier;
@@ -315,9 +315,12 @@ define([
 		
 		getCampfireRumourGenerationPerSecond: function (improvementsComponent, accSpeedPopulation) {
 			var campfireCount = improvementsComponent.getCount(improvementNames.campfire);
+			var effectiveCampfireCount = improvementsComponent.getCountWithModifierForDamaged(improvementNames.campfire, 0.5);
 			var campfireLevel = improvementsComponent.getLevel(improvementNames.campfire);
 			let multiplier = this.getCampProductionMultiplier();
-			return CampConstants.getCampfireRumourGenerationPerSecond(campfireCount, campfireLevel, accSpeedPopulation) * multiplier;
+			let rumourGeneration = CampConstants.getCampfireRumourGenerationPerSecond(campfireCount, campfireLevel, accSpeedPopulation);
+			let damageFactor = campfireCount > 0 ? effectiveCampfireCount / campfireCount : 1;
+			return rumourGeneration * damageFactor * multiplier;
 		},
 		
 		getMarketRumourGenerationPerSecond: function (improvementsComponent, accSpeedPopulation) {
@@ -328,7 +331,7 @@ define([
 		},
 		
 		getInnRumourGenerationPerSecond: function (improvementsComponent, accSpeedPopulation) {
-			var innCount = improvementsComponent.getCount(improvementNames.inn);
+			var innCount = improvementsComponent.getCountWithModifierForDamaged(improvementNames.inn, 0.5);
 			let innLevel = improvementsComponent.getLevel(improvementNames.inn);
 			let multiplier = this.getCampProductionMultiplier();
 			return CampConstants.getInnRumourGenerationPerSecond(innCount, innLevel, accSpeedPopulation) * multiplier;

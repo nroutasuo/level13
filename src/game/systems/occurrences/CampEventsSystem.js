@@ -347,11 +347,10 @@ define([
 					break;
 
 				case OccurrenceConstants.campOccurrenceTypes.disaster:
-					// TODO make damaged buildings disaster type dependent
 					let disasterComponent = campNode.entity.get(DisasterComponent);
 					let disasterType = disasterComponent.disasterType;
 					let damageBuildingProbability = eventLevel > 1 ? 0.5 : 1;
-					let damagedBuilding = this.addDamagedBuilding(campNode.entity, damageBuildingProbability, null, disasterType);
+					let damagedBuilding = this.addDamagedBuilding(campNode.entity, damageBuildingProbability, null, event, disasterType);
 
 					campNode.entity.remove(DisasterComponent);
 					logMsgParams.disasterType = disasterType;
@@ -713,12 +712,11 @@ define([
 			}
 		},
 
-		addDamagedBuilding: function (sectorEntity, probability, allowedTypes, source) {
+		addDamagedBuilding: function (sectorEntity, probability, allowedTypes, event, eventType) {
 			if (Math.random() > probability) return null;
 
 			let improvements = sectorEntity.get(SectorImprovementsComponent);
 			
-			// TODO add more building types here (and implement their effects)
 			let allAllowedTypes = [
 				improvementNames.hospital,
 				improvementNames.market,
@@ -730,16 +728,65 @@ define([
 				improvementNames.smithy,
 				improvementNames.cementmill,
 				improvementNames.robotFactory,
+				improvementNames.campfire,
+				improvementNames.inn,
+				improvementNames.temple,
+				improvementNames.researchcenter,
 			];
+
+			let getWeight = function (improvementName) {
+				let defaultWeight = 2;
+				let lowWeight = 1;
+				let highWeight = 4;
+
+				if (event == OccurrenceConstants.campOccurrenceTypes.raid) {
+					if (improvementName == improvementNames.fortification) return highWeight;
+					if (improvementName == improvementNames.aqueduct) return lowWeight;
+				}
+				
+				if (event == OccurrenceConstants.campOccurrenceTypes.disaster) {
+					if (eventType == CampConstants.DISASTER_TYPE_EARTHQUAKE) {
+						if (improvementName == improvementNames.aqueduct) return highWeight;
+						if (improvementName == improvementNames.robotFactory) return highWeight;
+						if (improvementName == improvementNames.darkfarm) return highWeight;
+						if (improvementName == improvementNames.temple) return lowWeight;
+					}
+
+					if (eventType == CampConstants.DISASTER_TYPE_STORM) {
+						if (improvementName == improvementNames.campfire) return highWeight;
+						if (improvementName == improvementNames.hospital) return lowWeight;
+					}
+
+					if (eventType == CampConstants.DISASTER_TYPE_FLOOD) {
+						if (improvementName == improvementNames.campfire) return highWeight;
+						if (improvementName == improvementNames.campfire) return library;
+					}
+
+					if (eventType == CampConstants.DISASTER_TYPE_COLLAPSE) {
+						if (improvementName == improvementNames.darkfarm) return highWeight;
+						if (improvementName == improvementNames.temple) return lowWeight;
+					}
+				}
+
+				return defaultWeight;
+			}
+
+			debugger
+
 			allowedTypes = allowedTypes || allAllowedTypes;
 
 			let possibleTypes = [];
 			for (let i = 0; i < allowedTypes.length; i++) {
 				let type = allowedTypes[i];
-				if (improvements.getCount(type) > 0) {
-					possibleTypes.push(type);
+				let weight = getWeight(type);
+				if (improvements.getCount(type) > improvements.getNumDamaged(type)) {
+					for (let j = 0; j < weight; j++) {
+						possibleTypes.push(type);
+					}
 				}
 			}
+
+			if (possibleTypes.length == 0) return null;
 			
 			let selectedType = MathUtils.randomElement(possibleTypes);
 			
@@ -749,7 +796,7 @@ define([
 			if (vo.numDamaged >= vo.count) return null;
 			
 			vo.numDamaged++;
-			vo.damagedSource = source;
+			vo.damagedSource = event;
 
 			return selectedType;
 		},

@@ -9,6 +9,7 @@ function (Ash, PlayerActionData, ObjectUtils, GameConstants, ImprovementConstant
 	var PlayerActionConstants = {
 		
 		DISABLED_REASON_BAG_FULL: "ui.action.disabled_reason_bag_full",
+		DISABLED_REASON_BUILDING_DAMAGED: "ui.action.disabled_reason_building_damaged",
 		DISABLED_REASON_BUSY: "ui.action.disabled_reason_busy",
 		DISABLED_REASON_EXPOSED: "DISABLED_REASON_EXPOSED",
 		DISABLED_REASON_IN_PROGRESS: "ui.action.disabled_reason_action_in_progress",

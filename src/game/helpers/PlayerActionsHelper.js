@@ -229,6 +229,7 @@ define([
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_SECTOR_FEATURES) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_EXPOSED) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_VISION) return true;
+			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_BUILDING_DAMAGED) return true;
 			
 			// reasons that usually block visibility
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_SCOUTED) return false;
@@ -336,6 +337,24 @@ define([
 			
 			if (PlayerActionConstants.isProjectAction(baseActionID) && this.isProjectInProgress() && !shouldSkipCheck(PlayerActionConstants.DISABLED_REASON_PROJECT_IN_PROGRESS)) {
 				return { value: 0, reason: this.getDisabledReasonVO(PlayerActionConstants.DISABLED_REASON_PROJECT_IN_PROGRESS, null, null, PlayerActionConstants.DISABLED_REASON_IN_PROGRESS) };
+			}
+
+			// use improvement actions are disabled if the improvement is damaged
+			if (PlayerActionConstants.isUseImprovementAction(baseActionID)) {
+				let improvementID = PlayerActionConstants.getImprovementIDForAction(action);
+				let improvementName = improvementNames[improvementID];
+
+				if (improvementName) {
+					let improvementsComponent = sector.get(SectorImprovementsComponent);
+					let count = improvementsComponent.getCount(improvementName);
+					let numDamaged = improvementsComponent.getNumDamaged(improvementName);
+
+					if (count > 0 && numDamaged >= count) {
+						let displayName = ImprovementConstants.getImprovementDisplayName(improvementID, improvementsComponent.getLevel(improvementName));
+						let reason = this.getDisabledReasonVO(PlayerActionConstants.DISABLED_REASON_BUILDING_DAMAGED, { name: displayName }, PlayerActionConstants.DISABLED_REASON_BUILDING_DAMAGED);
+						return { value: 0, reason: reason };
+					}
+				}
 			}
 				
 			let statusComponent = sector.get(SectorStatusComponent);
@@ -682,7 +701,7 @@ define([
 					for (var improvementID in requirements.improvementsDamaged) {
 						let improvementName = improvementNames[improvementID];
 						let amount = improvementsComponent.getNumDamaged(improvementName);
-						let range = requirements.improvements[improvementID];
+						let range = requirements.improvementsDamaged[improvementID];
 						
 						let result = this.checkRequirementsRange(
 							range,
