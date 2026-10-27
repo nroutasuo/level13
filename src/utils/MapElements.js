@@ -283,10 +283,19 @@ define([
 
 		// districts
 
-		drawDistrict: function (ctx, shapes, shapeDef, getSectorPos) {
+		drawDistrict: function (ctx, i, shapes, shapeDef, getSectorPos) {
 			if (!shapes || shapes.length == 0) return;
 
 			let isStroke = shapeDef.strokeStyle;
+
+			let debugColors = [
+				ColorConstants.getColor(false, "map_stroke_sector_cold"),
+				ColorConstants.getColor(false, "map_stroke_sector_flooded"),
+				ColorConstants.getColor(false, "map_stroke_sector_debris"),
+				ColorConstants.getColor(false, "map_stroke_sector_poison"),
+				ColorConstants.getColor(false, "map_stroke_sector_radiation"),
+				ColorConstants.getColor(false, "map_stroke_sector_territory"),
+			];
 
 			if (isStroke) {
 				ctx.lineWidth = shapeDef.lineWidth || 1;
@@ -364,6 +373,7 @@ define([
 
 				return result;
 			};
+
 			for (let x = levelDimensions.minX - padding - betweenGridStep; x <= levelDimensions.maxX + padding + betweenGridStep; x += betweenGridStep) {
 				for (let y = levelDimensions.minY - padding - betweenGridStep; y <= levelDimensions.maxY + padding + betweenGridStep; y += betweenGridStep) {
 					let neighbours = getGridNeighbours(x, y);
@@ -619,8 +629,15 @@ define([
 					return neighbours[0].districtIndex;
 				}
 
+				let stage = null;
 				let nearestSector = levelHelper.getNearestSector(x, y, 3);
-				let stage = nearestSector ? nearestSector.stage : null;
+				
+				// sector stage can differ from district stage for example for entrance sectors in uncampable (late districts only) levels
+				if (nearestSector) {
+					let nearestSectorDistrictIndex = nearestSector.districtIndex;
+					let nearestSectorDistrictStage = levelHelper.getDistrict(nearestSectorDistrictIndex).stage;
+					stage = nearestSectorDistrictStage;
+				}
 
 				return levelHelper.getDistrictIndexByPosition({ sectorX: sectorX, sectorY: sectorY }, stage);
 			};

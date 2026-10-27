@@ -766,6 +766,7 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 			let levelHelper = {
 				hasSector: (x, y) => GameGlobals.levelHelper.getSectorByPosition(mapPosition.level, x, y) != null,
 				getSector:(x, y) => getSectorData(GameGlobals.levelHelper.getSectorByPosition(mapPosition.level, x, y)),
+				getDistrict: (i) => districts[i],
 				getNeighbours: (x, y) => GameGlobals.levelHelper.getSectorNeighboursListByPosition(mapPosition.level, x, y),
 				getNearestSector: (x, y, maxDist, filter) => {
 					let innerFilter = s => (filter ? filter(getSectorData(s)) : true);
@@ -779,7 +780,7 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 
 			let lines = [];
 			lines.push({ fillStyle: ColorConstants.getColor(sunlit, "map_background_district") });
-			lines.push({ lineWidth: padding + 2, strokeStyle: ColorConstants.getColor(sunlit, "map_background_default") });
+			lines.push({ lineWidth: padding + 1, strokeStyle: ColorConstants.getColor(sunlit, "map_background_default") });
 			//lines.push({ lineWidth: 2, strokeStyle: ColorConstants.getColor(sunlit, "map_background_district") });
 
 			// polygons
@@ -788,7 +789,7 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 					let isVisible = visibleSectorsArray.filter(s => s.districtIndex == i).length > 0;
 					if (isVisible) {
 						let getSectorPos = (sectorX, sectorY) => this.getSectorPixelPos(dimensions, centered, sectorSize, sectorX, sectorY);
-						MapElements.drawDistrict(ctx, pointsByDistrict[i], lines[l], getSectorPos);
+						MapElements.drawDistrict(ctx, i, pointsByDistrict[i], lines[l], getSectorPos);
 					}
 				}
 			}

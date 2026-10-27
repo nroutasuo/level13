@@ -419,6 +419,10 @@ function (Ash, VOCache, WorldCreatorConstants, WorldCreatorLogger, LevelConstant
 			return result;
 		},
 
+		getDistrict: function (i) {
+			return this.districts[i];
+		},
+
 		getDistrictIndexByPosition: function (pos, stage, ignoreDistrict) {
 			return LevelConstants.getDistrictIndexByPosition(this.districts, pos, stage, ignoreDistrict);
 		},
