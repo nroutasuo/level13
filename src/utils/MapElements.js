@@ -33,6 +33,7 @@ define([
 			this.initIcon("passage-up-disabled", "map-passage-up-disabled");
 			this.initIcon("passage-up", "map-passage-up");
 			this.initIcon("track", "map-train-track");
+			this.initIcon("tunnel", "map-tunnel");
 			this.initIcon("unknown", "map-unvisited");
 			this.initIcon("water", "map-water");
 			this.initIcon("workshop", "map-workshop");
@@ -119,6 +120,9 @@ define([
 				return true;
 			} else if (showPOIs && (features.hasUnscoutedLocales || features.hasUnexaminedSpots)) {
 				ctx.drawImage(this.icons["interest" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
+				return true;
+			} else if (showPOIs && features.hasTunnel) {
+				ctx.drawImage(this.icons["tunnel" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				return true;
 			} else if (showPOIs && options.showStashes && features.hasStashOnSector) {
 				ctx.drawImage(this.icons["interest" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);

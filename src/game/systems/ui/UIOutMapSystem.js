@@ -601,15 +601,16 @@ define([
 		getPOIText: function (sector, isScouted) {
 			if (!isScouted) return "?";
 			
-			var levelEntity = GameGlobals.levelHelper.getLevelEntityForPosition(sector.get(PositionComponent).level);
-			var hasCampOnLevel = levelEntity.get(CampComponent) !== null;
-			var sectorFeatures = sector.get(SectorFeaturesComponent);
-			var sectorPassages = sector.get(PassagesComponent);
-			var statusComponent = this.selectedSector.get(SectorStatusComponent);
-			var localesComponent = sector.get(SectorLocalesComponent);
-			var improvements = sector.get(SectorImprovementsComponent);
-			var unScoutedLocales = localesComponent.locales.length - statusComponent.getNumLocalesScouted();
+			let levelEntity = GameGlobals.levelHelper.getLevelEntityForPosition(sector.get(PositionComponent).level);
+			let hasCampOnLevel = levelEntity.get(CampComponent) !== null;
+			let sectorFeatures = sector.get(SectorFeaturesComponent);
+			let sectorPassages = sector.get(PassagesComponent);
+			let statusComponent = this.selectedSector.get(SectorStatusComponent);
+			let localesComponent = sector.get(SectorLocalesComponent);
+			let improvements = sector.get(SectorImprovementsComponent);
+			let unScoutedLocales = localesComponent.locales.length - statusComponent.getNumLocalesScouted();
 			let numUnexaminedSpots = GameGlobals.sectorHelper.getNumUnexaminedSpots(sector);
+			let hasTunnel = localesComponent.locales.filter(localeVO => localeVO.type === localeTypes.shortcut).length > 0;
 			
 			let result = [];
 			if (sector.has(CampComponent)) result.push("camp");
@@ -640,6 +641,7 @@ define([
 				result.push(TextConstants.getPassageDescription(sectorPassages.passageDown, PositionConstants.DIRECTION_DOWN, passageDownBuilt, true));
 			}
 			if (unScoutedLocales > 0) result.push("unscouted locales (" + unScoutedLocales + ")");
+			if (hasTunnel) result.push("tunnel");
 			if (numUnexaminedSpots > 0) result.push("unexamined features");
 			if (sectorFeatures.hasSpring) result.push(TextConstants.getSpringName(sectorFeatures));
 			

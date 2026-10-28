@@ -902,7 +902,7 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 			let level = sector.get(PositionComponent).level;
 			let hasCampOnSector = sector.has(CampComponent);
 			let hasCampOnLevel = levelEntity.has(CampComponent);
-			let numUnscoutedLocales = localesComponent.locales.length - statusComponent.getNumLocalesScouted();
+			let numUnscoutedLocales = localesComponent.locales.filter(localeVO => localeVO.type !== localeTypes.shortcut).length - statusComponent.getNumLocalesScouted();
 			let numUnexaminedSpots = GameGlobals.sectorHelper.getNumUnexaminedSpots(sector);
 			
 			let isLocationSunlit = $("body").hasClass("sunlit");
@@ -940,6 +940,7 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 				hasCampOnLevel: hasCampOnLevel,
 				hasCampOnSector: hasCampOnSector,
 				hasClearableWorkshop: sector.has(WorkshopComponent) && sector.get(WorkshopComponent).isClearable,
+				hasCollectors: sectorImprovements.getCount(improvementNames.collector_water) > 0 || sectorImprovements.getCount(improvementNames.collector_food) > 0,
 				hasGraffiti: statusComponent.graffiti,
 				hasGreenhouse: sectorImprovements.getCount(improvementNames.greenhouse) > 0,
 				hasIngredients: allItems.length > 0,
@@ -948,7 +949,7 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 				hasPassageUp: sectorPassages.passageUp,
 				hasStashOnSector: hasStashOnSector,
 				hasTrainTracks: sectorFeatures.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_NEW) || sectorFeatures.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_OLD),
-				hasCollectors: sectorImprovements.getCount(improvementNames.collector_water) > 0 || sectorImprovements.getCount(improvementNames.collector_food) > 0,
+				hasTunnel: localesComponent.locales.filter(localeVO => localeVO.type === localeTypes.shortcut).length > 0,
 				hasUnexaminedSpots: numUnexaminedSpots > 0,
 				hasUnscoutedLocales: numUnscoutedLocales > 0,
 				isInvestigatable: GameGlobals.sectorHelper.hasInvestigateableLocale(sector),
