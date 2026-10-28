@@ -618,7 +618,6 @@
 				let hasUseActionExtra = PlayerActionConstants.hasAction(useActionExtra);
 				let dismantleAction = "dismantle_in_" + key;
 				let canBeDismantled = def.canBeDismantled || false;
-
 				
 				let buildButton = "<button class='action action-build action-location' data-tab='switch-in' action='" + buildAction +"'>" + "" + "</button>";
 				var useButton = "";
@@ -723,39 +722,31 @@
 			var visibleBuildingCount = 0;
 
 			for (let i = 0; i < this.elements.improvementRows.length; i++) {
-				var elem = this.elements.improvementRows[i];
-				var buildAction = elem.action;
-				var id = elem.id;
-				var improveAction = elem.improveAction;
-				var improvementName = elem.improvementName;
-				var improvementID = ImprovementConstants.getImprovementID(improvementName);
-				var requirementCheck = GameGlobals.playerActionsHelper.checkRequirements(buildAction, false, null);
-				var buildActionEnabled = requirementCheck.value >= 1;
-				var showActionDisabledReason = false;
-				if (!buildActionEnabled) {
-					switch (requirementCheck.reason.baseReason) {
-						case PlayerActionConstants.DISABLED_REASON_LOCKED_RESOURCES:
-						case PlayerActionConstants.DISABLED_REASON_NOT_REACHABLE_BY_TRADERS:
-						case PlayerActionConstants.DISABLED_REASON_IN_PROGRESS:
-						case PlayerActionConstants.DISABLED_REASON_EXPOSED:
-						case PlayerActionConstants.DISABLEd_REASON_RAID:
-							showActionDisabledReason = true;
-					}
-				}
-				var actionAvailable = GameGlobals.playerActionsHelper.checkAvailability(buildAction, false);
-				var existingImprovements = improvements.getCount(improvementName);
+				let elem = this.elements.improvementRows[i];
+				let buildAction = elem.action;
+				let improveAction = elem.improveAction;
+				let improvementName = elem.improvementName;
+				let improvementID = ImprovementConstants.getImprovementID(improvementName);
+				let requirementCheck = GameGlobals.playerActionsHelper.checkRequirements(buildAction, false, null);
+				let buildActionEnabled = requirementCheck.value >= 1;
+
+				let visibleReasons = [ PlayerActionConstants.DISABLED_REASON_HABITABILITY ];
+				let showActionDisabledReason = GameGlobals.playerActionsHelper.isVisible(buildAction, null, visibleReasons);
+				let actionAvailable = GameGlobals.playerActionsHelper.checkAvailability(buildAction, false);
+				let existingImprovements = improvements.getCount(improvementName);
 				
-				var useAction = "use_in_" + improvementID;
-				var useActionExtra = "use_in_" + improvementID + "_2";
-				var hasUseActionExtra = PlayerActionConstants.hasAction(useActionExtra);
-				var useActionAvailable = GameGlobals.playerActionsHelper.isRequirementsMet(useAction, null, [ PlayerActionConstants.DISABLED_REASON_BUSY ]);
-				var useAction2Available = hasUseActionExtra && GameGlobals.playerActionsHelper.isRequirementsMet(useActionExtra, null, [ PlayerActionConstants.DISABLED_REASON_BUSY ]);
+				let useAction = "use_in_" + improvementID;
+				let useActionExtra = "use_in_" + improvementID + "_2";
+				let hasUseActionExtra = PlayerActionConstants.hasAction(useActionExtra);
+				let useActionAvailable = GameGlobals.playerActionsHelper.isRequirementsMet(useAction, null, [ PlayerActionConstants.DISABLED_REASON_BUSY ]);
+				let useAction2Available = hasUseActionExtra && GameGlobals.playerActionsHelper.isRequirementsMet(useActionExtra, null, [ PlayerActionConstants.DISABLED_REASON_BUSY ]);
+
+				let improvementLevel = improvements.getLevel(improvementName);
+				let maxImprovementLevel = GameGlobals.campHelper.getCurrentMaxImprovementLevel(improvementName);
 				
 				if (isActive) {
-					var improvementLevel = improvements.getLevel(improvementName);
-					var maxImprovementLevel = GameGlobals.campHelper.getCurrentMaxImprovementLevel(improvementName);
-					var majorImprovementLevel = GameGlobals.campHelper.getCurrentMajorImprovementLevel(improvements, improvementName);
-					var isNextLevelMajor = GameGlobals.campHelper.getNextMajorImprovementLevel(improvements, improvementName) > majorImprovementLevel;
+					let majorImprovementLevel = GameGlobals.campHelper.getCurrentMajorImprovementLevel(improvements, improvementName);
+					let isNextLevelMajor = GameGlobals.campHelper.getNextMajorImprovementLevel(improvements, improvementName) > majorImprovementLevel;
 					
 					elem.count.text(existingImprovements);
 					elem.count.toggleClass("badge-disabled", existingImprovements < 1);
@@ -766,15 +757,8 @@
 					elem.btnImprove.find(".btn-label").text(isNextLevelMajor ? "▲" : "△")
 				}
 
-				var commonVisibilityRule = (buildActionEnabled || existingImprovements > 0 || showActionDisabledReason);
-				var specialVisibilityRule = true;
-				// TODO get rid of these & move to requirements
-				// TODO check TR ids after improvements table remake
-				if (id === "in-improvements-shrine") specialVisibilityRule = hasDeity;
-				if (id === "in-improvements-tradepost") specialVisibilityRule = campCount > 1;
-				if (id === "in-improvements-market") specialVisibilityRule = hasTradePost;
-				if (id === "in-improvements-inn") specialVisibilityRule = hasTradePost;
-				let isVisible = specialVisibilityRule && commonVisibilityRule;
+				let isVisible = buildActionEnabled || existingImprovements > 0 || showActionDisabledReason;
+
 				let showUseAction2 = (useAction2Available || GameGlobals.playerActionsHelper.isInProgress(useActionExtra)) && !GameGlobals.playerActionsHelper.isInProgress(useAction);
 				let showUseAction1 = useActionAvailable || !showUseAction2;
 				let isDamaged = improvements.isDamaged(improvementName);

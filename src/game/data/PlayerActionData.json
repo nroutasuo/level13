@@ -211,7 +211,7 @@
         "build_out_luxury_outpost": {
             "cost_factor_expBase": 1.25,
             "resource_metal": 100,
-            "resource_rope": 150
+            "resource_rope": 250
         },
         "build_out_passage_down_elevator": {
             "cost_factor_expBase": 1.85,
@@ -245,7 +245,7 @@
                 "expCost": 40,
                 "linearCost": 100
             },
-            "resource_rope": 10
+            "resource_rope": 20
         },
         "build_out_passage_up_elevator": {
             "cost_factor_expBase": 1.25,
@@ -1536,33 +1536,17 @@
                 "exposed": false
             },
             "improvements": {
-                "apothecary": [
-                    -1,
-                    10
-                ],
-                "house": [
-                    2,
-                    -1
-                ]
+                "apothecary": [ -1, 10 ],
+                "house": [ 2, -1 ]
             },
-            "population": [
-                5,
-                -1
-            ],
             "upgrades": {
                 "unlock_building_apothecary": true
             }
         },
         "build_in_aqueduct": {
             "improvements": {
-                "aqueduct": [
-                    -1,
-                    3
-                ],
-                "house": [
-                    2,
-                    -1
-                ]
+                "aqueduct": [ -1, 3 ],
+                "house": [ 2, -1 ]
             },
             "upgrades": {
                 "unlock_building_aqueduct": true
@@ -1570,14 +1554,8 @@
         },
         "build_in_barracks": {
             "improvements": {
-                "barracks": [
-                    -1,
-                    2
-                ],
-                "house": [
-                    2,
-                    -1
-                ]
+                "barracks": [ -1, 2 ],
+                "house": [ 2, -1 ]
             },
             "upgrades": {
                 "unlock_building_barracks": true
@@ -1585,14 +1563,8 @@
         },
         "build_in_campfire": {
             "improvements": {
-                "camp": [
-                    1,
-                    -1
-                ],
-                "campfire": [
-                    -1,
-                    1
-                ]
+                "camp": [ 1, -1 ],
+                "campfire": [  -1, 1 ]
             }
         },
         "build_in_cementmill": {
@@ -1600,37 +1572,18 @@
                 "exposed": false
             },
             "improvements": {
-                "cementmill": [
-                    -1,
-                    10
-                ],
-                "house": [
-                    2,
-                    -1
-                ]
+                "cementmill": [ -1,  10 ],
+                "house": [ 2, -1 ]
             },
-            "population": [
-                5,
-                -1
-            ],
             "upgrades": {
                 "unlock_building_cementmill": true
             }
         },
         "build_in_darkfarm": {
             "improvements": {
-                "campfire": [
-                    1,
-                    -1
-                ],
-                "darkfarm": [
-                    -1,
-                    10
-                ],
-                "storage": [
-                    1,
-                    -1
-                ]
+                "campfire": [ 1,  -1 ],
+                "darkfarm": [ -1, 10 ],
+                "storage": [  1, -1 ]
             },
             "sunlit": false,
             "upgrades": {
@@ -1639,18 +1592,8 @@
         },
         "build_in_fortification": {
             "improvements": {
-                "fortification": [
-                    -1,
-                    1
-                ],
-                "house": [
-                    1,
-                    -1
-                ],
-                "storage": [
-                    1,
-                    -1
-                ]
+                "fortification": [  -1, 1 ],
+                "house": [ 2, -1 ]
             },
             "upgrades": {
                 "unlock_building_fortifications": true
@@ -1661,14 +1604,8 @@
                 "exposed": false
             },
             "improvements": {
-                "garden": [
-                    0,
-                    1
-                ],
-                "house": [
-                    2,
-                    -1
-                ]
+                "garden": [ 0, 1 ],
+                "house": [ 2, -1 ]
             },
             "sunlit": false,
             "upgrades": {
@@ -1677,18 +1614,9 @@
         },
         "build_in_generator": {
             "improvements": {
-                "campfire": [
-                    1,
-                    -1
-                ],
-                "generator": [
-                    0,
-                    1
-                ],
-                "house": [
-                    2,
-                    -1
-                ]
+                "campfire": [ 1, -1 ],
+                "generator": [ 0, 1 ],
+                "house": [ 2, -1 ]
             },
             "upgrades": {
                 "unlock_building_generator": true
@@ -1696,26 +1624,15 @@
         },
         "build_in_home": {
             "improvements": {
-                "home": [
-                    -1,
-                    1
-                ]
+                "home": [ -1,  1 ]
             }
         },
         "build_in_hospital": {
             "improvements": {
-                "camp": [
-                    1,
-                    -1
+                "camp": [ 1, -1 ],
+                "campfire": [ 1, -1
                 ],
-                "campfire": [
-                    1,
-                    -1
-                ],
-                "hospital": [
-                    0,
-                    1
-                ]
+                "hospital": [ 0, 1 ]
             },
             "upgrades": {
                 "unlock_building_hospital": true
@@ -1726,14 +1643,8 @@
                 "housing": true
             },
             "improvements": {
-                "camp": [
-                    1,
-                    -1
-                ],
-                "campfire": [
-                    1,
-                    -1
-                ]
+                "camp": [ 1,-1 ],
+                "campfire": [ 1, -1 ]
             }
         },
         "build_in_house2": {
@@ -1741,16 +1652,7 @@
                 "exposed": false
             },
             "improvements": {
-                "house": [
-                    3,
-                    -1
-                ]
-            },
-            "level": {
-                "population": [
-                    1,
-                    -1
-                ]
+                "house": [ 2, -1 ]
             },
             "upgrades": {
                 "unlock_building_house2": true
@@ -1761,21 +1663,12 @@
                 "exposed": false
             },
             "improvements": {
-                "inn": [
-                    0,
-                    1
-                ]
+                "inn": [ 0, 1 ],
+                "tradepost": [ 1, -1 ]
             },
             "level": {
-                "population": [
-                    1,
-                    -1
-                ]
+                "population": [ 1, -1 ]
             },
-            "population": [
-                8,
-                -1
-            ],
             "upgrades": {
                 "unlock_building_inn": true
             }
@@ -1785,18 +1678,10 @@
                 "exposed": false
             },
             "improvements": {
-                "house": [
-                    1,
-                    -1
+                "house": [ 2, -1
                 ],
-                "library": [
-                    -1,
-                    1
-                ],
-                "storage": [
-                    1,
-                    -1
-                ]
+                "library": [ -1, 1 ],
+                "storage": [ 1, -1 ]
             },
             "upgrades": {
                 "unlock_building_library": true
@@ -1804,10 +1689,7 @@
         },
         "build_in_lights": {
             "improvements": {
-                "lights": [
-                    0,
-                    1
-                ]
+                "lights": [ 0, 1 ]
             },
             "sunlit": false,
             "upgrades": {
@@ -1819,35 +1701,19 @@
                 "exposed": false
             },
             "improvements": {
-                "market": [
-                    0,
-                    1
-                ],
-                "tradepost": [
-                    1,
-                    -1
-                ]
+                "market": [ 0, 1 ],
+                "tradepost": [ 1, -1 ]
             },
             "level": {
-                "population": [
-                    1,
-                    -1
-                ]
+                "population": [ 1, -1 ]
             },
-            "population": [
-                8,
-                -1
-            ],
             "upgrades": {
                 "unlock_building_market": true
             }
         },
         "build_in_radiotower": {
             "improvements": {
-                "radiotower": [
-                    -1,
-                    1
-                ]
+                "radiotower": [ -1, 1 ]
             },
             "upgrades": {
                 "unlock_building_radio": true
@@ -1855,20 +1721,11 @@
         },
         "build_in_researchcenter": {
             "improvements": {
-                "library": [
-                    1,
-                    -1
-                ],
-                "researchcenter": [
-                    -1,
-                    1
-                ]
+                "library": [ 1, -1 ],
+                "researchcenter": [ -1, 1 ]
             },
             "level": {
-                "population": [
-                    1,
-                    -1
-                ]
+                "population": [  1, -1]
             },
             "upgrades": {
                 "unlock_building_researchcenter": true
@@ -1876,29 +1733,17 @@
         },
         "build_in_robotFactory": {
             "improvements": {
-                "house": [
-                    2,
-                    -1
-                ],
-                "robotFactory": [
-                    -1,
-                    1
-                ]
+                "house": [ 2, -1 ],
+                "robotFactory": [ -1, 1 ]
             },
-            "population": [
-                5,
-                -1
-            ],
             "upgrades": {
                 "unlock_building_robots": true
             }
         },
         "build_in_shelter": {
             "improvements": {
-                "shelter": [
-                    -1,
-                    1
-                ]
+                "house": [ 2, -1 ],
+                "shelter": [ -1, 1 ]
             },
             "upgrades": {
                 "unlock_building_shelter": true
@@ -1907,14 +1752,8 @@
         "build_in_shrine": {
             "deity": true,
             "improvements": {
-                "house": [
-                    1,
-                    -1
-                ],
-                "shrine": [
-                    -1,
-                    1
-                ]
+                "house": [ 1, -1 ],
+                "shrine": [ -1, 1 ]
             }
         },
         "build_in_smithy": {
@@ -1922,19 +1761,9 @@
                 "exposed": false
             },
             "improvements": {
-                "house": [
-                    2,
-                    -1
-                ],
-                "smithy": [
-                    -1,
-                    10
-                ]
+                "house": [ 2, -1 ],
+                "smithy": [ -1, 10 ]
             },
-            "population": [
-                5,
-                -1
-            ],
             "upgrades": {
                 "unlock_building_smithy": true
             }
@@ -1944,22 +1773,9 @@
                 "exposed": false
             },
             "improvements": {
-                "camp": [
-                    1,
-                    -1
-                ],
-                "campfire": [
-                    1,
-                    -1
-                ],
-                "square": [
-                    0,
-                    1
-                ],
-                "storage": [
-                    2,
-                    -1
-                ]
+                "camp": [ 1, -1  ],
+                "campfire": [ 1, -1 ],
+                "square": [ 0, 1 ]
             },
             "upgrades": {
                 "unlock_building_square": true
@@ -1970,20 +1786,11 @@
                 "exposed": false
             },
             "improvements": {
-                "market": [
-                    1,
-                    -1
-                ],
-                "stable": [
-                    -1,
-                    2
-                ]
+                "market": [ 1, -1 ],
+                "stable": [ -1, 2 ]
             },
             "level": {
-                "population": [
-                    1,
-                    -1
-                ]
+                "population": [ 1, -1 ]
             },
             "upgrades": {
                 "unlock_building_stable": true
@@ -1991,10 +1798,7 @@
         },
         "build_in_storage": {
             "improvements": {
-                "storage": [
-                    -1,
-                    10
-                ]
+                "storage": [ -1, 10 ]
             }
         },
         "build_in_temple": {
@@ -2003,24 +1807,11 @@
             },
             "deity": true,
             "improvements": {
-                "house": [
-                    2,
-                    -1
-                ],
-                "storage": [
-                    2,
-                    -1
-                ],
-                "temple": [
-                    0,
-                    1
-                ]
+                "house": [ 2, -1 ],
+                "temple": [ 0, 1 ]
             },
             "level": {
-                "population": [
-                    1,
-                    -1
-                ]
+                "population": [ 1, -1 ]
             }
         },
         "build_in_tradepost": {
@@ -2028,14 +1819,8 @@
                 "isReachableByTribeTraders": true
             },
             "improvements": {
-                "house": [
-                    1,
-                    -1
-                ],
-                "tradepost": [
-                    0,
-                    1
-                ]
+                "house": [ 2, -1 ],
+                "tradepost": [ 0, 1 ]
             },
             "numCamps": 2,
             "upgrades": {

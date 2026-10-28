@@ -25,6 +25,7 @@ function (Ash, PlayerActionData, ObjectUtils, GameConstants, ImprovementConstant
 		DISABLED_REASON_NOT_IN_CAMP: "ui.action.disabled_reason_not_in_camp",
 		DISABLED_REASON_NOT_REACHABLE_BY_TRADERS: "Camp not reachable by traders.",
 		DISABLED_REASON_POPULATION: "DISABLED_REASON_POPULATION",
+		DISABLED_REASON_HABITABILITY: "DISABLED_REASON_HABITABILITY",
 		DISABLED_REASON_PROJECT_IN_PROGRESS: "ui.action.disabled_reason_project_in_progress",
 		DISABLED_REASON_RAID: "ui.action.disabled_reason_raid",
 		DISABLED_REASON_SCOUTED: 'DISABLED_REASON_SCOUTED',

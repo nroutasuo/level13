@@ -226,6 +226,7 @@ define([
 			// reasons that usually allow visibility
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_MAX_IMPROVEMENT_LEVEL) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_MAX_IMPROVEMENTS) return true;
+			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_MIN_IMPROVEMENTS) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_SECTOR_FEATURES) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_EXPOSED) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_VISION) return true;
@@ -468,6 +469,19 @@ define([
 				let campOrdinal = GameGlobals.worldState.getCampOrdinal(positionComponent.level);
 	
 				var currentPopulation = campComponent ? Math.floor(campComponent.population) : 0;
+
+				if (requirements.upgrades) {
+					let upgradeRequirements = requirements.upgrades;
+					for (let upgradeID in upgradeRequirements) {
+						let requiredValue = upgradeRequirements[upgradeID];
+						let currentValue = this.tribeUpgradesNodes.head.upgrades.hasUpgrade(upgradeID);
+						let name = TextConstants.getUpgradeDisplayName(upgradeID);
+						let trueReason = this.getDisabledReasonVO(null, null, PlayerActionConstants.DISABLED_REASON_UPGRADE, "Upgrade already researched (" + name + ")");
+						let falseReason = this.getDisabledReasonVO("ui.action.disabled_reason_upgrade_missing", name, PlayerActionConstants.DISABLED_REASON_UPGRADE);
+						let result = this.checkRequirementsBoolean(requiredValue, currentValue, trueReason, falseReason);
+						if (result) return result;
+					}
+				}
 				
 				if (requirements.actionsAvailable) {
 					let requiredActions = requirements.actionsAvailable;
@@ -760,19 +774,6 @@ define([
 								return { value: 0, reason: this.getDisabledReasonVO(null, null, null, "Blocked by status: " + perk.name) };
 							}
 						}
-					}
-				}
-
-				if (requirements.upgrades) {
-					let upgradeRequirements = requirements.upgrades;
-					for (let upgradeID in upgradeRequirements) {
-						let requiredValue = upgradeRequirements[upgradeID];
-						let currentValue = this.tribeUpgradesNodes.head.upgrades.hasUpgrade(upgradeID);
-						let name = TextConstants.getUpgradeDisplayName(upgradeID);
-						let trueReason = this.getDisabledReasonVO(null, null, PlayerActionConstants.DISABLED_REASON_UPGRADE, "Upgrade already researched (" + name + ")");
-						let falseReason = this.getDisabledReasonVO("ui.action.disabled_reason_upgrade_missing", name, PlayerActionConstants.DISABLED_REASON_UPGRADE);
-						let result = this.checkRequirementsBoolean(requiredValue, currentValue, trueReason, falseReason);
-						if (result) return result;
 					}
 				}
 
@@ -1091,6 +1092,14 @@ define([
 						let requiredValue = requirements.camp.overcrowded;
 						let housingCap = CampConstants.getHousingCap(improvementsComponent);
 						let currentValue = currentPopulation > housingCap;
+						let result = this.checkRequirementsBoolean(requiredValue, currentValue);
+						if (result) return result;
+					}
+
+					if (typeof requirements.camp.lowDefences !== "undefined") {
+						let requiredValue = requirements.camp.lowDefences;
+						let danger = GameGlobals.campHelper.getCampRaidDanger(campSector);
+						let currentValue = GameGlobals.campBalancingHelper.hasRaidDangerPenalty(danger);
 						let result = this.checkRequirementsBoolean(requiredValue, currentValue);
 						if (result) return result;
 					}
@@ -1540,6 +1549,7 @@ define([
 						let result = this.checkRequirementsRange(range, value,
 							"Not enough people on this level",
 							"Too many people on this level",
+							null, null, PlayerActionConstants.DISABLED_REASON_HABITABILITY
 						);
 						if (result) return result;
 					}
