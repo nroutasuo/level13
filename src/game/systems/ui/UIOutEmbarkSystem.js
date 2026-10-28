@@ -35,6 +35,7 @@ define([
 		addToEngine: function (engine) {
 			this.playerPosNodes = engine.getNodeList(PlayerPositionNode);
 			this.playerLocationNodes = engine.getNodeList(PlayerLocationNode);
+			GlobalSignals.add(this, GlobalSignals.tabInitSignal, this.onTabInit)
 			GlobalSignals.add(this, GlobalSignals.tabChangedSignal, this.onTabChanged)
 			GlobalSignals.add(this, GlobalSignals.pageSetUpSignal, this.setupElements)
 			
@@ -113,7 +114,6 @@ define([
 			var campResourcesAcc = GameGlobals.resourcesHelper.getCurrentStorageAccumulation(false);
 			var bagComponent = this.playerPosNodes.head.entity.get(BagComponent);
 			var selectedCapacity = 0;
-			var selectedAmount;
 			
 			var selectedWater = 0;
 			var selectedFood = 0;
@@ -133,7 +133,7 @@ define([
 					var inputMin = 0;
 					var val = $(this).children("td").children(".stepper").children("input").val();
 					GameGlobals.uiFunctions.updateStepper("#" + $(stepper).attr("id"), val, inputMin, inputMax)
-					selectedAmount = Math.max(0, val);
+					let selectedAmount = Math.max(0, val);
 					if (!isCurrency) selectedCapacity += selectedAmount * BagConstants.getResourceCapacity(resourceName);
 					
 					$(this).toggleClass("container-dimmed", val <= 0 || inputMax <= 0);
@@ -146,28 +146,42 @@ define([
 			});
 			
 			// Items steppers
-			var itemsComponent = this.playerPosNodes.head.entity.get(ItemsComponent);
+			let selectedItemsByCategory = {}; 
+			let itemsComponent = this.playerPosNodes.head.entity.get(ItemsComponent);
 			var visibleItemTRs = 0;
-			$.each($("#embark-items tr"), function () {
-				var itemID = $(this).attr("id").split("-")[2];
-				var count = itemsComponent.getCountById(itemID, true);
-				var item = itemsComponent.getItem(itemID, null, true, true);
+			$.each($("#embark-items table tr"), function () {
+				let itemID = $(this).attr("id").split("-")[2];
+				let count = itemsComponent.getCountById(itemID, true);
+				let item = itemsComponent.getItem(itemID, null, true, true);
+				let category = ItemConstants.getItemCategory(item);
 				if (item && item.equipped) count -= 1;
-				var visible = count > 0;
+				let visible = count > 0;
 				if (visible) visibleItemTRs++;
 				GameGlobals.uiFunctions.toggle($(this), visible);
+
 				if (visible) {
-					var stepper = $(this).children("td").children(".stepper");
-					var inputMin = 0;
-					var inputMax = Math.min(Math.floor(count));
-					var inputValue = $(stepper).children("input").val();
-					var val = Math.max(inputValue, inputMin);
+					let stepper = $(this).children("td").children(".stepper");
+					let inputMin = 0;
+					let inputMax = Math.min(Math.floor(count));
+					let inputValue = $(stepper).children("input").val();
+					let val = Math.max(inputValue, inputMin);
 					GameGlobals.uiFunctions.updateStepper("#" + $(stepper).attr("id"), val, inputMin, inputMax)
-					selectedAmount = Math.max(0, $(stepper).children("input").val());
+					let selectedAmount = Math.max(0, $(stepper).children("input").val());
+
+					if (!selectedItemsByCategory[category]) selectedItemsByCategory[category] = 0;
+					selectedItemsByCategory[category] += selectedAmount;
+
 					selectedCapacity += selectedAmount * BagConstants.getItemCapacity(itemsComponent.getItem(itemID, null, true, true));
 					
 					$(this).toggleClass("container-dimmed", val <= 0 || inputMax <= 0);
 				}
+			});
+
+			// Item category headers
+			$.each($("#embark-items .collapsible-header"), function () {
+				let category = $(this).attr("data-item-category");
+				let $label = $(this).find(".header-count");
+				$label.text("(" + (selectedItemsByCategory[category] || 0) + ")");
 			});
 			
 			GameGlobals.uiFunctions.toggle("#embark-items-container", visibleItemTRs > 0);
@@ -236,39 +250,72 @@ define([
 		
 		regenrateEmbarkItems: function () {
 			$("#embark-items").empty();
+
+			let div = "<div class='collapsible-container-group'>";
+
 			let itemsComponent = this.playerPosNodes.head.entity.get(ItemsComponent);
 			let uniqueItems = itemsComponent.getUniqueByID(true);
 			uniqueItems = uniqueItems.sort(UIConstants.sortItemsByType);
 			uniqueItems = uniqueItems.filter(item => !item.broken);
 
+			let uniqueItemsByCategory = {};
+
 			for (let i = 0; i < uniqueItems.length; i++) {
-				let item = uniqueItems[i];
-				let itemName = ItemConstants.getItemDisplayName(item);
-				let baseItemId = ItemConstants.getBaseItemID(item.id);
-				if (item.type === ItemConstants.itemTypes.uniqueEquipment) continue;
-				if (item.type === ItemConstants.itemTypes.artefact) continue;
-				if (item.type === ItemConstants.itemTypes.trade) continue;
-				if (item.type === ItemConstants.itemTypes.note) continue;
-				if (item.type === ItemConstants.itemTypes.ingredient) continue;
-				if (item.type === ItemConstants.itemTypes.note) continue;
-				if (item.type === ItemConstants.itemTypes.voucher) {
+				let itemVO = uniqueItems[i];
+				let type = itemVO.type;
+				let category = ItemConstants.getItemCategory(itemVO);
+
+				// types you can't select
+				if (type === ItemConstants.itemTypes.uniqueEquipment) continue;
+				if (type === ItemConstants.itemTypes.artefact) continue;
+				if (type === ItemConstants.itemTypes.trade) continue;
+				if (type === ItemConstants.itemTypes.note) continue;
+
+				if (type === ItemConstants.itemTypes.voucher) {
+					let baseItemId = ItemConstants.getBaseItemID(itemVO.id);
 					let useAction = "use_item_" + baseItemId;
 					let useActionReqs = GameGlobals.playerActionsHelper.getReqs(useAction);
 					if (useActionReqs && useActionReqs.inCamp) continue;
 				}
-				
-				let count = itemsComponent.getCount(item, true);
-				let showCount = item.equipped ? count - 1 : count;
-				if (item.equipped && count === 1) continue;
-				
-				$("#embark-items").append(
-					"<tr id='embark-assign-" + item.id + "'>" +
-					"<td class='dimmable'><img src='" + item.icon + "'/><span>" + itemName + "</span></td>" +
-					"<td><div class='stepper' id='stepper-embark-" + item.id + "'></div></td>" +
-					"<td class='list-amount dimmable'><span> / " + showCount + "</span></div></td>" +
-					"</tr>"
-				);
+
+				if (!uniqueItemsByCategory[category]) uniqueItemsByCategory[category] = [];
+				uniqueItemsByCategory[category].push(itemVO);
 			}
+
+			for (let category in uniqueItemsByCategory) {
+				let table = "<table id='emark-items-" + category + "' data-item-category='" + category + "' class='fullwidth'>";
+				let items = uniqueItemsByCategory[category];
+
+				for (let i = 0; i < items.length; i++) {
+					let itemVO = items[i];
+					let itemName = ItemConstants.getItemDisplayName(itemVO);
+					
+					let count = itemsComponent.getCount(itemVO, true);
+					let showCount = itemVO.equipped ? count - 1 : count;
+					if (itemVO.equipped && count === 1) continue;
+
+					table +=
+						"<tr id='embark-assign-" + itemVO.id + "'>" +
+						"<td class='dimmable horizontal-icon-label-container'><img src='" + itemVO.icon + "'/><span class='label'>" + itemName + "</span></td>" +
+						"<td><div class='stepper' id='stepper-embark-" + itemVO.id + "'></div></td>" +
+						"<td class='list-amount dimmable'><span> / " + showCount + "</span></div></td>" +
+						"</tr>";
+				}
+
+				table += "</table>";
+
+				let isOpenByDefault = category == ItemConstants.itemCategories.consumable;
+				let itemTypeName = ItemConstants.getItemCategoyDisplayName(category);
+				let header = "<p class='collapsible-header' data-item-category='" + category + "'>" + itemTypeName + " <span class='header-count'>0</span></p>"
+				let content = "<div class='collapsible-content'>" + table + "</div>"
+				div += "<div class='collapsible-container' id='embark-items-category-" + category + "' data-start-open='" + isOpenByDefault + "'>" + header + content + "</div>";
+			}
+
+			div += "</div>";
+
+			$("#embark-items").append(div);
+
+			GameGlobals.uiFunctions.registerCollapsibleContainerListeners("#embark-items");
 			GameGlobals.uiFunctions.generateSteppers("#embark-items");
 			GameGlobals.uiFunctions.registerStepperListeners("#embark-items");
 			this.registerStepperListeners("#embark-items");
@@ -281,7 +328,7 @@ define([
 				GameGlobals.gameState.uiStatus.leaveCampRes[resourceName] = selectedVal;
 			});
 			
-			$.each($("#embark-items tr"), function () {
+			$.each($("#embark-items table tr"), function () {
 				let itemID = $(this).attr("id").split("-")[2];
 				let selectedVal = parseInt($(this).children("td").children(".stepper").children("input").val());
 				GameGlobals.gameState.uiStatus.leaveCampItems[itemID] = selectedVal;
@@ -315,6 +362,17 @@ define([
 				sys.updateSteppers();
 			});
 		},
+
+		onTabInit: function (tabID) {
+			if (tabID !== GameGlobals.uiFunctions.elementIDs.tabs.embark) return;
+
+			let posComponent = this.playerPosNodes.head.position;
+			if (!posComponent.inCamp) return;
+			
+			this.regenrateEmbarkItems();
+			this.initLeaveCampRes();
+			this.initLeaveCampItems();
+		},
 		
 		onTabChanged: function () {
 			if (GameGlobals.gameState.uiStatus.currentTab !== GameGlobals.uiFunctions.elementIDs.tabs.embark) {
@@ -324,15 +382,10 @@ define([
 				this.wasActive = false;
 				return;
 			}
-			var posComponent = this.playerPosNodes.head.position;
-			if (!posComponent.inCamp) return;
-			
-			this.regenrateEmbarkItems();
-			this.initLeaveCampRes();
-			this.initLeaveCampItems();
-			this.refresh();
 			
 			this.wasActive = true;
+
+			this.refresh();
 		},
 		
 		

@@ -366,6 +366,9 @@ th.th-text {
 img {
   transition: all 0.15s;
 }
+.horizontal-icon-label-container img {
+  padding-right: 2px;
+}
 body {
   font-family: Arial, sans-serif;
   font-size: 1em;

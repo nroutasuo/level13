@@ -296,6 +296,14 @@ function (Ash, ItemData, Text, ArrayUtils, MathUtils, PlayerActionConstants, Sec
 		getItemTypeDisplayNameKey: function (type, short) {
 			return "game.item.type_" + type + "_name" + (short ? "_short" : "");
 		},
+		
+		getItemCategoyDisplayName: function (category) {
+			return Text.t(this.getItemCategoyDisplayNameKey(category));
+		},
+		
+		getItemCategoyDisplayNameKey: function (category) {
+			return "game.item.category_" + category + "_name";
+		},
 
 		getQualityDisplayName: function (quality) {
 			return quality;

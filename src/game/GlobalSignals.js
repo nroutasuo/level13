@@ -11,6 +11,7 @@ define(['ash',], function (Ash) {
 		pageSetUpSignal:new Ash.Signals.Signal(),
 		gameShownSignal: new Ash.Signals.Signal(),
 		tabClosedSignal: new Ash.Signals.Signal(),
+		tabInitSignal: new Ash.Signals.Signal(),
 		tabChangedSignal: new Ash.Signals.Signal(),
 		tabOpenedSignal: new Ash.Signals.Signal(),
 		actionButtonClickedSignal: new Ash.Signals.Signal(),

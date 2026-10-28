@@ -99,7 +99,7 @@ define([
 				let content = "<div class='collapsible-content'>" + tbl + "</div>"
 				let containerID = this.getItemCraftContainerID(type);
 				let container = "<div class='collapsible-container' id='" + containerID + "'>" + header + content + "</div>";
-				div = div + container;
+				div += container;
 			}
 
 			div = div + "</div>";

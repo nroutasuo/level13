@@ -917,7 +917,7 @@ define(['ash',
 			if (!showName) div = "<div class='info-callout-target info-callout-target-small' description='" + displayName + "'>" + div;
 			else if (showChange) div = "<div class='info-callout-target' description=''>" + div;
 
-			div += "<span class='icon'>";
+			div += "<span class='icon' style='padding-right: 2px'>";
 			div += this.getResourceImg(name);
 			if (!showName && !showChange) div += "</div>";
 			div += "</span>";

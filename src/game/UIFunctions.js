@@ -300,7 +300,8 @@ define(['ash',
 					sys.toggleCollapsibleContainer($(this), !wasVisible);
 				});
 				$.each($(scope + " .collapsible-header"), function () {
-					sys.toggleCollapsibleContainer($(this), false);
+					let isOpen = $(this).parent().attr("data-start-open") || false;
+					sys.toggleCollapsibleContainer($(this), isOpen);
 				});
 			},
 
@@ -405,10 +406,12 @@ define(['ash',
 
 				this.transitionElementsOut(transitionElements, fadeOutDuration, transitionDuration, fadeInDuration);
 
+				if (callbacks.toggledOut) callbacks.toggledOut();
+
 				transition.currentTimeoutID = setTimeout(function () {
 					GameGlobals.uiFunctions.transitionElementsIn(transitionElements, fadeOutDuration, transitionDuration, fadeInDuration);
 
-					if (callbacks.toggled) callbacks.toggled();
+					if (callbacks.toggledIn) callbacks.toggledIn();
 					
 					transition.currentTimeoutID = setTimeout(function () {
 						GameGlobals.uiFunctions.completeTransition();
@@ -828,7 +831,8 @@ define(['ash',
 
 				let callbacks = {
 					started: () => GlobalSignals.tabClosedSignal.dispatch(previousTabID),
-					toggled: () => GameGlobals.uiFunctions.setTab(tabID, tabProps),
+					toggledOut: () => GlobalSignals.tabInitSignal.dispatch(tabID),
+					toggledIn: () => GameGlobals.uiFunctions.setTab(tabID, tabProps),
 					completed: () => GlobalSignals.tabOpenedSignal.dispatch(tabID),
 				};
 				
@@ -845,7 +849,6 @@ define(['ash',
 			setTab: function (tabID, tabProps) {
 				$("#switch-tabs li").removeClass("selected");
 				$("#switch-tabs li#" + tabID).addClass("selected");
-				$("#tab-header h2").text(tabID);
 
 				GameGlobals.gameState.uiStatus.currentTab = tabID;
 
@@ -1002,10 +1005,10 @@ define(['ash',
 						}
 					});
 
-					var selectedItems = {};
-					$.each($("#embark-items tr"), function () {
-						var itemID = $(this).attr("id").split("-")[2];
-						var selectedVal = parseInt($(this).children("td").children(".stepper").children("input").val());
+					let selectedItems = {};
+					$.each($("#embark-items table tr"), function () {
+						let itemID = $(this).attr("id").split("-")[2];
+						let selectedVal = parseInt($(this).children("td").children(".stepper").children("input").val());
 						selectedItems[itemID] = selectedVal;
 					});
 
