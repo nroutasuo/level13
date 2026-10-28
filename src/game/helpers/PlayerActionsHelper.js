@@ -2980,6 +2980,42 @@ define([
 				if (reputation > 0) entries.push("Reputation: +" + reputation);
 			}
 
+			let improveLevelEffectDescriptions = [
+				 { action: "build_in_campfire", label: "rumours", value: (count, level) => CampConstants.getCampfireRumourGenerationPerSecond(count, level, accSpeedPopulation) },
+				 { action: "improve_in_campfire", label: "rumours", value: (count, level) => CampConstants.getCampfireRumourGenerationPerSecond(count, level, accSpeedPopulation) },
+				 { action: "build_in_inn", label: "rumours", value: (count, level) => CampConstants.getInnRumourGenerationPerSecond(count, level, accSpeedPopulation) },
+				 { action: "improve_in_inn", label: "rumours", value: (count, level) => CampConstants.getInnRumourGenerationPerSecond(count, level, accSpeedPopulation) },
+				 { action: "build_in_market", label: "rumours", value: (count, level) => CampConstants.getMarketRumourGenerationPerSecond(count, level, accSpeedPopulation) },
+				 { action: "improve_in_market", label: "rumours", value: (count, level) => CampConstants.getMarketRumourGenerationPerSecond(count, level, accSpeedPopulation) },
+				 { action: "build_in_library", label: "evidence", value: (count, level) => CampConstants.getLibraryEvidenceGenerationPerSecond(count, level) },
+				 { action: "improve_in_library", label: "evidence", value: (count, level) => CampConstants.getLibraryEvidenceGenerationPerSecond(count, level) },
+				 { action: "improve_in_researchcenter", label: "evidence", value: (count, level, majorLevel) => CampConstants.getResearchCenterEvidenceGenerationPerSecond(count, level, majorLevel) },
+				 { action: "build_in_researchcenter", label: "evidence", value: (count, level, majorLevel) => CampConstants.getResearchCenterEvidenceGenerationPerSecond(count, level, majorLevel) },
+				 { action: "build_in_temple", label: "hope", value: (count, level) => CampConstants.getTempleHopeGenerationPerSecond(count, level) },
+				 { action: "improve_in_temple", label: "hope", value: (count, level) => CampConstants.getTempleHopeGenerationPerSecond(count, level) },
+			];
+
+			for (let i = 0; i < improveLevelEffectDescriptions.length; i++) {
+				let def = improveLevelEffectDescriptions[i];
+				if (action !== def.action) continue;
+				
+				let improvementName = this.getImprovementNameForAction(action);
+				let isBuild = action.startsWith("build_");
+
+				let currentCount = improvementsComponent.getCount(improvementName);
+				let currentLevel = improvementsComponent.getLevel(improvementName);
+				let currentMajorLevel = ImprovementConstants.getMajorLevel(improvementName, currentLevel);
+
+				let nextCount = isBuild ? currentCount + 1 : currentCount;
+				let nextLevel = isBuild ? currentLevel : currentLevel + 1;
+				let nextMajorLevel = ImprovementConstants.getMajorLevel(improvementName, nextLevel);
+
+				let currentValue = def.value(currentCount, currentLevel, currentMajorLevel);
+				let nextValue = def.value(nextCount, nextLevel, nextMajorLevel);
+
+				entries.push(Text.t("ui.common.value_and_name_plus", { name: Text.t("game.stats." + def.label + "_name"), value: UIConstants.getAccumulationText(nextValue - currentValue) }));
+			}
+
 			if (baseAction.indexOf("use_item") == 0) {
 				let itemID = this.getActionIDParam(action);
 				let useItemRewards = GameGlobals.playerActionResultsHelper.getUseItemRewards(itemID);
@@ -2989,24 +3025,6 @@ define([
 						entries.push(useItemRewardsMsg);
 					}
 				}
-			}
-
-			if (action == "build_in_campfire") {
-				var campfireCount = improvementsComponent.getCount(improvementNames.campfire);
-				var campfireLevel = improvementsComponent.getLevel(improvementNames.campfire);
-
-				let current = CampConstants.getCampfireRumourGenerationPerSecond(campfireCount, campfireLevel, accSpeedPopulation);
-				let next = CampConstants.getCampfireRumourGenerationPerSecond(campfireCount + 1, campfireLevel, accSpeedPopulation);
-				entries.push("Rumours: +" + UIConstants.getAccumulationText(next - current));
-			}
-
-			if (action == "improve_in_campfire") {
-				var campfireCount = improvementsComponent.getCount(improvementNames.campfire);
-				var campfireLevel = improvementsComponent.getLevel(improvementNames.campfire);
-
-				let current = CampConstants.getCampfireRumourGenerationPerSecond(campfireCount, campfireLevel, accSpeedPopulation);
-				let next = CampConstants.getCampfireRumourGenerationPerSecond(campfireCount, campfireLevel + 1, accSpeedPopulation);
-				entries.push("Rumours: +" + UIConstants.getAccumulationText(next - current));
 			}
 
 			if (action == "scavenge_heap") {
