@@ -153,7 +153,7 @@ define([
 			let isDisabledOnlyForCooldown = !isDisabled && hasCooldown;
 			let showDescription = disabledReason.baseReason != PlayerActionConstants.DISABLED_REASON_MAX_IMPROVEMENT_LEVEL;
 			
-			this.updateButtonCalloutDescription($button, action, buttonStatus, buttonElements, showDescription);
+			this.updateButtonCalloutDescription($button, action, buttonStatus, isHardDisabled, buttonElements, showDescription);
 
 			// override empty callout for buttons that normally don't have callout but show disabled reason when disabled (such as "take all")
 			let showReason = isHardDisabled || isDisabledOnlyForCooldown;
@@ -190,10 +190,11 @@ define([
 			this.updateButtonCooldownOverlays($button, action, buttonStatus, buttonElements, sectorEntity, isHardDisabled, costsStatus);
 		},
 		
-		updateButtonCalloutDescription: function ($button, action, buttonStatus, buttonElements, showDescription) {
+		updateButtonCalloutDescription: function ($button, action, buttonStatus, isHardDisabled, buttonElements, showDescription) {
 			let baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
 			let dynamicDescription = GameGlobals.playerActionsHelper.getEffectDescription(action);
-			let showDynamicDescription = showDescription && dynamicDescription && dynamicDescription.length > 0;
+			
+			let showDynamicDescription = showDescription && dynamicDescription && dynamicDescription.length > 0 && !isHardDisabled;
 
 			GameGlobals.uiFunctions.toggle(buttonElements.dynamicDescriptionSpanContainer, showDynamicDescription);
 			if (showDynamicDescription) {
