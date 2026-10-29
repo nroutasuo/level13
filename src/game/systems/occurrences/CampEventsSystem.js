@@ -771,8 +771,6 @@ define([
 				return defaultWeight;
 			}
 
-			debugger
-
 			allowedTypes = allowedTypes || allAllowedTypes;
 
 			let possibleTypes = [];

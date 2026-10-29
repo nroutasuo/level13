@@ -154,7 +154,6 @@ define(function () {
 			}
 
 			if (!color) {
-				debugger
 				log.w("No such color: " + name);
 				return "#000";
 			}
