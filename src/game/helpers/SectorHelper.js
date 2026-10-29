@@ -471,7 +471,7 @@ define([
 			return false;
 		},
 		
-		hasCollectibleResource: function (resourceName, includeUnbuilt) {
+		hasCollectibleResource: function (resourceName, includeUnbuilt, includeUnbuildable) {
 			var featuresComponent = this.playerLocationNodes.head.entity.get(SectorFeaturesComponent);
 			var statusComponent = this.playerLocationNodes.head.entity.get(SectorStatusComponent);
 			var improvements = this.playerLocationNodes.head.entity.get(SectorImprovementsComponent);
@@ -481,8 +481,8 @@ define([
 			if (isScouted && featuresComponent.resourcesCollectable.getResource(resourceName) > 0) {
 				return includeUnbuilt || improvements.getVO(this.getCollectorName(resourceName)).count > 0;
 			}
-			if (isScouted && resourceName == resourceNames.water && featuresComponent.hasSpring) {
-				return includeUnbuilt || improvements.getVO(this.getCollectorName(resourceName)).count > 0;
+			if (isScouted && includeUnbuildable && resourceName == resourceNames.water && featuresComponent.hasSpring) {
+				return true;
 			}
 		},
 		

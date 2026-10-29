@@ -200,7 +200,7 @@ define([
 				if (includeScavenge && this.hasScavengeableResource(resourceName)) {
 					return true;
 				}
-				if (this.hasCollectibleResource(resourceName, includeUnbuiltCollectible)) {
+				if (this.hasCollectibleResource(resourceName, includeUnbuiltCollectible, true)) {
 					return true;
 				}
 			}
@@ -216,8 +216,8 @@ define([
 			return GameGlobals.sectorHelper.hasScavengeableResource(resourceName);
 		},
 		
-		hasCollectibleResource: function (resourceName, includeUnbuilt) {
-			return GameGlobals.sectorHelper.hasCollectibleResource(resourceName, includeUnbuilt);
+		hasCollectibleResource: function (resourceName, includeUnbuilt, includeUnbuildable) {
+			return GameGlobals.sectorHelper.hasCollectibleResource(resourceName, includeUnbuilt, includeUnbuildable);
 		},
 		
 		moveTo: function (level, sectorX, sectorY, inCamp, action, isInstant) {
