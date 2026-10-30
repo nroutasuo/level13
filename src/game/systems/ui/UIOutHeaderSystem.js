@@ -842,7 +842,7 @@ define([
 		},
 		
 		getPerkDescription: function (perk, isResting) {
-			let desc = perk.name;
+			let desc = Text.t(TextConstants.getTextKeyWithFallback("ui.perks." + perk.id + "_name", perk.name));
 			let detailText = UIConstants.getPerkDetailText(perk, isResting);
 			if (detailText.length > 0) desc += " (" + detailText + ")";
 			return desc;

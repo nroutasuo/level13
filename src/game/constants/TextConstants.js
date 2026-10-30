@@ -108,13 +108,32 @@ function (Ash, TextData, ArrayUtils, MathUtils, ObjectUtils, DescriptionMapper, 
 		},
 
 		getTextKeyWithFallback: function (key, fallback) {
-			if (Text.hasKey(key)) return key;
-			if (fallback && Text.hasKey(fallback)) return fallback;
-			let keyStripped = key.replace(/_\d+/, "")
-			if (Text.hasKey(keyStripped)) return keyStripped;
-			let fallbackStripped = fallback ? fallback.replace(/_\d+/, "") : null;
-			if (fallbackStripped && Text.hasKey(fallbackStripped)) return fallbackStripped;
+			let validKey = this.getValidTextKey(key);
+			if (validKey) return validKey;
+
+			let validFallback = this.getValidTextKey(fallback);
+			if (validFallback) return validFallback;
+			
 			return fallback || key;
+		},
+
+		getValidTextKey: function (key) {
+			if (Text.hasKey(key)) return key;
+			let keyNormalised = this.normaliseTextKey(key);
+			if (Text.hasKey(keyNormalised)) return keyNormalised;
+			let keyStripped = this.stripTextKey(key);
+			if (Text.hasKey(keyStripped)) return keyStripped;
+			let keyNormalizedAndStripped = this.normaliseTextKey(this.stripTextKey(key));
+			if (Text.hasKey(keyNormalizedAndStripped)) return keyNormalizedAndStripped;
+			return null;
+		},
+
+		normaliseTextKey: function (key) {
+ 			return key ? key.replace("-", "_") : key;
+		},
+
+		stripTextKey: function (key) {
+			return key ? key.replace(/_\d+/, "") : key;
 		},
 		
 		sentencify: function (s) {

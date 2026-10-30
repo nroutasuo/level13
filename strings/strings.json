@@ -3240,6 +3240,16 @@
 			"explorer_ability_type_stat_rumours_name": "decoding (rumours)",
 			"explorer_injured_in_party_hint": "Switch this explorer out of the exploration party so they can heal their injuries"
 		},
+		"perks": {
+			"drained_effect_description": "Slept outside",
+			"drained_name": "Unrested",
+			"luck_negative_effect_description": "Higher chance of negative random events when exploring",
+			"luck_positive_effect_description": "Lower chance of negative random events when exploring",
+			"restart_completion_name": "Dreams of escape",
+			"restart_small_name": "Dreams of past lives",
+			"tired_effect_description": "Low stamina",
+			"tired_name": "Tired"
+		},
 		"projects": {
 			"available_projects_header": "Available projects",
 			"built_projects_header": "Built projects",

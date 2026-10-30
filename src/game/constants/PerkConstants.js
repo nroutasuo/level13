@@ -18,6 +18,7 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 			hunger: "hunger",
 			thirst: "thirst",
 			tired: "tired",
+			drained: "drained", // slept outside
 			blessed: "blessed",
 			blessedShort: "blessedShort",
 			cursed: "cursed",
@@ -253,6 +254,7 @@ define(['ash', 'game/vos/PerkVO'], function (Ash, PerkVO) {
 	PerkConstants.perkDefinitions.encounter.push(new PerkVO(PerkConstants.perkIds.rattlefunk, "Rattlefunk", PerkConstants.perkTypes.encounter, 5, "img/items/transmitter.png"));
 	
 	PerkConstants.perkDefinitions.visualNegative.push(new PerkVO(PerkConstants.perkIds.tired, "Tired", "VisualN", 0, "img/items/perk-tired.png"));
+	PerkConstants.perkDefinitions.visualNegative.push(new PerkVO(PerkConstants.perkIds.drained, "Drained", "VisualN", 0, "img/items/perk-drained.png"));
 
 	PerkConstants.perkDefinitions.visualPositive.push(new PerkVO(PerkConstants.perkIds.grit, "Grit", "VisualP", 0, "img/items/perk-grit.png"));
 	

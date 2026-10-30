@@ -766,6 +766,7 @@ define(['ash',
 			}
 
 			let effect = perk.type;
+
 			switch (perk.type) {
 				case PerkConstants.perkTypes.movement:
 					effect = "movement cost";
@@ -778,10 +779,13 @@ define(['ash',
 					return "Higher random encounter chance (" + Math.round(PerkConstants.getCurrentEffect(perk)) + "x)";
 				case PerkConstants.perkTypes.luck:
 					if (perk.effect > 0) {
-						return "Lower probability of negative random events when exploring";
+						return Text.t("ui.perks.luck_positive_effect_description");
 					} else { 
-						return "Higher probability of negative random events when exploring";
+						return Text.t("ui.perks.luck_negative_effect_description");
 					}
+				default:
+					let validKey = TextConstants.getValidTextKey("ui.perks." + perk.id + "_effect_description")
+					if (validKey) effect = Text.t(defaultKey); 
 			}
 
 			return effect + " " + value;

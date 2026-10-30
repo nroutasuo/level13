@@ -104,12 +104,21 @@ define([
 		
 		updateStatusPerks: function () {
 			if (!this.locationNodes.head) return;
+
 			let isTired = this.playerNodes.head.stamina.stamina < 100;
 			let isResting = this.isResting();
+
 			if (isTired && !isResting) {
 				this.addOrUpdatePerk(PerkConstants.perkIds.tired);
 			} else {
-				this.deactivatePerk(PerkConstants.perkIds.tired, 0);
+				this.deactivatePerk(PerkConstants.perkIds.tired);
+			}
+
+			let isDrained = GameGlobals.playerHelper.hasRestedThisExcursion();
+			if (isDrained && !isResting) {
+				this.addOrUpdatePerk(PerkConstants.perkIds.drained);
+			} else {
+				this.deactivatePerk(PerkConstants.perkIds.drained);
 			}
 		},
 		
@@ -176,7 +185,7 @@ define([
 			let msg = "";
 			switch (perkID) {
 				case PerkConstants.perkIds.hazardCold:
-					msg = "It's unbearably cold.";
+					msg = "The cold air pierces skin and bone.";
 					break;
 					
 				case PerkConstants.perkIds.hazardPoison:
@@ -232,6 +241,7 @@ define([
 					break;
 					
 				case PerkConstants.perkIds.tired:
+				case PerkConstants.perkIds.drained:
 					return;
 					
 				default:
@@ -269,6 +279,7 @@ define([
 					break;
 					
 				case PerkConstants.perkIds.tired:
+				case PerkConstants.perkIds.drained:
 					break;
 					
 				case PerkConstants.perkIds.lightBeacon:
