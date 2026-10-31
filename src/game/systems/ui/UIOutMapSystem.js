@@ -608,7 +608,7 @@ define([
 			let statusComponent = this.selectedSector.get(SectorStatusComponent);
 			let localesComponent = sector.get(SectorLocalesComponent);
 			let improvements = sector.get(SectorImprovementsComponent);
-			let unScoutedLocales = localesComponent.locales.length - statusComponent.getNumLocalesScouted();
+			let unScoutedLocales = GameGlobals.sectorHelper.getNumUnscoutedLocales(sector);
 			let numUnexaminedSpots = GameGlobals.sectorHelper.getNumUnexaminedSpots(sector);
 			let hasTunnel = localesComponent.locales.filter(localeVO => localeVO.type === localeTypes.shortcut).length > 0;
 			

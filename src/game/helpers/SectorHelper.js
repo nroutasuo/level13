@@ -362,7 +362,8 @@ define([
 		getNumUnscoutedLocales: function (sector) {
 			let statusComponent = sector.get(SectorStatusComponent);
 			let localesComponent = sector.get(SectorLocalesComponent);
-			return localesComponent.locales.length - statusComponent.getNumLocalesScouted();
+			let scoutableLocales = localesComponent.locales.filter(localeVO => localeVO.type !== localeTypes.shortcut);
+			return scoutableLocales.length - statusComponent.getNumLocalesScouted();
 		},
 
 		getNumVisibleUnscoutedLocales: function (sector) {
@@ -370,7 +371,8 @@ define([
 			let statusComponent = sector.get(SectorStatusComponent);
 			if (!statusComponent.scouted) return 0;
 			let localesComponent = sector.get(SectorLocalesComponent);
-			return localesComponent.locales.length - statusComponent.getNumLocalesScouted();
+			let scoutableLocales = localesComponent.locales.filter(localeVO => localeVO.type !== localeTypes.shortcut);
+			return scoutableLocales.length - statusComponent.getNumLocalesScouted();
 		},
 
 		isLocaleVisible: function (sector, localeVO) {
