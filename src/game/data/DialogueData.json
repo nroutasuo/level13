@@ -1502,6 +1502,11 @@
 				"character_drifter_default_meet_11_p1"
 			]
 		},
+		"character_drifter_default_meet_12": {
+			"pages": [
+				"character_drifter_default_meet_12_p1"
+			]
+		},
 		"character_elder_default_interact_01": {
 			"conditions": {
 				"inCamp": true
@@ -3053,6 +3058,11 @@
 				}
 			]
 		},
+		"character_natureCultist_default_meet_10": {
+			"pages": [
+				"character_natureCultist_default_meet_10_p1"
+			]
+		},
 		"character_pilgrim_default_meet_01": {
 			"pages": [
 				"character_pilgrim_default_meet_01_p1"
@@ -3501,6 +3511,11 @@
 				"character_slumRefugee_default_meet_08_p1"
 			]
 		},
+		"character_slumRefugee_default_meet_09": {
+			"pages": [
+				"character_slumRefugee_default_meet_09_p1"
+			]
+		},
 		"character_surfaceRefugee_default_interact_01": {
 			"pages": [
 				"character_surfaceRefugee_default_interact_01_p1"
@@ -3645,65 +3660,31 @@
 				"character_trader_default_meet_04_p1"
 			]
 		},
-		"character_trafficker_default_meet_01": {
-			"conditions": {
-				"maxNumCamps": 3,
-				"player": {
-					"position": {
-						"level": [ 9, -1 ]
-					}
+		"character_trader_default_meet_05": {
+			"pages": [
+				"character_trader_default_meet_05_p1"
+			]
+		},
+		"character_trafficker_unique_story_intro": {
+			"storyTag": "trafficker_intro",
+			"pages": [
+				"character_trafficker_unique_story_intro_p1",
+				"character_trafficker_unique_story_intro_p2"
+			]
+		},
+		"character_trafficker_unique_story_betrayal": {
+			"storyTag": "trafficker_betrayal",
+			"pages": [
+				{
+					"key": "character_trafficker_unique_story_betrayal_p1"
 				},
-				"storyFlags": {
-					"ESCAPE_SEARCHING_FOR_GROUND": true
-				}
-			},
-			"pages": [
-				"character_trafficker_default_meet_01_p1"
-			]
-		},
-		"character_trafficker_default_meet_02": {
-			"conditions": {
-				"player": {
-					"position": {
-						"level": [ -1, 10 ]
+				{
+					"key": "character_trafficker_unique_story_betrayal_p2",
+					"fightEnemy": "trafficker",
+					"result": {
+						"removeCharacter": true
 					}
-				},
-				"storyFlags": {
-					"ESCAPE_SEARCHING_FOR_GROUND": true
 				}
-			},
-			"pages": [
-				"character_trafficker_default_meet_02_p1"
-			]
-		},
-		"character_trafficker_default_meet_03": {
-			"pages": [
-				"character_trafficker_default_meet_03_p1"
-			]
-		},
-		"character_trafficker_default_meet_04": {
-			"pages": [
-				"character_trafficker_default_meet_04_p1"
-			]
-		},
-		"character_trafficker_default_meet_05": {
-			"pages": [
-				"character_trafficker_default_meet_05_p1"
-			]
-		},
-		"character_trafficker_default_meet_06": {
-			"pages": [
-				"character_trafficker_default_meet_06_p1"
-			]
-		},
-		"character_trafficker_default_meet_07": {
-			"pages": [
-				"character_trafficker_default_meet_07_p1"
-			]
-		},
-		"character_trafficker_default_meet_08": {
-			"pages": [
-				"character_trafficker_default_meet_08_p1"
 			]
 		},
 		"character_workerAcademic_interact_camp_worker_academic_bonus_01": {
@@ -13408,6 +13389,7 @@
 					"character_drifter_default_meet_09",
 					"character_drifter_default_meet_10",
 					"character_drifter_default_meet_11",
+					"character_drifter_default_meet_12",
 					"character_generic_helpful_enemy_01",
 					"character_generic_helpful_enemy_02",
 					"character_generic_helpful_enemy_03",
@@ -13635,7 +13617,8 @@
 					"character_natureCultist_default_meet_06",
 					"character_natureCultist_default_meet_07",
 					"character_natureCultist_default_meet_08",
-					"character_natureCultist_default_meet_09"
+					"character_natureCultist_default_meet_09",
+					"character_natureCultist_default_meet_10"
 				]
 			},
 			"includes": [
@@ -13814,7 +13797,8 @@
 					"character_slumRefugee_default_meet_05",
 					"character_slumRefugee_default_meet_06",
 					"character_slumRefugee_default_meet_07",
-					"character_slumRefugee_default_meet_08"
+					"character_slumRefugee_default_meet_08",
+					"character_slumRefugee_default_meet_09"
 				]
 			}
 		},
@@ -13900,7 +13884,8 @@
 					"character_trader_default_meet_01",
 					"character_trader_default_meet_02",
 					"character_trader_default_meet_03",
-					"character_trader_default_meet_04"
+					"character_trader_default_meet_04",
+					"character_trader_default_meet_05"
 				]
 			},
 			"includes": [
@@ -13910,14 +13895,8 @@
 		"character_trafficker_default": {
 			"dialogues": {
 				"meet": [
-					"character_trafficker_default_meet_01",
-					"character_trafficker_default_meet_02",
-					"character_trafficker_default_meet_03",
-					"character_trafficker_default_meet_04",
-					"character_trafficker_default_meet_05",
-					"character_trafficker_default_meet_06",
-					"character_trafficker_default_meet_07",
-					"character_trafficker_default_meet_08"
+					"character_trafficker_unique_story_intro",
+					"character_trafficker_unique_story_betrayal"
 				]
 			}
 		},

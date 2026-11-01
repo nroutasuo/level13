@@ -757,6 +757,53 @@
             ],
             "startTrigger": "immediate"
         },
+        "trafficker": {
+            "segments": [
+                {
+                    "id": "intro",
+                    "completeConditions": {
+                        "dialogue": "trafficker_intro"
+                    },
+                    "completeTrigger": "action_complete_dialogue",
+                    "onStart": {
+                        "characterEncounter": {
+                            "id": "trafficker_intro",
+                            "characterType": "trafficker",
+                            "dialogueID": "character_trafficker_unique_story_intro",
+                            "levels": [ 13, 12, 11, 10 ]
+                        }
+                    },
+                    "onComplete": {
+                        "storyFlags": {
+                            "TRAFFICKER_INTRO_COMPLETED": true
+                        },
+                        "dismissCharacterEncounter": "trafficker_intro"
+                    }
+                },
+                {
+                    "id": "betrayal",
+                    "completeConditions": {
+                        "dialogue": "trafficker_betrayal"
+                    },
+                    "completeTrigger": "action_complete_dialogue",
+                    "onStart": {
+                        "characterEncounter": {
+                            "id": "trafficker_outro",
+                            "characterType": "trafficker",
+                            "dialogueID": "character_trafficker_unique_story_betrayal",
+                            "levels": [ 9 ]
+                        }
+                    },
+                    "onComplete": {
+                        "storyFlags": {
+                            "TRAFFICKER_BETRAYAL_COMPLETED": true
+                        },
+                        "dismissCharacterEncounter": "trafficker_outro"
+                    }
+                }
+            ],
+            "startTrigger": "immediate"
+        },
         "tribe": {
             "segments": [
                 {

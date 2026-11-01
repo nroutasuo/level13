@@ -6,11 +6,13 @@ define([
 	'game/vos/StorySegmentVO',
 	'game/vos/StoryEffectVO',
 	'game/vos/LocaleVO',
+	'game/constants/CharacterConstants',
+	'game/constants/DialogueConstants',
 	'game/constants/SectorConstants',
 	'game/constants/TextConstants',
 	'game/constants/WorldConstants'
 ], function (
-	Ash, StoryData, Text, StoryVO, StorySegmentVO, StoryEffectVO, LocaleVO, SectorConstants, TextConstants, WorldConstants
+	Ash, StoryData, Text, StoryVO, StorySegmentVO, StoryEffectVO, LocaleVO, CharacterConstants, DialogueConstants, SectorConstants, TextConstants, WorldConstants
 ) {
 	
 	let StoryConstants = {
@@ -132,6 +134,8 @@ define([
 			APOCALYPSE_PENDING_REFUGEES: "APOCALYPSE_PENDING_REFUGEES",
 			APOCALYPSE_PLAN_READY: "APOCALYPSE_PLAN_READY",
 			APOCALYPSE_TECH_READY: "APOCALYPSE_TECH_READY",
+			TRAFFICKER_INTRO_COMPLETED: "TRAFFICKER_INTRO_COMPLETED",
+			TRAFFICKER_BETRAYAL_COMPLETED: "TRAFFICKER_BETRAYAL_COMPLETED",
 			ESCAPE_PASSAGE_DOWN_BUILT: "ESCAPE_PASSAGE_DOWN_BUILT",
 			ESCAPE_PASSAGE_DOWN_FOUND: "ESCAPE_PASSAGE_DOWN_FOUND",
 			ESCAPE_REACHED_SURFACE: "ESCAPE_REACHED_SURFACE",
@@ -171,8 +175,8 @@ define([
 				let storyVO = new StoryVO(storyID);
 				storyVO.startTrigger = this.parseStoryTrigger(storyData.startTrigger);
 				storyVO.startConditions = this.parseStoryConditions(storyData.startConditions);
-				storyVO.onStart = this.parseStoryEffects(storyData.onStart);
-				storyVO.onComplete = this.parseStoryEffects(storyData.onComplete);
+				storyVO.onStart = this.parseStoryEffects(storyData.onStart, storyID);
+				storyVO.onComplete = this.parseStoryEffects(storyData.onComplete, storyID);
 
 				storyVO.segments = [];
 				for (let j = 0; j < storyData.segments.length; j++) {
@@ -199,7 +203,7 @@ define([
 			return data || {};
 		},
 
-		parseStoryEffects: function (data) {
+		parseStoryEffects: function (data, storyID, segmentID) {
 			let result = new StoryEffectVO();
 			if (!data) return result;
 
@@ -223,8 +227,32 @@ define([
 			result.dialogue = data.dialogue;
 			result.unlockFeature = data.unlockFeature || null;
 			result.storyFlags = data.storyFlags || {};
+			result.characterEncounter = this.parseCharacterEncounter(data.characterEncounter, storyID, segmentID);
+			result.dismissCharacterEncounter = data.dismissCharacterEncounter;
 
 			return result;
+		},
+
+		parseCharacterEncounter: function (data, storyID, segmentID) {
+			if (!data) return null;
+
+			let encounterID = data.id || data.dialogueID || this.getFullSegmentID(storyID, segmentID);
+
+			let isValid = Object.values(CharacterConstants.characterTypes).indexOf(data.characterType) >= 0
+				&& typeof data.dialogueID === "string" && Object.prototype.hasOwnProperty.call(DialogueConstants.dialogues, data.dialogueID)
+				&& data.levels.every(level => Number.isInteger(level));
+
+			if (!isValid) {
+				log.w("invalid character encounter in story data");
+				return null;
+			}
+
+			return {
+				encounterID: encounterID,
+				characterType: data.characterType,
+				dialogueID: data.dialogueID,
+				levels: data.levels ? data.levels.slice() : null
+			};
 		},
 
 		parseSegment: function (storyID, data) {
@@ -236,8 +264,8 @@ define([
 			result.startConditions = this.parseStoryConditions(data.startConditions);
 			result.completeTrigger = this.parseStoryTrigger(data.completeTrigger);
 			result.completeConditions = this.parseStoryConditions(data.completeConditions);
-			result.onStart = this.parseStoryEffects(data.onStart);
-			result.onComplete = this.parseStoryEffects(data.onComplete);
+			result.onStart = this.parseStoryEffects(data.onStart, storyID, result.segmentID);
+			result.onComplete = this.parseStoryEffects(data.onComplete, storyID, result.segmentID);
 			result.possibleNextSegments = data.possibleNextSegments || null;
 			result.startFromAny = data.startFromAny || false;
 
@@ -246,6 +274,11 @@ define([
 
 		getStory: function (storyID) {
 			return this.stories[storyID];
+		},
+
+		getFullSegmentID: function (storyID, segmentID) {
+			if (!segmentID) return storyID;
+			return storyID + "." + segmentID;
 		},
 
 		getSectorExampineSpot: function (id) {

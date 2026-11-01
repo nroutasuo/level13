@@ -179,6 +179,16 @@
 		],
 		"healthFactor": 0.9
 	},
+	"trafficker": {
+		"attackRatio": 0.55,
+		"campOrdinal": 3,
+		"difficulty": 8,
+		"droppedIngredients": [ "res_hairpin" ],
+		"droppedResources": [ "food", "water" ],
+		"enemyType": "bandit",
+		"isUnique": true,
+		"name": "trafficker"
+	},
 	"berserk": {
 		"attackRatio": 0.55,
 		"campOrdinal": 5,

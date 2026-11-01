@@ -85,6 +85,8 @@ define(['ash',], function (Ash) {
 		dialogueCompletedSignal: new Ash.Signals.Signal(),
 		triggerDialogueSignal: new Ash.Signals.Signal(),
 		removeCharacterSignal: new Ash.Signals.Signal(),
+		addScriptedCharacterEncounterSignal: new Ash.Signals.Signal(),
+		removeScriptedCharacterEncounterSignal: new Ash.Signals.Signal(),
 
 		// stats changes
 		visionChangedSignal: new Ash.Signals.Signal(),

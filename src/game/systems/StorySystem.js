@@ -52,18 +52,18 @@ define([
 
 			log.i("init story state: " + storyVO.storyID + ", current segment: " + currentSegmentVO.segmentID, this);
 
-			this.triggerEffects(storyVO.onStart, true);
+			this.triggerEffects(storyVO.onStart, storyVO.storyID, true);
 			
 			for (let i = 0; i < storyVO.segments.length; i++) {
 				let segmentVO = storyVO.segments[i];
 
-				this.triggerEffects(segmentVO.onStart, true);
-				
+				this.triggerEffects(segmentVO.onStart, storyVO.storyID, true);
+
 				if (segmentVO.segmentID === currentSegmentVO.segmentID) {
 					break;
 				}
 
-				this.triggerEffects(segmentVO.onComplete, true);
+				this.triggerEffects(segmentVO.onComplete, storyVO.storyID, true);
 			}
 		},
 
@@ -135,7 +135,7 @@ define([
 			let storyVO = StoryConstants.getStory(storyID);
 			if (!storyVO) return;
 			log.i("start story: " + storyID, this);
-			this.triggerEffects(storyVO.onStart);
+			this.triggerEffects(storyVO.onStart, storyID, false);
 			this.startSegment(storyVO.segments[0]);
 			this.triggerSegments(StoryConstants.triggers.immediate);
 		},
@@ -144,7 +144,7 @@ define([
 			let storyVO = StoryConstants.getStory(storyID);
 			if (!storyVO) return;
 			log.i("complete story: " + storyID, this);
-			this.triggerEffects(storyVO.onComplete);
+			this.triggerEffects(storyVO.onComplete, storyID, false);
 			GameGlobals.gameState.storyStatus[storyID] = StoryConstants.storyStatuses.COMPLETED;
 			GameGlobals.storyHelper.endQuests(storyID);
 		},
@@ -156,7 +156,7 @@ define([
 			log.i("start segment: " + fullID, this);
 			let storyID = segmentVO.storyID;
 			GameGlobals.gameState.storyStatus[storyID] = segmentID;
-			this.triggerEffects(segmentVO.onStart);
+			this.triggerEffects(segmentVO.onStart, storyID, false);
 			this.triggerSegments(StoryConstants.triggers.immediate);
 		},
 
@@ -164,7 +164,7 @@ define([
 			if (!segmentVO) return;
 			let fullID = segmentVO.storyID + "." + segmentVO.segmentID;
 			log.i("complete segment: " + fullID, this);
-			this.triggerEffects(segmentVO.onComplete);
+			this.triggerEffects(segmentVO.onComplete, segmentVO.storyID, false);
 			let nextSegment = this.getNextSegment(segmentVO);
 
 			if (nextSegment) {
@@ -174,8 +174,16 @@ define([
 			}
 		},
 
-		triggerEffects: function (effectVO, onlyStatus) {
+		triggerEffects: function (effectVO, storyID, onlyStatus) {
 			if (!effectVO) return;
+
+			if (effectVO.characterEncounter) {
+				GlobalSignals.addScriptedCharacterEncounterSignal.dispatch(storyID, effectVO.characterEncounter);
+			}
+			
+			if (effectVO.dismissCharacterEncounter) {
+				GlobalSignals.removeScriptedCharacterEncounterSignal.dispatch(storyID, effectVO.dismissCharacterEncounter);
+			}
 
 			for (let flagID in effectVO.storyFlags) {
 				let value = effectVO.storyFlags[flagID] == true;
@@ -210,8 +218,6 @@ define([
 			if (effectVO.dialogue) {
 				GlobalSignals.triggerDialogueSignal.dispatch(effectVO.dialogue.owner, effectVO.dialogue.storyTag);
 			}
-
-			// TODO process result VOs
 		},
 
 		getActiveSegments: function () {

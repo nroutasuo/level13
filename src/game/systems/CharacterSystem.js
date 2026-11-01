@@ -34,7 +34,6 @@ define([
 	NearestCampNode,
 	CharacterVO
 ) {
-	
 	let CharacterSystem = Ash.System.extend({
 
 		context: "CharacterSystem",
@@ -42,6 +41,7 @@ define([
 		constructor: function () { },
 
 		lastLevelCharacterUpdate: {}, // level -> timestamp
+		activeScriptedCharacterEncounters: {}, // encounterID -> data (storyID, encounterID, characterType, dialogueID, levels, characterInstanceID (if active))
 		
 		nearestCampNodes: null,
 
@@ -55,10 +55,13 @@ define([
 			GlobalSignals.add(this, GlobalSignals.playerPositionChangedSignal, this.onPlayerPositionChanged);
 			GlobalSignals.add(this, GlobalSignals.playerEnteredLevelSignal, this.onPlayerEnteredLevel);
 			GlobalSignals.add(this, GlobalSignals.removeCharacterSignal, this.onRemoveCharacter);
+			GlobalSignals.add(this, GlobalSignals.addScriptedCharacterEncounterSignal, this.onAddScriptedCharacterEncounter);
+			GlobalSignals.add(this, GlobalSignals.removeScriptedCharacterEncounterSignal, this.onRemoveScriptedCharacterEncounter);
 		},
 
 		removeFromEngine: function (engine) {
 			this.nearestCampNodes = null;
+			this.activeScriptedCharacterEncounters = {};
 
 			GlobalSignals.removeAll(this);
 
@@ -85,10 +88,11 @@ define([
 			let existingCharacters = [];
 
 			let allSectors = GameGlobals.levelHelper.getSectorsByLevel(level);
+
 			for (let i = 0; i < allSectors.length; i++) {
 				let sector = allSectors[i];
 				let sectorPosition = sector.get(PositionComponent);
-				if (sectorPosition.equals(playerPosition)) continue;
+				let isPlayerPosition = sectorPosition.equals(playerPosition);
 				let sectorStatus = sector.get(SectorStatusComponent);
 
 				let indicesToRemove = [];
@@ -97,7 +101,16 @@ define([
 					let character = sectorStatus.currentCharacters[j];
 					let timeActive = now - character.creationTimestamp;
 
-					if (existingCharacters.length > maxCharacters * 2) {
+					if (character.encounterID) {
+						let isActive = this.activeScriptedCharacterEncounters[character.encounterID];
+						if (isActive) {
+							existingCharacters.push(character);
+						} else {
+							indicesToRemove.push(j);
+						}
+					} else if (isPlayerPosition) {
+						existingCharacters.push(character);
+					} else if (existingCharacters.length > maxCharacters * 2) {
 						indicesToRemove.push(j);
 					} else if (character.numTimesSeen <= 0) {
 						existingCharacters.push(character);
@@ -114,9 +127,22 @@ define([
 					let indexToRemove = indicesToRemove[j];
 					this.removeCharacterByIndex(sector, indexToRemove);
 				}
-			}	
+			}
 
-			// add new ones
+			// add scripted ones
+
+			for (let encounterID in this.activeScriptedCharacterEncounters) {
+				let encounter = this.activeScriptedCharacterEncounters[encounterID];
+				if (encounter.characterInstanceID) continue;
+				if (encounter.levels && encounter.levels.length > 0 && encounter.levels.indexOf(level) < 0) continue;
+				let characterVO = this.addScriptedCharacter(level, encounterID, encounter.characterType, encounter.dialogueID);
+				if (characterVO) {
+					encounter.characterInstanceID = characterVO.instanceID;
+					existingCharacters.push(characterVO);
+				}
+			}
+
+			// add new random ones
 
 			let maxCharactersToAdd = maxCharacters - existingCharacters.length;
 
@@ -124,8 +150,8 @@ define([
 			let numCharactersToAdd = MathUtils.randomIntBetween(1, maxCharactersToAdd + 1);
 			
 			for (let i = 0; i < numCharactersToAdd; i++) {
-				let character = this.addCharacter(level, existingCharacters);
-				existingCharacters.push(character);
+				let characterVO = this.addNewCharacter(level, existingCharacters);
+				existingCharacters.push(characterVO);
 			}
 		},
 
@@ -148,24 +174,44 @@ define([
 			return result;
 		},
 
-		addCharacter: function (level, existingCharacters) {
+		addNewCharacter: function (level, existingCharacters) {
 			let sector = this.selectSectorForNewCharacter(level);
 			if (!sector) return;
 
 			let characterType = this.selectTypeForNewCharacter(sector, existingCharacters);
 			let dialogueSource = CharacterConstants.getDialogueSource(characterType);
 			if (!dialogueSource) return;
-			let dialogueSourceID = dialogueSource.id;
 
 			// TODO set min time active per character type
 			let minTimeActive = 1000 * 60 * 5;
 
-			let characterVO = new CharacterVO(characterType, dialogueSourceID, minTimeActive);
-			let statusComponent = sector.get(SectorStatusComponent);
+			let characterVO = new CharacterVO(characterType, dialogueSource.id, minTimeActive);
 
-			statusComponent.currentCharacters.push(characterVO);
+			sector.get(SectorStatusComponent).currentCharacters.push(characterVO);
 
 			log.i("- added character [" + characterType + "] at [" + sector.get(PositionComponent).toString() + "]", this);
+
+			return characterVO;
+		},
+
+		addScriptedCharacter: function (level, encounterID, characterType, dialogueID) {
+			let sector = this.selectSectorForScriptedCharacter(level);
+			if (!sector) {
+				log.w("couldn't place scripted character " + characterType + " on level " + level, this);
+				return;
+			}
+
+			let dialogueSource = CharacterConstants.getDialogueSource(characterType);
+			if (!dialogueSource) {
+				log.e("no dialogue source for scripted character type " + characterType, this);
+				return;
+			}
+
+			let characterVO = new CharacterVO(characterType, dialogueSource.id, -1, null, encounterID, dialogueID);
+
+			sector.get(SectorStatusComponent).currentCharacters.push(characterVO);
+
+			log.i("- added scripted character [" + characterType + "] at [" + sector.get(PositionComponent).toString() + "]", this);
 
 			return characterVO;
 		},
@@ -207,58 +253,24 @@ define([
 		},
 
 		selectSectorForNewCharacter: function (level) {
-			let playerPosition = GameGlobals.playerHelper.getPosition();
-
 			let allSectors = GameGlobals.levelHelper.getSectorsByLevel(level);
-
-			let isValidSector = function (sector) {
-				let sectorPosition = sector.get(PositionComponent);
-				if (sectorPosition.equals(playerPosition)) return false;
-
-				let sectorFeaturesComponent = sector.get(SectorFeaturesComponent);
-				if (sectorFeaturesComponent.hasHazards()) return false;
-				if (sectorFeaturesComponent.campable) return false;
-				
-				let statusComponent = sector.get(SectorStatusComponent);
-				if (statusComponent.currentCharacters.length > 0) return false;
-
-				let neighbours = GameGlobals.levelHelper.getSectorNeighboursList(sector);
-				for (let i = 0; i < neighbours.length; i++) {
-					let neighbour = neighbours[i];
-					let neighbourFeaturesComponent = neighbour.get(SectorFeaturesComponent);
-					if (neighbourFeaturesComponent.campable) return false;
-				}
-
-				return true;
-			};
-
-			let validSectors = allSectors.filter(s => isValidSector(s));
+			let validSectors = allSectors.filter(s => this.isValidSectorForCharacter(s, false));
 
 			if (validSectors.length == 0) return null;
 			
 			// add a bit of randomness to the scoring between npcs
 			let weightX = Math.random(0, 1);
 			let weightY = Math.random(0, 1);
-			let weightSpring = Math.random(0, 1);
+
+			let sys = this;
 
 			let scoreSector = function (sector) {
-				let score = 0;
+				let score = sys.getSectorScore(sector);
 
 				let sectorPosition = sector.get(PositionComponent);
-				let sectorFeaturesComponent = sector.get(SectorFeaturesComponent);
-				let sectorLocalesComponent = sector.get(SectorLocalesComponent);
-				let neighbours = GameGlobals.levelHelper.getSectorNeighboursList(sector);
 
 				score -= Math.abs(Math.floor(sectorPosition.sectorX / 5)) * weightX;
 				score -= Math.abs(Math.floor(sectorPosition.sectorY / 5)) * weightY;
-
-				if (sectorFeaturesComponent.buildingDensity > 2 && sectorFeaturesComponent.buildingDensity < 8) score += 1;
-				if (sectorFeaturesComponent.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_NEW) || sectorFeaturesComponent.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_OLD)) score += 1;
-				if (sectorFeaturesComponent.hasSpring) score += 3 * weightSpring;
-				if (sectorFeaturesComponent.examineSpots.length > 1) score -= 1;
-				if (sectorFeaturesComponent.heapResource) score -= 1;
-				if (sectorLocalesComponent.hasLocale(localeTypes.butcher)) score -= 2;
-				if (neighbours.count < 2) score -= 1;
 
 				return score;
 			};
@@ -268,6 +280,73 @@ define([
 			let index = MathUtils.getWeightedRandom(0, validSectors.length);
 
 			return validSectors[index];
+		},
+
+		selectSectorForScriptedCharacter: function (level) {
+			let allSectors = GameGlobals.levelHelper.getSectorsByLevel(level);
+			let validSectors = allSectors.filter(s => this.isValidSectorForCharacter(s, true));
+
+			if (validSectors.length == 0) return null;
+
+			let sys = this;
+
+			let scoreSector = function (sector) {
+				let score = sys.getSectorScore(sector);
+
+				let sectorFeaturesComponent = sector.get(SectorFeaturesComponent);
+				if (sectorFeaturesComponent.isOnCriticalPath) score += 10;
+
+				score -= sys.getDistanceToPassage(sector);
+				score -= sys.getDistanceToCamp(sector);
+
+				return score;
+			};
+
+			validSectors.sort((a, b) => scoreSector(b) - scoreSector(a));
+
+			let index = MathUtils.getWeightedRandom(0, validSectors.length);
+
+			return validSectors[index];
+		},
+
+		isValidSectorForCharacter: function (sector, isLenient) {
+			let playerPosition = GameGlobals.playerHelper.getPosition();
+			let sectorPosition = sector.get(PositionComponent);
+			if (sectorPosition.equals(playerPosition)) return false;
+
+			let statusComponent = sector.get(SectorStatusComponent);
+			if (statusComponent.currentCharacters.length > 0) return false;
+			
+			let sectorFeaturesComponent = sector.get(SectorFeaturesComponent);
+			
+			if (!isLenient) {
+				if (sectorFeaturesComponent.hasHazards()) return false;
+				if (sectorFeaturesComponent.campable) return false;
+			}
+
+			let distanceToCamp = this.getDistanceToCamp(sector);
+			let minDistanceToCamp = isLenient ? 1 : 3;
+			if (distanceToCamp < minDistanceToCamp) return false;
+
+			return true;
+		},
+
+		getSectorScore: function (sector) {
+			let score = 0;
+
+			let sectorFeaturesComponent = sector.get(SectorFeaturesComponent);
+			let sectorLocalesComponent = sector.get(SectorLocalesComponent);
+			let neighbours = GameGlobals.levelHelper.getSectorNeighboursList(sector);
+
+			if (sectorFeaturesComponent.buildingDensity > 2 && sectorFeaturesComponent.buildingDensity < 8) score += 1;
+			if (sectorFeaturesComponent.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_NEW) || sectorFeaturesComponent.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_OLD)) score += 1;
+			if (sectorFeaturesComponent.hasSpring) score += 3;
+			if (sectorFeaturesComponent.examineSpots.length > 1) score -= 1;
+			if (sectorFeaturesComponent.heapResource) score -= 1;
+			if (sectorLocalesComponent.hasLocale(localeTypes.butcher)) score -= 2;
+			if (neighbours.count < 2) score -= 1;
+
+			return score;
 		},
 
 		selectTypeForNewCharacter: function (sector, existingCharacters) {
@@ -293,12 +372,7 @@ define([
 
 			let existingTypes = existingCharacters.map(characterVO => characterVO.characterType);
 
-			let distanceToCamp = 99;
-
-			if (this.nearestCampNodes.head) {
-				let campPosition = this.nearestCampNodes.head.position;
-				distanceToCamp = PositionConstants.getDistanceTo(campPosition, sectorPosition);
-			}
+			let distanceToCamp = this.getDistanceToCamp(sector);
 
 			let isNearCamp = (d) => isCampable && distanceToCamp <= d;
 			let hasExisting = (type) => existingTypes.indexOf(type) >= 0;
@@ -327,9 +401,9 @@ define([
 				{ type: CharacterConstants.characterTypes.hunter, condition: (t) => isGround },
 				{ type: CharacterConstants.characterTypes.hunter, condition: (t) => hasFood },
 				{ type: CharacterConstants.characterTypes.hunter, condition: (t) => isSunlit },
-				{ type: CharacterConstants.characterTypes.machineCultist, condition: (t) => isSectorType(SectorConstants.SECTOR_TYPE_MAINTENANCE) },
-				{ type: CharacterConstants.characterTypes.machineCultist, condition: (t) => isSectorType(SectorConstants.SECTOR_TYPE_INDUSTRIAL) },
-				{ type: CharacterConstants.characterTypes.machineCultist, condition: (t) => sectorFeatures.wear < 5 && sectorFeatures.activity < 5 },
+				{ type: CharacterConstants.characterTypes.machineCultist, condition: (t) => distanceToCamp > 5 && isSectorType(SectorConstants.SECTOR_TYPE_MAINTENANCE) },
+				{ type: CharacterConstants.characterTypes.machineCultist, condition: (t) => distanceToCamp > 5 && isSectorType(SectorConstants.SECTOR_TYPE_INDUSTRIAL) },
+				{ type: CharacterConstants.characterTypes.machineCultist, condition: (t) => distanceToCamp > 5 && sectorFeatures.wear < 5 && sectorFeatures.activity < 5 },
 				{ type: CharacterConstants.characterTypes.mercenary, condition: (t) => isCampable && level > 14 },
 				{ type: CharacterConstants.characterTypes.mercenary, condition: (t) => sectorFeatures.isOnCriticalPath },
 				{ type: CharacterConstants.characterTypes.messenger, condition: (t) => !isGround && hasTracks },
@@ -347,14 +421,13 @@ define([
 				{ type: CharacterConstants.characterTypes.shaman, condition: (t) => level < 14 && condition == SectorConstants.SECTOR_CONDITION_ABANDONED },
 				{ type: CharacterConstants.characterTypes.shaman, condition: (t) => isGround },
 				{ type: CharacterConstants.characterTypes.slumRefugee, condition: (t) => hasWater },
-				{ type: CharacterConstants.characterTypes.slumRefugee, condition: (t) => sectorPosition.level > 3 && isGoodCondition },
+				{ type: CharacterConstants.characterTypes.slumRefugee, condition: (t) => level > 3 && isGoodCondition },
 				{ type: CharacterConstants.characterTypes.slumRefugee, condition: (t) => isSectorType(SectorConstants.SECTOR_TYPE_RESIDENTIAL) },
-				{ type: CharacterConstants.characterTypes.surfaceRefugee, condition: (t) => sectorFeatures.waymarks.length > 0 && sectorPosition.level > 14 },
+				{ type: CharacterConstants.characterTypes.surfaceRefugee, condition: (t) => level > 14 && sectorFeatures.waymarks.length > 0 },
 				{ type: CharacterConstants.characterTypes.surfaceRefugee, condition: (t) => isGoodCondition },
-				{ type: CharacterConstants.characterTypes.surfaceRefugee, condition: (t) => isSectorType(SectorConstants.SECTOR_TYPE_COMMERCIAL) },
+				{ type: CharacterConstants.characterTypes.surfaceRefugee, condition: (t) => level > 14 && isSectorType(SectorConstants.SECTOR_TYPE_COMMERCIAL) },
 				{ type: CharacterConstants.characterTypes.trader, condition: (t) => !hasHazards && levelComponent.traderFrequencyFactor >= 1 && isSectorType(SectorConstants.SECTOR_TYPE_COMMERCIAL) },
 				{ type: CharacterConstants.characterTypes.trader, condition: (t) => !hasHazards && levelComponent.traderFrequencyFactor >= 1 && sectorFeatures.isOnCriticalPath },
-				{ type: CharacterConstants.characterTypes.trafficker, condition: (t) => !isSunlit && distanceToCamp > 5 && sectorFeatures.activity > 2 && sectorFeatures.wealth < 8 },
 				{ type: CharacterConstants.characterTypes.workerChemist, condition: (t) => hasWorker(t) && hasWorkshop(t), weight: 10 },
 				{ type: CharacterConstants.characterTypes.workerGardener, condition: (t) => hasWorker(t) && hasWorkshop(t), weight: 10 },
 				{ type: CharacterConstants.characterTypes.workerRubber, condition: (t) => hasWorker(t) && hasWorkshop(t), weight: 10 },
@@ -401,6 +474,32 @@ define([
 			return null;
 		},
 
+		getDistanceToCamp: function (sector) {
+			if (!this.nearestCampNodes.head) return 99;
+			let sectorPosition = sector.get(PositionComponent);
+			let campPosition = this.nearestCampNodes.head.position;
+			return PositionConstants.getDistanceTo(campPosition, sectorPosition);
+		},
+
+		getDistanceToPassage: function (sector) {
+			let result = 99;
+			let sectorPosition = sector.get(PositionComponent);
+
+			let passageUp = GameGlobals.levelHelper.findPassageUp(sectorPosition.level, true);
+			if (passageUp) {
+				let passageUpPosition = passageUp.get(PositionComponent);
+				result = Math.min(result, PositionConstants.getDistanceTo(sectorPosition, passageUpPosition));
+			}
+
+			let passageDown = GameGlobals.levelHelper.findPassageDown(sectorPosition.level, true);
+			if (passageDown) {
+				let passageDownPosition = passageDown.get(PositionComponent);
+				result = Math.min(result, PositionConstants.getDistanceTo(sectorPosition, passageDownPosition));
+			}
+
+			return result;
+		},
+
 		onGameStateReady: function () {
 			this.updateCurrentLevelCharacters();
 		},
@@ -419,6 +518,19 @@ define([
 
 		onRemoveCharacter: function (characterID) {
 			this.removeCharacterByID(characterID);
+		},
+
+		onAddScriptedCharacterEncounter: function (storyID, encounter) {
+			let encounterID = encounter.encounterID || storyID;
+			this.activeScriptedCharacterEncounters[encounterID] = { storyID: storyID, encounterID: encounterID, characterType: encounter.characterType, dialogueID: encounter.dialogueID, levels: encounter.levels };
+			this.lastLevelCharacterUpdate = {};
+			log.i("activate scripted encounter: " + encounterID, this);
+		},
+
+		onRemoveScriptedCharacterEncounter: function (storyID, encounterID) {
+			delete this.activeScriptedCharacterEncounters[encounterID];
+			this.lastLevelCharacterUpdate = {};
+			log.i("deactivate scripted encounter: " + encounterID, this);
 		},
 		
 	});

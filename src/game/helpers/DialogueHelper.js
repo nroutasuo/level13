@@ -88,6 +88,7 @@ define(['ash',
                         if (conditions.explorer.explorerType && ExplorerConstants.getExplorerTypeForAbilityType(explorerVO.abilityType) != conditions.explorer.explorerType) return false;
                         if (conditions.explorer.origin && explorerVO.origin != conditions.explorer.origin) return false;
                         if (conditions.explorer.quest && GameGlobals.storyHelper.getExplorerQuestStories(explorerVO).indexOf(conditions.explorer.quest) <0) return false;
+                        if (conditions.explorer.unique && ExplorerConstants.isUnique(explorerVO) != conditions.explorer.unique) return false;
                         if (typeof conditions.explorer.isFamiliarLevel !== "undefined" && conditions.explorer.isFamiliarLevel != GameGlobals.explorerHelper.isFamiliarWithCurrentLevel(explorerVO)) return false;
                         if (conditions.explorer.meetCampOrdinal 
                             && GameGlobals.playerActionsHelper.checkRequirementsRange(conditions.explorer.meetCampOrdinal, explorerVO.meetCampOrdinal)) return false;
@@ -150,7 +151,7 @@ define(['ash',
                     }
                 }
 
-                if (dialogueVO.conditions.availableLuxuryResources) {
+                if (dialogueVO.conditions.camp?.availableLuxuryResources) {
                     for (let key in dialogueVO.conditions.availableLuxuryResources) {
                         result.luxuryResource = TribeConstants.getLuxuryDisplayName(key);
                         break;
@@ -616,6 +617,13 @@ define(['ash',
             // general
 
             getNextCharacterDialogueID: function (characterVO, setting, minDialogueRepeatMins) {
+                if (characterVO.forcedDialogueID) {
+                    let forcedDialogueVO = DialogueConstants.getDialogue(characterVO.forcedDialogueID);
+                    if (forcedDialogueVO) return characterVO.forcedDialogueID;
+                    log.e("invalid forced dialogue for character: " + characterVO.forcedDialogueID);
+                    return null;
+                }
+
                 let dialogueID = null;
                 let lastShownDialogueID = characterVO.lastShownDialogue;
 

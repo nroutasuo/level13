@@ -7,6 +7,8 @@ define(['ash'], function (Ash) {
 		result: {}, // ResultVO
 		storyFlags: {}, // id -> bool
 		unlockFeature: null, // featureID
+		characterEncounter: null, // id, characterType, dialogueID, levels
+		dismissCharacterEncounter: null, // id
 	});
 
 	return StoryEffectVO;
