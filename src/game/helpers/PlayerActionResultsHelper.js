@@ -634,6 +634,7 @@ define([
 				if (featuresComponent.hasSpring) score += 10;
 				if (featuresComponent.resourcesCollectable.getTotal() > 0) score += 5;
 				if (featuresComponent.resourcesCollectable.length > 0) score += 5;
+				if (GameGlobals.levelHelper.getSectorNeighboursList(s).length > 2) score += 5;
 
 				// second important: distance to found position, camp and entrance				
 				let foundDistance = GameGlobals.levelHelper.getSimpleDistance(foundPosition, sectorPosition);
@@ -647,8 +648,7 @@ define([
 					case WorldConstants.ZONE_POI_1: score += 1; break;
 					case WorldConstants.ZONE_POI_2: score += 1; break;
 				}
-				if (featuresComponent.sunlit) score += -1;
-				score += Math.min(revealRadius * 3, GameGlobals.levelHelper.getSectorsAround(sectorPosition, revealRadius).length);
+				score += Math.min(revealRadius * 3, GameGlobals.levelHelper.getSectorsAround(s, revealRadius, true).length);
 
 				return score;
 			};
@@ -660,7 +660,7 @@ define([
 			let centerSector = candidates[0];
 			
 			let centerPosition = centerSector.get(PositionComponent);
-			let sectorsToReveal = GameGlobals.levelHelper.getSectorsAround(centerPosition, revealRadius);
+			let sectorsToReveal = GameGlobals.levelHelper.getSectorsAround(centerSector, revealRadius, true);
 			
 			log.i("sectors revealed by map: center: " + centerPosition + " radius: " + revealRadius + ", num: " + sectorsToReveal.length, this);
 

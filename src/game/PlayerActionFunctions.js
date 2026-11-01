@@ -695,10 +695,9 @@ define(['ash',
 			if (scavengedPercentBefore && scavengedPercentAfter) {
 				let warningThresholdHighScavengedPercent = 75;
 				let warningThresholdFullScavengedPercent = 100;
-				let warningThresholdNoScavengeResources = ExplorationConstants.THRESHOLD_SCAVENGED_PERCENT_REVEAL_NO_RESOURCES;
 
 				if (action == "scavenge") {
-					if (sectorResources.getTotal() <= 0 && sectorItems.length <= 0 && scavengedPercentAfter >= warningThresholdNoScavengeResources) {
+					if (GameGlobals.sectorHelper.isSectorRevealedToBeEmpty(sector, scavengedPercentAfter)) {
 						fragments.push( { textKey: "ui.actions.scavenge_completed_empty_addendum", textParams: {} } );
 						hasFeedback = true;
 					} else if (scavengedPercentBefore < warningThresholdHighScavengedPercent && scavengedPercentAfter >= warningThresholdHighScavengedPercent) {

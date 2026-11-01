@@ -225,7 +225,7 @@ define([
 					if (!sector2) continue;
 					let districtIndex2 = sector2.get(SectorFeaturesComponent).districtIndex;
 					if (limitToDistrict && districtIndex !== districtIndex2) continue;
-					result.push(sector);
+					result.push(sector2);
 				}
 			}
 			return result;
