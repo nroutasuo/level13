@@ -2882,6 +2882,21 @@
 				"character_mercenary_default_meet_05_p1"
 			]
 		},
+		"character_mercenary_default_meet_06": {
+			"conditions": {
+				"numCamps": 9
+			},
+			"pages": [
+				{
+					"key": "character_mercenary_default_meet_06_p1",
+					"buttonKey": "npc_request_brace",
+					"fightEnemy": "character_mercenary",
+					"result": {
+						"removeCharacter": true
+					}
+				}
+			]
+		},
 		"character_messenger_default_meet_01": {
 			"pages": [
 				"character_messenger_default_meet_01_p1"
@@ -13536,7 +13551,8 @@
 					"character_mercenary_default_meet_02",
 					"character_mercenary_default_meet_03",
 					"character_mercenary_default_meet_04",
-					"character_mercenary_default_meet_05"
+					"character_mercenary_default_meet_05",
+					"character_mercenary_default_meet_06"
 				]
 			},
 			"includes": [

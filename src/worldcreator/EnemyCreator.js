@@ -55,55 +55,69 @@ define([
 				let def = {};
 				Object.assign(def, template);
 				Object.assign(def, data);
+
+				let campOrdinal = def.campOrdinal;
 				
-				let enemyClass = def.enemyType;
-				let textDef = EnemyConstants.enemyTexts[enemyClass] || {};
-				def.nouns = (def.nouns || []).concat(textDef.nouns);
-				def.groupNouns = (def.groupNouns || []).concat(textDef.groupNouns);
-				def.verbsActive = (def.verbsActive || []).concat(textDef.verbsActive);
-				def.verbsDefeated = (def.verbsDefeated || []).concat(textDef.verbsDefeated);
-				
-				if (!def.nouns || !def.nouns[0] || !def.groupNouns || !def.groupNouns[0] || !def.verbsActive || !def.verbsActive[0] || !def.verbsDefeated || !def.verbsDefeated[0]) {
-					log.w("enemy missing text: " + enemyID);
+				if (campOrdinal === "dynamic") {
+					for (let i = 1; i <= 15; i++) {
+						let dynamicEnemyID = enemyID + "_" + i;
+						this.createEnemyDefinition(dynamicEnemyID, def, template, i);
+					}
+				} else {
+					this.createEnemyDefinition(enemyID, def, template, campOrdinal);
 				}
-				
-				let lootDef = EnemyConstants.enemyLoot[enemyClass] || {};
-				def.droppedResources = (def.droppedResources || []).concat(lootDef.droppedResources);
-				def.droppedIngredients = (def.droppedIngredients || []).concat(lootDef.droppedIngredients);
-				
-				let causedInjuryTypes = EnemyConstants.enemyInjuries[enemyClass];
-				def.causedInjuryTypes = (def.causedInjuryTypes || []).concat(causedInjuryTypes);
-				def.curseProbability = def.curseProbability || 0;
-				
-				let environment = (def.environment || []).concat(template.environment || []);
-				let environmentUnique = environment.filter((item, i) => environment.indexOf(item) === i);
-
-				let rarity = def.rarity;
-				if (rarity === undefined) rarity = template.rarity;
-				if (rarity === undefined) rarity = 1;
-
-				let enemyVO = this.createEnemy(
-					enemyID,
-					def.name,
-					environmentUnique,
-					def.nouns, def.groupNouns, def.verbsActive, def.verbsDefeated,
-					def.campOrdinal || 0, def.difficulty || 5,
-					def.attackRatio || 0.5, def.shieldRatio || 0, def.healthFactor || 1, def.shieldFactor || 1, def.size || 1, def.speed || 1,
-					rarity,
-					def.droppedResources, def.droppedIngredients, def.causedInjuryTypes
-				);
-
-				let tags = def.tags || template.tags || [];
-				enemyVO.tags = tags;
-				
-				enemyVO.enemyClass = enemyClass;
-				enemyVO.curseProbability = def.curseProbability || 0;
-				enemyVO.isUnique = def.isUnique || false;
-				
-			 	EnemyConstants.enemyDefinitions.push(enemyVO.cloneWithIV(50));
-
-				EnemyConstants.enemyUsage[enemyID] = { numCandidateSectors: 0, numPresentSectors: 0, candidateLevels: [], presentLevels: [], numCandidateDistricts: 0, numSelectedDistricts: 0, };
 			}
+		},
+
+		createEnemyDefinition: function (enemyID, def, template, campOrdinal) {
+			let enemyClass = def.enemyType;
+			let textDef = EnemyConstants.enemyTexts[enemyClass] || {};
+			def.nouns = (def.nouns || []).concat(textDef.nouns);
+			def.groupNouns = (def.groupNouns || []).concat(textDef.groupNouns);
+			def.verbsActive = (def.verbsActive || []).concat(textDef.verbsActive);
+			def.verbsDefeated = (def.verbsDefeated || []).concat(textDef.verbsDefeated);
+			
+			if (!def.nouns || !def.nouns[0] || !def.groupNouns || !def.groupNouns[0] || !def.verbsActive || !def.verbsActive[0] || !def.verbsDefeated || !def.verbsDefeated[0]) {
+				log.w("enemy missing text: " + enemyID);
+			}
+			
+			let lootDef = EnemyConstants.enemyLoot[enemyClass] || {};
+			def.droppedResources = (def.droppedResources || []).concat(lootDef.droppedResources);
+			def.droppedIngredients = (def.droppedIngredients || []).concat(lootDef.droppedIngredients);
+			
+			let causedInjuryTypes = EnemyConstants.enemyInjuries[enemyClass];
+			def.causedInjuryTypes = (def.causedInjuryTypes || []).concat(causedInjuryTypes);
+			def.curseProbability = def.curseProbability || 0;
+			
+			let environment = (def.environment || []).concat(template.environment || []);
+			let environmentUnique = environment.filter((item, i) => environment.indexOf(item) === i);
+
+			let rarity = def.rarity;
+			if (rarity === undefined) rarity = template.rarity;
+			if (rarity === undefined) rarity = 1;
+
+			let enemyVO = this.createEnemy(
+				enemyID,
+				def.name,
+				environmentUnique,
+				def.nouns, def.groupNouns, def.verbsActive, def.verbsDefeated,
+				campOrdinal, 
+				def.difficulty || 5,
+				def.attackRatio || 0.5, def.shieldRatio || 0, def.healthFactor || 1, def.shieldFactor || 1, def.size || 1, def.speed || 1,
+				rarity,
+				def.droppedResources, def.droppedIngredients, def.causedInjuryTypes
+			);
+
+			let tags = def.tags || template.tags || [];
+			enemyVO.tags = tags;
+			
+			enemyVO.enemyClass = enemyClass;
+			enemyVO.curseProbability = def.curseProbability || 0;
+			enemyVO.isUnique = def.isUnique || false;
+			
+			EnemyConstants.enemyDefinitions.push(enemyVO.cloneWithIV(50));
+
+			EnemyConstants.enemyUsage[enemyID] = { numCandidateSectors: 0, numPresentSectors: 0, candidateLevels: [], presentLevels: [], numCandidateDistricts: 0, numSelectedDistricts: 0, };
 		},
 
 		// Enemy definitions (speed: around 1, rarity: 0-100)

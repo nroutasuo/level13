@@ -86,6 +86,14 @@ define([
 
 		handleScriptedFight: function (enemyID) {
 			let enemy = EnemyConstants.tryGetEnemy(enemyID);
+
+			if (!enemy) {
+				let position = this.playerLocationNodes.head.position;
+				let campOrdinal = GameGlobals.worldState.getCampOrdinal(position.level);
+				let enemyIDWithCampOrdinal = enemyID + "_" + campOrdinal;
+				enemy = EnemyConstants.tryGetEnemy(enemyIDWithCampOrdinal);
+			}
+
 			if (!enemy) {
 				log.e("couldn't start scripted fight because enemy does not exist: " + enemyID, this);
 			}

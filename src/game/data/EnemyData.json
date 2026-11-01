@@ -179,16 +179,6 @@
 		],
 		"healthFactor": 0.9
 	},
-	"trafficker": {
-		"attackRatio": 0.55,
-		"campOrdinal": 3,
-		"difficulty": 8,
-		"droppedIngredients": [ "res_hairpin" ],
-		"droppedResources": [ "food", "water" ],
-		"enemyType": "bandit",
-		"isUnique": true,
-		"name": "trafficker"
-	},
 	"berserk": {
 		"attackRatio": 0.55,
 		"campOrdinal": 5,
@@ -367,6 +357,26 @@
 		"tags": [
 			"insect"
 		]
+	},
+	"character_mercenary": {
+		"attackRatio": 0.55,
+		"campOrdinal": "dynamic",
+		"difficulty": 8,
+		"droppedIngredients": [ "res_silk" ],
+		"droppedResources": [ "food", "water" ],
+		"enemyType": "bandit",
+		"isUnique": true,
+		"name": "mercenary"
+	},
+	"character_trafficker": {
+		"attackRatio": 0.55,
+		"campOrdinal": 3,
+		"difficulty": 8,
+		"droppedIngredients": [ "res_hairpin" ],
+		"droppedResources": [ "food", "water" ],
+		"enemyType": "bandit",
+		"isUnique": true,
+		"name": "trafficker"
 	},
 	"cloud__noxious": {
 		"campOrdinal": 10,

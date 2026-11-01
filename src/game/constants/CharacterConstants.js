@@ -27,7 +27,7 @@ define(['ash', 'game/constants/DialogueConstants'], function (Ash, DialogueConst
             slumRefugee: "slumRefugee",
             surfaceRefugee: "surfaceRefugee",
             trader: "trader",
-            trafficker: "trafficker",
+            trafficker: "trafficker", 
             workerApothecary: "workerApothecary",
             workerChemist: "workerChemist",
             workerCleric: "workerCleric",
