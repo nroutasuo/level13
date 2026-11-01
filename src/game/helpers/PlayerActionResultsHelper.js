@@ -1153,7 +1153,7 @@ define([
 					let willJoin = this.willGainedExplorerJoinParty(explorerVO);
 					let explorerCamp = this.getDefaultRewardCampNode();
 					let pronoun = ExplorerConstants.getPronoun(explorerVO);
-					let explorerTypeName = ExplorerConstants.getExplorerTypeDisplayName(explorerType);
+					let explorerTypeName = Text.t(ExplorerConstants.getExplorerTypeDisplayNameKey(explorerType));
 
 					let isAnimal = ExplorerConstants.isAnimal(explorerVO.abilityType);
 

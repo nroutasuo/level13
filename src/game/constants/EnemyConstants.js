@@ -33,7 +33,7 @@ function (Ash, EnemyVO, PerkConstants) {
 				verbsDefeated: ["killed", "cleared", "driven away"],
 			},
 			flora: {
-				nouns: ["urban pest", "vicious plant", "hostile wildlife" ],
+				nouns: ["urban pest", "vicious plant", "hostile wildlife", "botanical nuisance" ],
 				groupNouns: [ "cluster", "group", "growth" ],
 				verbsActive: ["infested with", "covered in", "overrun with"],
 				verbsDefeated: ["cleared"],

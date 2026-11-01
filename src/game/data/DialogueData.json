@@ -267,6 +267,7 @@
 					"character_workerGeneric_interact_camp_worker_hope_bonus_01",
 					"character_workerGeneric_interact_camp_worker_metal_bonus_01",
 					"character_workerGeneric_interact_camp_worker_water_bonus_01",
+					"character_workerGeneric_interact_defences_01",
 					"character_workerGeneric_interact_disease_01",
 					"character_workerGeneric_interact_disease_02",
 					"character_workerGeneric_interact_hint_rumours_01",
@@ -3449,7 +3450,12 @@
 		},
 		"character_slumRefugee_default_interact_08": {
 			"conditions": {
-				"inCamp": true
+				"inCamp": true,
+				"player": {
+					"position": {
+						"level": [ 18, -1 ]
+					}
+				}
 			},
 			"pages": [
 				"character_slumRefugee_default_interact_08_p1"
@@ -3695,7 +3701,7 @@
 				},
 				{
 					"key": "character_trafficker_unique_story_betrayal_p2",
-					"fightEnemy": "trafficker",
+					"fightEnemy": "character_trafficker",
 					"result": {
 						"removeCharacter": true
 					}
@@ -4192,6 +4198,16 @@
 			},
 			"pages": [
 				"character_workerGeneric_interact_disease_02_p1"
+			]
+		},
+		"character_workerGeneric_interact_defences_01": {
+			"conditions": {
+				"camp": {
+					"lowDefences": true
+				}
+			},
+			"pages": [
+				"character_workerGeneric_interact_defences_01_p1"
 			]
 		},
 		"character_workerGeneric_interact_escape_01": {
@@ -5790,7 +5806,8 @@
 		"explorer_generic_ability_stat_evidence_in_02": {
 			"conditions": {
 				"explorer": {
-					"abilityType": "stat_evidence"
+					"abilityType": "stat_evidence",
+					"isUnique": false
 				}
 			},
 			"pages": [
@@ -6016,7 +6033,7 @@
 			"conditions": {
 				"explorer": {
 					"injured": false,
-					"trust": 3
+					"trust": 2
 				}
 			},
 			"pages": [
@@ -6026,7 +6043,7 @@
 		"explorer_generic_dog_interact_04": {
 			"conditions": {
 				"explorer": {
-					"trust": 5
+					"trust": 3
 				}
 			},
 			"pages": [
@@ -6036,7 +6053,7 @@
 		"explorer_generic_dog_interact_05": {
 			"conditions": {
 				"explorer": {
-					"trust": 7
+					"trust": 4
 				}
 			},
 			"pages": [
@@ -6046,11 +6063,30 @@
 		"explorer_generic_dog_interact_06": {
 			"conditions": {
 				"explorer": {
-					"trust": 9
+					"trust": 5
 				}
 			},
 			"pages": [
 				"explorer_generic_dog_interact_06_p1"
+			]
+		},
+		"explorer_generic_dog_interact_07": {
+			"conditions": {
+				"explorer": {
+					"trust": 6
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_07_p1"
+			]
+		},
+		"explorer_generic_dog_interact_08": {
+			"conditions": {
+				"inCamp": false,
+				"stamina": [ -1, 300 ]
+			},
+			"pages": [
+				"explorer_generic_dog_interact_08_p1"
 			]
 		},
 		"explorer_generic_dog_meet_01": {
@@ -6314,6 +6350,9 @@
 		},
 		"explorer_generic_interact_directions_explore_01": {
 			"conditions": {
+				"explorer": {
+					"trust": 1
+				},
 				"inCamp": false,
 				"playerCanExplore": true,
 				"vicinity": "poi",
@@ -7000,6 +7039,7 @@
 		},
 		"explorer_generic_interact_tip_unexplored_level_01": {
 			"conditions": {
+				"inCamp": true,
 				"world": {
 					"hasIncompleteLevel": true
 				}
@@ -7010,6 +7050,7 @@
 		},
 		"explorer_generic_interact_tip_unexplored_level_02": {
 			"conditions": {
+				"inCamp": true,
 				"world": {
 					"hasIncompleteLevel": true
 				}
@@ -11616,11 +11657,21 @@
 			]
 		},
 		"explorer_unique_journalist_interact_16": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
 			"pages": [
 				"explorer_unique_journalist_interact_16_p1"
 			]
 		},
 		"explorer_unique_journalist_interact_17": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
 			"pages": [
 				"explorer_unique_journalist_interact_17_p1"
 			]
@@ -12879,7 +12930,7 @@
 						{
 							"buttonKey": "npc_request_disassemble",
 							"costs": {
-								"item_disassemblable": [ 1, -1 ]
+								"item_disassemblable": 1
 							},
 							"isPreviewCosts": true,
 							"response": "disassemble"
@@ -12909,7 +12960,7 @@
 						{
 							"buttonKey": "npc_request_disassemble",
 							"costs": {
-								"item_disassemblable": [ 1, -1 ]
+								"item_disassemblable": 1
 							},
 							"isPreviewCosts": true,
 							"response": "disassemble_done"
@@ -14367,6 +14418,8 @@
 					"explorer_generic_dog_interact_04",
 					"explorer_generic_dog_interact_05",
 					"explorer_generic_dog_interact_06",
+					"explorer_generic_dog_interact_07",
+					"explorer_generic_dog_interact_08",
 					"explorer_generic_dog_outside_01",
 					"explorer_generic_dog_outside_02",
 					"explorer_generic_dog_outside_03",

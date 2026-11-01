@@ -320,24 +320,29 @@ define(['ash',
 			div += "<span class='explorer-icons'>";
 
 			let explorerType = ExplorerConstants.getExplorerTypeForAbilityType(explorerVO.abilityType);
+			let explorerTypeName = Text.t(ExplorerConstants.getExplorerTypeDisplayNameKey(explorerType));
 			let explorerTypeIconDefault = "img/eldorado/icon_explorer_type_" + explorerType + "-dark.png";
 			let explorerTypeIconSunlit = "img/eldorado/icon_explorer_type_" + explorerType + ".png";
-			div += "<img class='stat-icon img-themed' src='" + explorerTypeIconDefault + "' data-src-sunlit='" + explorerTypeIconSunlit + "' alt='" + explorerType + "'/>";
+			div += "<img class='stat-icon img-themed info-callout-target info-callout-target-small' src='" + explorerTypeIconDefault + "' data-src-sunlit='" + explorerTypeIconSunlit + "'" + this.getInfoCalloutTargetAttributes(explorerTypeName, true) + " />";
 
 			if (!hideComparisonIndicator) {
-				div += "<div class='item-comparison-indicator indicator-even'></div>";
+				div += "<div class='item-comparison-indicator indicator-even explorer-icon'></div>";
 			}
-			div += "<div class='npc-dialogue-indicator'></div>";
+			div += "<div class='npc-dialogue-indicator explorer-icon' " + this.getInfoCalloutTargetAttributes(Text.t("ui.party.explorer_status_dialogue_tooltip")) + "></div>";
 
-			if (!explorerVO.inParty && explorerVO.injuredTimer >= 0) {
-				let healIconDefault = "img/eldorado/icon_heal-dark.png";
-				let healIconSunlit = "img/eldorado/icon_heal.png";
-				div += "<img class='stat-icon img-themed' src='" + healIconDefault + "' data-src-sunlit='" + healIconSunlit + "' alt='healing'/>";
+			if (explorerVO.injuredTimer >= 0) {
+				if (explorerVO.inParty) {
+					div += "<img class='stat-icon info-callout-target info-callout-target-small' src='img/eldorado/icon_heal-warning.png'" + this.getInfoCalloutTargetAttributes(Text.t("ui.party.explorer_status_injured_tooltip")) + "/>";
+				} else {
+					let healIconDefault = "img/eldorado/icon_heal-dark.png";
+					let healIconSunlit = "img/eldorado/icon_heal.png";
+					div += "<img class='stat-icon img-themed  info-callout-target info-callout-target-small' src='" + healIconDefault + "' data-src-sunlit='" + healIconSunlit + "'" + this.getInfoCalloutTargetAttributes(Text.t("ui.party.explorer_status_healing_tooltip")) + "/>";
+				}
 			}
 
-			div += "<div class='npc-quest-indicator hidden'></div>";
+			div += "<div class='npc-quest-indicator explorer-icon hidden info-callout-target info-callout-target-small' " + this.getInfoCalloutTargetAttributes(Text.t("ui.party.explorer_status_quest_tooltip")) + "></div>";
 
-			div += "<div class='bubble hidden'>!</div>";
+			div += "<div class='bubble hidden explorer-icon'>!</div>";
 			
 			div += "</span>";
 
@@ -393,7 +398,7 @@ define(['ash',
 			if (isRecruited) {
 				result += "<br/>In party: " + (explorer.inParty ? "yes" : "no");
 			}
-			result += "<br/>Type: " + ExplorerConstants.getExplorerTypeDisplayName(explorerType);
+			result += "<br/>Type: " + Text.t(ExplorerConstants.getExplorerTypeDisplayNameKey(explorerType));
 			result += "<br/>Ability: " + Text.t(ExplorerConstants.getAbilityTypeDisplayNameKey(explorer.abilityType))
 				+ " (" + Text.t(UIConstants.getExplorerAbilityDescriptionTextVO(explorer, [])) + ")";
 
@@ -626,6 +631,13 @@ define(['ash',
 				}
 			}
 			return html;
+		},
+
+		getInfoCalloutTargetAttributes: function (desc, isSmall) {
+			let result = "";
+			result += " alt='" + desc + "'";
+			result += " description='" + desc + "'";
+			return result;
 		},
 
 		getItemBonusDescription: function (item, useLineBreaks, showComparison, comparisonItem) {

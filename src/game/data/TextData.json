@@ -1228,7 +1228,7 @@
 				{ "text": [ "abandoned", "bleak", "colorful", "nondescript" ], "filters": { "wear": [5, -1] } },
 				{ "text": [ "sketchy", "bleak", "dishevelled", "grey", "graffiti-covered", "haphazardly built", "decrepit", "tilted" ], "filters": { "wealth": [0, 4] } },
 				{ "text": [ "standard", "regular" ], "filters": { "wealth": [4, 8] } },
-				{ "text": [ "luxury", "exlusive", "comfortable" ], "filters": { "wealth": [8, -1] } },
+				{ "text": [ "luxury", "exlusive", "comfortable", "handsome" ], "filters": { "wealth": [8, -1] } },
 				{ "text": [ "large", "immense" ], "filters": { "buildingDensity": [0, 6] } },
 				{ "text": [ "narrow", "low" ], "filters": { "buildingDensity": [5, -1] } },
 				{ "text": [ "ruined", "skeletal", "damaged" ], "filters": { "damage": [1, -1] } },

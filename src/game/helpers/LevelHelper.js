@@ -1398,9 +1398,12 @@ define([
 
 		getIncompleteLevel: function () {
 			let currentLevel = this.playerLocationNodes.head?.position.level;
+			let currentLevelOrdinal = GameGlobals.worldState.getLevelOrdinal(currentLevel);
 
 			for (let level = GameGlobals.worldState.getGroundLevel(); level <= GameGlobals.worldState.getSurfaceLevel(); level++) {
 				if (level == currentLevel) continue;
+				let levelOrdinal = GameGlobals.worldState.getLevelOrdinal(level);
+				if (levelOrdinal > currentLevelOrdinal) continue;
 				let levelStats = this.getLevelStats(level);
 				if (levelStats.percentScoutedSectors > 0 && levelStats.percentScoutedSectors < 1) {
 					return level;

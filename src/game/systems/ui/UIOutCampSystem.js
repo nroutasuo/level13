@@ -503,7 +503,7 @@
 			campComponent.displayedCharacters = characters;
 			campComponent.displayedCharactersRefreshTimestamp = timestamp;
 
-			log.i("selected displayed characters: " + characters.join(","));
+			log.i("selected displayed characters: " + characters.map(c => c.characterType).join(","));
 		},
 
 		updateCharactersDisplay: function () {

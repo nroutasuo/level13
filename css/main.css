@@ -1449,9 +1449,12 @@ span.improvement-badge.improvement-upgrade-level {
   display: flex;
   height: 1em;
   justify-content: center;
+  gap: 1px;
 }
-.explorer-icons img {
+.explorer-icons img,
+.explorer-icons div.explorer-icon {
   width: 1em;
+  height: 1em;
 }
 .npc-container {
   display: inline-flex;
@@ -1622,7 +1625,7 @@ img.portrait {
 }
 .camp-unique-feature-icon-list {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   justify-content: center;
   flex-direction: row;
 }
@@ -1638,8 +1641,8 @@ table .camp-unique-feature-icon-list {
   justify-content: inherit;
 }
 .camp-unique-feature-icon {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   padding: 3px;
   overflow: hidden;
   border-radius: 3px;
@@ -3191,8 +3194,6 @@ body.dark .blueprint-piece-box-missing {
 body.dark .npc-quest-indicator {
   background-size: 100%;
   background-image: url('../img/eldorado/icon-quest-dark.png');
-  width: 10px;
-  height: 10px;
 }
 body.dark .npc-quest-badge {
   border-color: #555;
@@ -3974,8 +3975,6 @@ body.dusky .blueprint-piece-box-missing {
 body.dusky .npc-quest-indicator {
   background-size: 100%;
   background-image: url('../img/eldorado/icon-quest.png');
-  width: 10px;
-  height: 10px;
 }
 body.dusky .npc-quest-badge {
   border-color: #333;
@@ -4757,8 +4756,6 @@ body.sunlit .blueprint-piece-box-missing {
 body.sunlit .npc-quest-indicator {
   background-size: 100%;
   background-image: url('../img/eldorado/icon-quest.png');
-  width: 10px;
-  height: 10px;
 }
 body.sunlit .npc-quest-badge {
   border-color: #999;

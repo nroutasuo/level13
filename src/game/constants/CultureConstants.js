@@ -45,11 +45,11 @@ define(['utils/MathUtils'], function (MathUtils) {
 			
 			this.names.personalNames.push({name: "Amanda", gender: this.genders.FEMALE });
 			this.names.personalNames.push({name: "Hana", gender: this.genders.FEMALE });
-			this.names.personalNames.push({name: "Julia", gender: this.genders.FEMALE });
 			this.names.personalNames.push({name: "Lena", gender: this.genders.FEMALE });
 			this.names.personalNames.push({name: "Olga", gender: this.genders.FEMALE });
 			this.names.personalNames.push({name: "Ulla", gender: this.genders.FEMALE });
 			this.names.personalNames.push({name: "Wanda", gender: this.genders.FEMALE });
+			this.names.personalNames.push({name: "Nea", gender: this.genders.FEMALE });
 			
 			this.names.personalNames.push({name: "Ale", gender: this.genders.MALE });
 			this.names.personalNames.push({name: "Hugo", gender: this.genders.MALE });
@@ -59,6 +59,7 @@ define(['utils/MathUtils'], function (MathUtils) {
 			this.names.personalNames.push({name: "Leo", gender: this.genders.MALE });
 			this.names.personalNames.push({name: "Max", gender: this.genders.MALE });
 			this.names.personalNames.push({name: "Nax", gender: this.genders.MALE });
+			this.names.personalNames.push({name: "Neo", gender: this.genders.MALE });
 
 			// names by origin
 			this.names.personalNames.push({name: "Gift", origin: this.origins.SURFACE });
@@ -79,11 +80,12 @@ define(['utils/MathUtils'], function (MathUtils) {
 			this.names.personalNames.push({name: "Jerred", origin: this.origins.SLUMS, gender: this.genders.MALE });
 			this.names.personalNames.push({name: "Jaro", origin: this.origins.SLUMS, gender: this.genders.MALE });
 			this.names.personalNames.push({name: "Katryn", origin: this.origins.SLUMS, gender: this.genders.FEMALE });
+			this.names.personalNames.push({name: "Rhea", origin: this.origins.SLUMS, gender: this.genders.FEMALE });
 
 			this.names.personalNames.push({name: "Abi", origin: this.origins.DARKLEVELS });
 			this.names.personalNames.push({name: "Silence", origin: this.origins.DARKLEVELS });
 
-			// ethnic names
+			// names by culture
 			this.names.personalNames.push({name: "Farid", culture: this.cultures.ASSURIAN });
 			this.names.personalNames.push({name: "Feyz", culture: this.cultures.ASSURIAN });
 			this.names.personalNames.push({name: "Hoda", culture: this.cultures.ASSURIAN });
@@ -132,18 +134,19 @@ define(['utils/MathUtils'], function (MathUtils) {
 			this.names.personalNames.push({name: "Gia", gender: this.genders.FEMALE, culture: this.cultures.ETRURIAN });
 			this.names.personalNames.push({name: "Elda", gender: this.genders.FEMALE, culture: this.cultures.ETRURIAN, origin: this.origins.DARKLEVELS });
 			this.names.personalNames.push({name: "Aurelia", gender: this.genders.FEMALE, culture: this.cultures.ETRURIAN, origin: this.origins.DARKLEVELS });
-			this.names.personalNames.push({name: "Annike", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
-			this.names.personalNames.push({name: "Elke", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
-			this.names.personalNames.push({name: "Eine", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
-			this.names.personalNames.push({name: "Ilse", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
-			this.names.personalNames.push({name: "Ilma", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Anja", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
-			this.names.personalNames.push({name: "Ruth", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
-			this.names.personalNames.push({name: "Johanna", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Annike", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Astrid", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Ebba", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Eine", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Elke", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Ilma", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Ilse", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Johanna", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Julia", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Marjolein", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Rosalena", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
+			this.names.personalNames.push({name: "Ruth", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Tabea", gender: this.genders.FEMALE, culture: this.cultures.HANSA });
 			this.names.personalNames.push({name: "Salome", gender: this.genders.FEMALE, culture: this.cultures.INDUS });
 			this.names.personalNames.push({name: "Zahra", gender: this.genders.FEMALE, culture: this.cultures.INDUS });

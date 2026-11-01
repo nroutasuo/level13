@@ -1,5 +1,6 @@
 define([
 	'ash',
+	'text/Text',
 	'utils/UIState',
 	'utils/UIList',
 	'utils/ValueCache',
@@ -11,7 +12,7 @@ define([
 	'game/components/sector/events/RecruitComponent',
 	'game/nodes/PlayerLocationNode',
 	'game/nodes/player/PlayerStatsNode',
-], function (Ash, UIState, UIList, ValueCache, GameGlobals, GlobalSignals, UIConstants, DialogueConstants, ExplorerConstants, RecruitComponent, PlayerLocationNode, PlayerStatsNode) {
+], function (Ash, Text, UIState, UIList, ValueCache, GameGlobals, GlobalSignals, UIConstants, DialogueConstants, ExplorerConstants, RecruitComponent, PlayerLocationNode, PlayerStatsNode) {
 
 	let UIOutExplorersSystem = Ash.System.extend({
 		
@@ -51,10 +52,11 @@ define([
 			
 			for (k in ExplorerConstants.explorerType) {
 				let explorerType = ExplorerConstants.explorerType[k];
+				let explorerTypeName = Text.t(ExplorerConstants.getExplorerTypeDisplayNameKey(explorerType));
 				let slotID = "explorer-slot-" + explorerType;
 				let slot = "<div id='" + slotID + "' class='explorer-slot explorer-slot-big lvl13-box-1' data-explorertype='" + explorerType + "'>";
-				slot += "<span class='explorer-slot-type-empty'>" + ExplorerConstants.getExplorerTypeDisplayName(explorerType) + "</span>";
-				slot += "<span class='explorer-slot-type-selected'>" + ExplorerConstants.getExplorerTypeDisplayName(explorerType) + "</span>";
+				slot += "<span class='explorer-slot-type-empty'>" + explorerTypeName + "</span>";
+				slot += "<span class='explorer-slot-type-selected'>" + explorerTypeName + "</span>";
 				slot += "<div class='explorer-slot-container'></div>";
 				slot += "</div> ";
 				slotsContainer.append(slot);
@@ -153,7 +155,7 @@ define([
 				let costs = GameGlobals.playerActionsHelper.getCosts(recruitAction);
 				
 				let tr = "<tr>";
-				tr += "<td>" + ExplorerConstants.getExplorerTypeDisplayName(explorerType) + " " + explorer.name + "</td>";
+				tr += "<td>" + Text.t(ExplorerConstants.getExplorerTypeDisplayNameKey(explorerType)) + " " + explorer.name + "</td>";
 				tr += "<td class='list-ordinal'>" + UIConstants.getCostsSpans(recruitAction, costs) + "</td>";
 				tr += "<td class='minwidth'>" + UIConstants.getExplorerDivSimple(explorer, false, false, false) + "</td>";
 				tr += "<td class='list-ordinal'>" + (recruitComponent.isFoundAsReward ? this.getFoundRecruitIcon() : "") + "</td>";

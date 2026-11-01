@@ -624,16 +624,9 @@ define(['ash',
 		getAbilityTypeDisplayNameKey: function (abilityType) {
 			return "ui.party.explorer_ability_type_" + abilityType + "_name";
 		},
-		
-		getExplorerTypeDisplayName: function (explorerType) {
-			switch (explorerType) {
-				case this.explorerType.FIGHTER: return "fighter";
-				case this.explorerType.SCOUT: return "scout";
-				case this.explorerType.SCAVENGER: return "scavenger";
-				default:
-					log.w("no display name defined for explorer type: " + type);
-					return "";
-			}
+
+		getExplorerTypeDisplayNameKey: function (explorerType) {
+			return "game.characters.explorer_type_" + explorerType + "_name";
 		},
 		
 		getTotalItemBonus: function (explorer, explorers) {
