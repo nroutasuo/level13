@@ -98,6 +98,7 @@ define([
 				
 				enemyVO.enemyClass = enemyClass;
 				enemyVO.curseProbability = def.curseProbability || 0;
+				enemyVO.isUnique = def.isUnique || false;
 				
 			 	EnemyConstants.enemyDefinitions.push(enemyVO.cloneWithIV(50));
 
@@ -291,6 +292,7 @@ define([
 			let enemyList = EnemyConstants.enemyDefinitions;
 			for (let i = 0; i < enemyList.length; i++) {
 				let enemy = enemyList[i];
+				if (enemy.isUnique) continue;
 
 				if (minRarity > 0 && enemy.rarity < minRarity) continue;
 				if (maxRarity > 0 && enemy.rarity > maxRarity) continue;

@@ -203,6 +203,7 @@ define([
 			pageVO.resultTemplate = this.parsePageResult(pageData.result);
 			pageVO.selection = pageData.selection;
 			pageVO.action = pageData.action || null;
+			pageVO.fightEnemyID = pageData.fightEnemy || null;
 
 			return pageVO;
 		},

@@ -84,6 +84,15 @@ define([
 			this.initFightSequence(action, numEnemies, winCallback, fleeCallback, loseCallback);
 		},
 
+		handleScriptedFight: function (enemyID) {
+			let enemy = EnemyConstants.tryGetEnemy(enemyID);
+			if (!enemy) {
+				log.e("couldn't start scripted fight because enemy does not exist: " + enemyID, this);
+			}
+
+			this.initFightSequence("fight", 1, null, null, null, enemy.clone());
+		},
+
 		getRandomEncounterProbability: function (action, sectorEntity) {
 			let baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
 			let sector = sectorEntity || this.playerLocationNodes.head.entity;
@@ -120,14 +129,14 @@ define([
 			return result;
 		},
 
-		initFightSequence: function (action, numEnemies, winCallback, fleeCallback, loseCallback) {
+		initFightSequence: function (action, numEnemies, winCallback, fleeCallback, loseCallback, scriptedEnemy) {
 			this.pendingEnemies = numEnemies;
 			this.totalEnemies = this.pendingEnemies;
 			this.pendingWinCallback = winCallback;
 			this.pendingFleeCallback = fleeCallback;
 			this.pendingLoseCallback = loseCallback;
 
-			this.initFight(action);
+			this.initFight(action, scriptedEnemy);
 			
 			GameGlobals.uiFunctions.showFight();
 		},
@@ -145,12 +154,12 @@ define([
 			}
 		},
 
-		initFight: function (action) {
+		initFight: function (action, scriptedEnemy) {
 			var sector = this.playerLocationNodes.head.entity;
 			sector.remove(FightComponent);
 			
 			var enemiesComponent = sector.get(EnemiesComponent);
-			enemiesComponent.selectNextEnemy();
+			if (!scriptedEnemy) enemiesComponent.selectNextEnemy();
 
 			var baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
 			var gangComponent = null;
@@ -163,7 +172,8 @@ define([
 				log.i("gang enemy: " + gangComponent.enemyIDs.join(",") + ", previous attempts: " + gangComponent.numAttempts);
 			}
 
-			var enemy = this.getEnemy(enemiesComponent, gangComponent);
+			let enemy = scriptedEnemy || this.getEnemy(enemiesComponent, gangComponent);
+
 			if (!enemy) {
 				log.w("couldn't start fight because there is no valid enemy for location");
 				return;

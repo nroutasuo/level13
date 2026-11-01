@@ -9,6 +9,7 @@ define(['ash'], function (Ash) {
 		logMessageKey: null,
 		action: null,
 		resultTemplate: null,
+		fightEnemyID: null,
 		selection: {}, // type, source 
 	
 		constructor: function (pageID) {

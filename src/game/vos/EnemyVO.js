@@ -12,6 +12,7 @@ define(['ash'], function (Ash) {
 		maxHP: 100,
 		maxShield: 100,
 		rarity: 0, // 0-100 where 1 is normal, 0 not allowed to be restricted by district, and >1 increasingly rare
+		isUnique: false, // unique enemies cannot appear in random counters (only scripted ones)
 		
 		nouns: [],
 		groupN: [],
@@ -110,6 +111,7 @@ define(['ash'], function (Ash) {
 			let clone = new EnemyVO(this.id, this.name, this.environment, this.nouns, this.groupN, this.activeV, this.defeatedV, this.size, this.att, this.def, this.maxHP, this.maxShield, this.speed, this.rarity, this.droppedResources, this.droppedIngredients, this.causedInjuryTypes);
 			clone.enemyClass = this.enemyClass;
 			clone.curseProbability = this.curseProbability;
+			clone.isUnique = this.isUnique;
 			clone.tags = this.tags || [];
 			return clone;
 		},

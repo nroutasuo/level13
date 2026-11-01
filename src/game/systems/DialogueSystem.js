@@ -196,6 +196,10 @@ define([
 				this.dialogueNodes.head.dialogue.currentResultVO = null;
 			}
 
+			if (currentPageVO && currentPageVO.fightEnemyID) {
+				GameGlobals.fightHelper.handleScriptedFight(currentPageVO.fightEnemyID);
+			}
+
 			if (currentPageVO.logMessageKey) {
 				let textParams = GameGlobals.dialogueHelper.getDialogueTextParams(dialogueVO, currentPageVO, null, false);
 				let msg = {	
