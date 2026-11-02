@@ -88,7 +88,7 @@ define(['ash',
                         if (conditions.explorer.explorerType && ExplorerConstants.getExplorerTypeForAbilityType(explorerVO.abilityType) != conditions.explorer.explorerType) return false;
                         if (conditions.explorer.origin && explorerVO.origin != conditions.explorer.origin) return false;
                         if (conditions.explorer.quest && GameGlobals.storyHelper.getExplorerQuestStories(explorerVO).indexOf(conditions.explorer.quest) <0) return false;
-                        if (conditions.explorer.unique && ExplorerConstants.isUnique(explorerVO) != conditions.explorer.unique) return false;
+                        if (typeof conditions.explorer.unique !== "undefined" && ExplorerConstants.isUnique(explorerVO) != conditions.explorer.unique) return false;
                         if (typeof conditions.explorer.isFamiliarLevel !== "undefined" && conditions.explorer.isFamiliarLevel != GameGlobals.explorerHelper.isFamiliarWithCurrentLevel(explorerVO)) return false;
                         if (conditions.explorer.meetCampOrdinal 
                             && GameGlobals.playerActionsHelper.checkRequirementsRange(conditions.explorer.meetCampOrdinal, explorerVO.meetCampOrdinal)) return false;
