@@ -227,22 +227,33 @@ define([
 					let itemInstanceID = $(divItem).attr("data-iteminstanceid");
 					let liItem = sys.allItems[itemInstanceID];
 
-					if (isTraderInventory) {
-						let traderInventoryItem = caravan.sellItems.find(i => isMatchingItem(liItem, i) && caravan.traderSelectedItems.indexOf(i) < 0);
-						if (traderInventoryItem) {
-							caravan.traderSelectedItems.push(traderInventoryItem);
+					let itemDef = ItemConstants.getItemDefinitionByID(itemID);
+					let isIngredient = ItemConstants.isIngredient(itemDef);
+
+					let itemAmount = isIngredient ? amount : 1;
+
+					for (let i = 0; i < itemAmount; i++) {
+						if (isTraderInventory) {
+							let traderInventoryItem = caravan.sellItems.find(i => isMatchingItem(liItem, i) && caravan.traderSelectedItems.indexOf(i) < 0);
+							if (traderInventoryItem) {
+								caravan.traderSelectedItems.push(traderInventoryItem);
+							}
+						} else if (isTraderOffer) {
+							let traderOfferItem = caravan.traderSelectedItems.find(i => isMatchingItem(liItem, i) && caravan.traderSelectedItems.indexOf(i) >= 0);
+							if (traderOfferItem) {
+								caravan.traderSelectedItems = caravan.traderSelectedItems.filter(i => i.itemID != traderOfferItem.itemID);
+							}
+						} else if (isCampInventory) {
+							let campInventoryItem = itemsComponent.getItem(itemID, null, true, false, i => isMatchingItem(liItem, i) && caravan.campSelectedItems.indexOf(i) < 0);
+							if (campInventoryItem) {
+								caravan.campSelectedItems.push(campInventoryItem);
+							}
+						} else if (isCampOffer) {
+							let campOfferItem = caravan.campSelectedItems.find(i => isMatchingItem(liItem, i));
+							if (campOfferItem) {
+								caravan.campSelectedItems = caravan.campSelectedItems.filter(i => i.itemID != campOfferItem.itemID);
+							}
 						}
-					} else if (isTraderOffer) {
-						let traderOfferItem = caravan.traderSelectedItems.find(i => isMatchingItem(liItem, i) && caravan.traderSelectedItems.indexOf(i) >= 0);
-						caravan.traderSelectedItems = caravan.traderSelectedItems.filter(i => i.itemID != traderOfferItem.itemID);
-					} else if (isCampInventory) {
-						let campInventoryItem = itemsComponent.getItem(itemID, null, true, false, i => isMatchingItem(liItem, i) && caravan.campSelectedItems.indexOf(i) < 0);
-						if (campInventoryItem) {
-							caravan.campSelectedItems.push(campInventoryItem);
-						}
-					} else if (isCampOffer) {
-						let campOfferItem = caravan.campSelectedItems.find(i => isMatchingItem(liItem, i));
-						caravan.campSelectedItems = caravan.campSelectedItems.filter(i => i.itemID != campOfferItem.itemID);
 					}
 				}
 

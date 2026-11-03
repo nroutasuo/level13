@@ -599,6 +599,10 @@ function (Ash, ItemData, Text, ArrayUtils, MathUtils, PlayerActionConstants, Sec
 			return true;
 		},
 
+		isIngredient: function (itemVO) {
+			return itemVO && itemVO.type == ItemConstants.itemTypes.ingredient;
+		},
+
 		getItemQuality: function (itemVO) {
 			if (!this.hasItemTypeQualityLevels(itemVO.type)) {
 				return ItemConstants.itemQuality.medium;
