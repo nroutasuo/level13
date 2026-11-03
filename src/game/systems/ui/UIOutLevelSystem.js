@@ -136,6 +136,7 @@ define([
 				sys.updateAll(true);
 			});
 			GlobalSignals.improvementBuiltSignal.add(function () {
+				sys.scheduleMapUpdate();
 				sys.updateAll();
 			});
 			GlobalSignals.inventoryChangedSignal.add(function () {
