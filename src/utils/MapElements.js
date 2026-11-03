@@ -32,6 +32,7 @@ define([
 			this.initIcon("passage-down", "map-passage-down");
 			this.initIcon("passage-up-disabled", "map-passage-up-disabled");
 			this.initIcon("passage-up", "map-passage-up");
+			this.initIcon("settlement", "map-settlement");
 			this.initIcon("track", "map-train-track");
 			this.initIcon("tunnel", "map-tunnel");
 			this.initIcon("unknown", "map-unvisited");
@@ -99,7 +100,7 @@ define([
 
 			let isBigSectorSize = sectorSize >= MapUtils.getSectorSize(MapUtils.MAP_ZOOM_MINIMAP);
 			
-			let iconPosX = Math.round(sectorXpx + (sectorSize - iconSize) / 2);
+			let iconPosX = (sectorXpx + (sectorSize - iconSize) / 2);
 			let iconPosYCentered = Math.round(sectorYpx + sectorSize / 2 - iconSize / 2);
 			let iconPosY = Math.round(isBigSectorSize ? sectorYpx : iconPosYCentered);
 
@@ -121,6 +122,9 @@ define([
 			} else if (showPOIs && (features.hasUnscoutedLocales || features.hasUnexaminedSpots)) {
 				ctx.drawImage(this.icons["interest" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				return true;
+			} else if (showPOIs && features.hasSettlement) {
+				ctx.drawImage(this.icons["settlement" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
+				return true;
 			} else if (showPOIs && features.hasTunnel) {
 				ctx.drawImage(this.icons["tunnel" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				return true;
@@ -141,9 +145,6 @@ define([
 				ctx.drawImage(this.icons["passage-down" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				ctx.globalAlpha = 1;
 				return true;
-			} else if (showPOIs && features.hasBeacon) {
-				ctx.drawImage(this.icons["beacon" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
-				return true;
 			} else if (options.showIngredientIcons && features.hasIngredients) {
 				if (!features.hasKnownIngredients) {
 					ctx.globalAlpha = disabledAlpha;
@@ -153,10 +154,13 @@ define([
 				return true;
 			} else if (features.isRevealed && features.hasCollectors) {
 				return false;
+			} else if (showPOIs && features.hasBeacon) {
+				ctx.drawImage(this.icons["beacon" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
+				return true;
 			} else if (features.isRevealed && features.hasGraffiti) {
 				ctx.drawImage(this.icons["graffiti" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				return true;
-			} else if (features.isRevealed && features.hasTrainTracks) {
+			} else if (showPOIs && features.isRevealed && features.hasTrainTracks) {
 				ctx.drawImage(this.icons["track" + (useSunlitIcon ? "-sunlit" : "")], iconPosX, iconPosY);
 				return true;
 			} else if (!features.isRevealed && !features.isPartiallyRevealed && !options.hideUnknownIcon) {

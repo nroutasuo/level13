@@ -601,7 +601,8 @@ define([
 		getPOIText: function (sector, isScouted) {
 			if (!isScouted) return "?";
 			
-			let levelEntity = GameGlobals.levelHelper.getLevelEntityForPosition(sector.get(PositionComponent).level);
+			let position = sector.get(PositionComponent);
+			let levelEntity = GameGlobals.levelHelper.getLevelEntityForPosition(position.level);
 			let hasCampOnLevel = levelEntity.get(CampComponent) !== null;
 			let sectorFeatures = sector.get(SectorFeaturesComponent);
 			let sectorPassages = sector.get(PassagesComponent);
@@ -610,7 +611,6 @@ define([
 			let improvements = sector.get(SectorImprovementsComponent);
 			let unScoutedLocales = GameGlobals.sectorHelper.getNumUnscoutedLocales(sector);
 			let numUnexaminedSpots = GameGlobals.sectorHelper.getNumUnexaminedSpots(sector);
-			let hasTunnel = localesComponent.locales.filter(localeVO => localeVO.type === localeTypes.shortcut).length > 0;
 			
 			let result = [];
 			if (sector.has(CampComponent)) result.push("camp");
@@ -641,20 +641,18 @@ define([
 				result.push(TextConstants.getPassageDescription(sectorPassages.passageDown, PositionConstants.DIRECTION_DOWN, passageDownBuilt, true));
 			}
 			if (unScoutedLocales > 0) result.push("unscouted locales (" + unScoutedLocales + ")");
-			if (hasTunnel) result.push("tunnel");
 			if (numUnexaminedSpots > 0) result.push("unexamined features");
 			if (sectorFeatures.hasSpring) result.push(TextConstants.getSpringName(sectorFeatures));
 			
 			for (let i = 0; i < localesComponent.locales.length; i++) {
-				var locale = localesComponent.locales[i];
-				if (statusComponent.isLocaleScouted(i)) {
-					if (locale.type == localeTypes.tradingpartner) {
-						var campOrdinal = GameGlobals.worldState.getCampOrdinal(sector.get(PositionComponent).level);
-						var partner = TradeConstants.getTradePartner(campOrdinal);
-						if (partner) {
-							result.push(partner.name + " (trade partner)");
-						}
-					}
+				let localeVO = localesComponent.locales[i];
+				let isLocaleScouted = statusComponent.isLocaleScouted(i);
+				if (isLocaleScouted && localeVO.type == localeTypes.tradingpartner) {
+					let campOrdinal = GameGlobals.worldState.getCampOrdinal(position.level);
+					let partner = TradeConstants.getTradePartner(campOrdinal);
+					if (partner) result.push(Text.t("ui.map.sector_detail_poi_trading_partner", partner.name));
+				} else if (LocaleConstants.canBeScoutedAgain(localeVO.type)) {
+					result.push(TextConstants.getLocaleName(localeVO, sectorFeatures));
 				}
 			}
 			

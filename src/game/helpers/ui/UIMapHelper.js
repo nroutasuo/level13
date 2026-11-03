@@ -11,6 +11,7 @@ define(['ash',
 	'game/constants/GameConstants',
 	'game/constants/ExplorerConstants',
 	'game/constants/LevelConstants',
+	'game/constants/LocaleConstants',
 	'game/constants/UIConstants',
 	'game/constants/CanvasConstants',
 	'game/constants/ExplorationConstants',
@@ -33,7 +34,7 @@ define(['ash',
 	'game/components/sector/improvements/WorkshopComponent',
 	'game/vos/PositionVO'],
 function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
-	GameGlobals, GlobalSignals, ColorConstants, GameConstants, ExplorerConstants, LevelConstants, UIConstants, CanvasConstants, ExplorationConstants, ItemConstants, MovementConstants, PositionConstants, SectorConstants, StoryConstants, WorldConstants,
+	GameGlobals, GlobalSignals, ColorConstants, GameConstants, ExplorerConstants, LevelConstants, LocaleConstants, UIConstants, CanvasConstants, ExplorationConstants, ItemConstants, MovementConstants, PositionConstants, SectorConstants, StoryConstants, WorldConstants,
 	PlayerPositionNode,
 	LevelComponent, CampComponent, PositionComponent, ItemsComponent,
 	SectorStatusComponent, SectorLocalesComponent, SectorFeaturesComponent, PassagesComponent, SectorImprovementsComponent, WorkshopComponent,
@@ -947,8 +948,9 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 				hasKnownIngredients: knownItems.length > 0,
 				hasPassageDown: sectorPassages.passageDown,
 				hasPassageUp: sectorPassages.passageUp,
+				hasSettlement: localesComponent.locales.filter(localeVO => LocaleConstants.isInhabited(localeVO.type)).length > 0,
 				hasStashOnSector: hasStashOnSector,
-				hasTrainTracks: sectorFeatures.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_NEW) || sectorFeatures.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_OLD),
+				hasTrainTracks: this.hasTrainTracks(sector),
 				hasTunnel: localesComponent.locales.filter(localeVO => localeVO.type === localeTypes.shortcut).length > 0,
 				hasUnexaminedSpots: numUnexaminedSpots > 0,
 				hasUnscoutedLocales: numUnscoutedLocales > 0,
@@ -1000,7 +1002,6 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 			let sectorPassages = sector.get(PassagesComponent);
 			let sectorMiddleX = sectorXpx + sectorSize * 0.5;
 			let sectorMiddleY = sectorYpx + sectorSize * 0.5;
-			let sectorStatus = this.getSectorStatus(sector);
 			
 			for (let i in PositionConstants.getLevelDirections()) {
 				var direction = PositionConstants.getLevelDirections()[i];
@@ -1030,6 +1031,11 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 					}
 				}
 			}
+		},
+
+		hasTrainTracks: function (sector) {
+			let sectorFeatures = sector.get(SectorFeaturesComponent);
+			return sectorFeatures.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_NEW) || sectorFeatures.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_OLD);
 		},
 		
 		foreachVisibleSector: function (level, centered, dimensions, visibleSectors, cb) {
