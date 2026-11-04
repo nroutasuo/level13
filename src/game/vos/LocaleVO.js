@@ -1,6 +1,6 @@
 // Locale / point of interest: an additional scoutable location in a sector
-define(['ash', 'game/constants/WorldConstants', 'game/constants/ItemConstants', 'game/vos/ResourcesVO', 'game/constants/LocaleConstants', 'game/constants/PlayerStatConstants'],
-function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, PlayerStatConstants) {
+define(['ash', 'game/constants/WorldConstants', 'game/constants/ItemConstants', 'game/vos/ResourcesVO', 'game/constants/LocaleConstants'],
+function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants) {
 
 	localeTypes = {
 		// uninhabited
@@ -68,9 +68,9 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, Play
 
 		updateCostsAndRequirements: function () {
 			this.requirements = {};
-			this.requirements.vision = [this.getVisionRequirement(), -1];
+			this.requirements.vision = [LocaleConstants.getVisionRequirement(), -1];
 			this.costs = {};
-			this.costs.stamina = this.getStaminaRequirement();
+			this.costs.stamina = LocaleConstants.getStaminaCost(this.type);
 			
 			switch (this.type) {
 				case localeTypes.butcher:
@@ -85,54 +85,6 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, Play
 					this.costs.item_exploration_1 = 1;
 					break;
 			}
-		},
-		
-		getVisionRequirement: function () {
-			return 50;
-		},
-
-		getStaminaRequirement: function () {
-			let maxCost = PlayerStatConstants.MAX_SCOUT_LOCALE_STAMINA_COST;
-			let minCost = 100;
-			let difficulty = 0.5;
-
-			switch (this.type) {
-				case localeTypes.bunker: difficulty = 1; break;
-				case localeTypes.butcher: return 3;
-				case localeTypes.camp: difficulty = 0.15; break;
-				case localeTypes.clinic: return 3;
-				case localeTypes.depot: difficulty = 1; break;
-				case localeTypes.expedition: difficulty = 0.1; break;
-				case localeTypes.factory: difficulty = 1; break;
-				case localeTypes.farm: difficulty = 0.4; break;
-				case localeTypes.garden: difficulty = 0.2; break;
-				case localeTypes.greenhouse: difficulty = 0.2; break;
-				case localeTypes.grocery: difficulty = 0.4; break;
-				case localeTypes.grove: difficulty = 0; break;
-				case localeTypes.hospital: difficulty = 0.5; break;
-				case localeTypes.house: difficulty = 0.2; break;
-				case localeTypes.isolationCenter: difficulty = 1; break;
-				case localeTypes.junkyard: difficulty = 0.75; break;
-				case localeTypes.lab: difficulty = 0.85; break;
-				case localeTypes.library: difficulty = 0.3; break;
-				case localeTypes.maintenance: difficulty = 0.75; break;
-				case localeTypes.market: difficulty = 0.15; break;
-				case localeTypes.office: difficulty = 0.35; break;
-				case localeTypes.pharmacy: difficulty = 0.35; break;
-				case localeTypes.restaurant: difficulty = 0.25; break;
-				case localeTypes.seedDepot: difficulty = 0.6; break;
-				case localeTypes.shelter: difficulty = 0.15; break;
-				case localeTypes.shortcut: difficulty = 0.25; break;
-				case localeTypes.spaceFactory: difficulty = 1; break;
-				case localeTypes.store: difficulty = 0.3; break;
-				case localeTypes.tradingpartner: difficulty = 0.15; break;
-				case localeTypes.train: difficulty = 0.6; break;
-				case localeTypes.transport: difficulty = 0.5; break;
-				case localeTypes.warehouse: difficulty = 0.4; break;
-				case localeTypes.repairshop: return 3;
-			}
-
-			return Math.floor((minCost + (maxCost - minCost) * difficulty) / 100) * 100;
 		},
 		
 		getResourceBonus: function (unlockedResources, campOrdinal) {
@@ -370,6 +322,7 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants, Play
 			copy.hasBlueprints = this.hasBlueprints ? 1 : 0;
 			if (this.luxuryResource) copy.luxuryResource = this.luxuryResource;
 			if (this.textKey) copy.textKey = this.textKey;
+
 			return copy;
 		},
 
