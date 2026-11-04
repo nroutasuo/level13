@@ -107,17 +107,21 @@ function (Ash, TextData, ArrayUtils, MathUtils, ObjectUtils, DescriptionMapper, 
 			return trunk;
 		},
 
-		getTextKeyWithFallback: function (key, fallback) {
+		getTextKeyWithFallback: function (key, fallback, fallback2) {
 			let validKey = this.getValidTextKey(key);
 			if (validKey) return validKey;
 
 			let validFallback = this.getValidTextKey(fallback);
 			if (validFallback) return validFallback;
+
+			let validFallback2 = this.getValidTextKey(fallback2);
+			if (validFallback2) return fallback2;
 			
-			return fallback || key;
+			return fallback || fallback2 || key;
 		},
 
 		getValidTextKey: function (key) {
+			if (!key) return null;
 			if (Text.hasKey(key)) return key;
 			let keyNormalised = this.normaliseTextKey(key);
 			if (Text.hasKey(keyNormalised)) return keyNormalised;

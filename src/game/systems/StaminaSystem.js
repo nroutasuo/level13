@@ -143,10 +143,10 @@ define([
 				if (!node.position.inCamp && !hasRested) {
 					if (hasCamp) {
 						if (canMove) {
-							GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_STAMINA_WARNING, "Getting tired. Should head back to camp soon.");
+							GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_STAMINA_WARNING, "ui.log.stamina_warning_has_camp_message");
 						}
 					} else {
-						GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_STAMINA_WARNING, "Getting tired. Should find a place to rest soon.");
+						GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_STAMINA_WARNING, "ui.log.stamina_warning_no_camp_message");
 					}
 				}
 			}

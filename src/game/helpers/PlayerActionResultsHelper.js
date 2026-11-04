@@ -1490,7 +1490,7 @@ define([
 						item.type !== ItemConstants.itemTypes.trade;
 					if (isInteresting) {
 						let itemName = ItemConstants.getItemDisplayName(item);
-						messages.push({ id: LogConstants.MSG_ID_FOUND_ITEM_FIRST, text: "Found " + Text.addArticle(itemName) + ".", addToPopup: true, addToLog: true });
+						messages.push({ id: LogConstants.MSG_ID_FOUND_ITEM_FIRST, text: { textKey: "ui.exploration.result_found_item_message", textParams: { itemName: Text.addArticle(itemName) } }, addToPopup: true, addToLog: true });
 					}
 				}
 			}
@@ -1510,26 +1510,26 @@ define([
 			}
 				
 			if (resultVO.lostExplorers && resultVO.lostExplorers.length > 0) {
-				messages.push({ id: LogConstants.MSG_ID_LOST_EXPLORER, text: "Lost " + resultVO.lostExplorers.length + " explorers.", addToPopup: true, addToLog: true });
+				messages.push({ id: LogConstants.MSG_ID_LOST_EXPLORER, text: { textKey: "ui.exploration.result_lost_explorers_message", textParams: { count: resultVO.lostExplorers.length } }, addToPopup: true, addToLog: true });
 			}
 
 			for (let i = 0; i < resultVO.gainedPerks.length; i++) {
 				let perkVO = resultVO.gainedPerks[i];
 
 				if (perkVO.type == PerkConstants.perkTypes.injury) {
-					messages.push({ id: LogConstants.MSG_ID_GOT_INJURED, text: "Got injured.", addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.MSG_ID_GOT_INJURED, text: "ui.action.result_perk_injured_log_message", addToPopup: true, addToLog: true });
 				}
 
 				if (perkVO.id == PerkConstants.perkIds.cursed) {
-					messages.push({ id: LogConstants.getUniqueID(), text: "Got cursed.", addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: "ui.action.result_perk_cursed_log_message", addToPopup: true, addToLog: true });
 				}
 
 				if (perkVO.id == PerkConstants.perkIds.stressed) {
-					messages.push({ id: LogConstants.getUniqueID(), text: "Got stressed.", addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: "ui.action.result_perk_stressed_log_message", addToPopup: true, addToLog: true });
 				}
 
 				if (perkVO.id == PerkConstants.perkIds.accomplished) {
-					messages.push({ id: LogConstants.getUniqueID(), text: "Feeling accomplished.", addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: "ui.action.result_perk_accomplished_log_message", addToPopup: true, addToLog: true });
 				}
 			}
 
@@ -1537,7 +1537,7 @@ define([
 				for (let i = 0; i < resultVO.gainedExplorerInjuries.length; i++) {
 					let explorerID = resultVO.gainedExplorerInjuries[i];
 					let explorerVO = GameGlobals.playerHelper.getExplorerByID(explorerID);
-					messages.push({ id: LogConstants.getUniqueID(), text: explorerVO.name + " got injured.", addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: { textKey: "ui.action.reward_explorer_injured", textParams: { explorerName: explorerVO.name } }, addToPopup: true, addToLog: true });
 				}
 			}
 
@@ -1545,7 +1545,7 @@ define([
 				for (let i = 0; i < resultVO.lostExplorerInjuries.length; i++) {
 					let explorerID = resultVO.lostExplorerInjuries[i];
 					let explorerVO = GameGlobals.playerHelper.getExplorerByID(explorerID);
-					messages.push({ id: LogConstants.getUniqueID(), text: explorerVO.name + " got healed.", addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: { textKey: "ui.action.reward_explorer_healed", textParams: { explorerName: explorerVO.name } }, addToPopup: true, addToLog: true });
 				}
 			}
 

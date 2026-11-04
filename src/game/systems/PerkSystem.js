@@ -182,22 +182,22 @@ define([
 			let playerPos = this.playerNodes.head.entity.get(PositionComponent);
 			if (playerPos.inCamp) return;
 			
-			let msg = "";
+			let msgKey = "";
 			switch (perkID) {
 				case PerkConstants.perkIds.hazardCold:
-					msg = "The cold air pierces skin and bone.";
+					msgKey = "ui.log.perk_activated_cold_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.hazardPoison:
-					msg = "The air here is toxic.";
+					msgKey = "ui.log.perk_activated_poison_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.hazardRadiation:
-					msg = "Feeling nauseous.";
+					msgKey = "ui.log.perk_activated_radiation_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.lightBeacon:
-					msg =  "Nearby beacon lights the way";
+					msgKey = "ui.log.perk_activated_beacon_range_message";
 					break;
 					
 				default:
@@ -205,11 +205,11 @@ define([
 					return;
 			}
 			
-			if (!msg) return;
+			if (!msgKey) return;
 
 			log.i("add perk added message: " + perkID);
 			
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_ADD_HAZARD_PERK, msg);
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_ADD_HAZARD_PERK, msgKey);
 		},
 		
 		addPerkStartedLogMessage: function (perkID) {
@@ -222,22 +222,22 @@ define([
 			
 			// TODO different message depending on if perk was deactivated due to moving or by changing equipment
 			
-			let msg = "";
+			let msgKey = "";
 			switch (perkID) {
 				case PerkConstants.perkIds.hazardCold:
-					msg = "Warmer now.";
+					msgKey = "ui.log.perk_deactivated_cold_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.hazardRadiation:
-					msg = "Safe from radiation now.";
+					msgKey = "ui.log.perk_deactivated_radiation_hazard_message";
 					break;
 				
 				case PerkConstants.perkIds.hazardPoison:
-					msg = "Safe from pollution now.";
+					msgKey = "ui.log.perk_deactivated_poison_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.lightBeacon:
-					msg = playerPos.inCamp ? "" : "Outside the beacon's range.";
+					msgKey = "ui.log.perk_deactivated_beacon_range_message";
 					break;
 					
 				case PerkConstants.perkIds.tired:
@@ -245,37 +245,37 @@ define([
 					return;
 					
 				default:
-					msg = "Safer here.";
+					msgKey = "ui.log.perk_deactivated_general_safety_message";
 					break;
 			}
 			
-			if (!msg) return;
+			if (!msgKey) return;
 
 			log.i("add perk deactivated message: " + perkID);
 			
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_TIME_HAZARD_PERK, msg);
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_TIME_HAZARD_PERK, msgKey);
 		},
 		
 		addPerkRemovedLogMessage: function (perkID) {
 			let playerPos = this.playerNodes.head.entity.get(PositionComponent);
 			if (playerPos.inCamp) return;
 			
-			var msg = "";
+			var msgKey = "";
 			switch (perkID) {
 				case PerkConstants.perkIds.hazardCold:
-					msg = "Feeling warm again.";
+					msgKey = "ui.log.perk_removed_cold_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.hazardPoison:
-					msg = "Feeling better again.";
+					msgKey = "ui.log.perk_removed_poison_hazard_message";
 					break;
 					
 				case PerkConstants.perkIds.hazardRadiation:
-					msg = "Feeling better again.";
+					msgKey = "ui.log.perk_removed_radiation_hazard_message";
 					break;
 				
 				case PerkConstants.perkIds.staminaBonusPenalty:
-					msg = "Feeling better again.";
+					msgKey = "ui.log.perk_removed_headache_message";
 					break;
 					
 				case PerkConstants.perkIds.tired:
@@ -291,11 +291,11 @@ define([
 					return;
 			}
 			
-			if (!msg) return;
+			if (!msgKey) return;
 
 			log.i("add perk removed message: " + perkID);
 			
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_REMOVE_HAZARD_PERK, msg);
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_REMOVE_HAZARD_PERK, msgKey);
 		},
 		
 		getHazardPerksForSector: function (featuresComponent, statusComponent, itemsComponent) {

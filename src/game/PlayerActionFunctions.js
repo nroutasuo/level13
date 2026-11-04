@@ -1960,7 +1960,7 @@ define(['ash',
 			GameGlobals.gameState.increaseGameStatSimple("numTradesMade");
 			
 			GlobalSignals.inventoryChangedSignal.dispatch();
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_TRADE_WITH_CARAVAN, "Traded with a caravan.");
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_TRADE_WITH_CARAVAN, "ui.log.caravan_trade_completed_message");
 		},
 		
 		recruitExplorer: function (explorerId) {
@@ -2119,7 +2119,10 @@ define(['ash',
 				function () {
 					explorersComponent.removeExplorer(explorer);
 					GameGlobals.gameState.increaseGameStatSimple("numExplorersDismissed");
-					GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), explorer.name + " leaves.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), {
+						textKey: "ui.log.explorer_dismissed_message",
+						textParams: { explorer: explorer.name },
+					});
 					GlobalSignals.explorersChangedSignal.dispatch();
 				}
 			);
@@ -2320,11 +2323,12 @@ define(['ash',
 			
 			// TODO use camp name in message if defined
 
-			let msg = "Greenhouse is ready. Workers in camp on level " + campLevel + " can now use it.";
-			
 			this.buildImprovement(action, improvementNames.greenhouse, sector);
 			GameGlobals.playerActionFunctions.unlockFeature("herbs");
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), msg, { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), {
+				textKey: "ui.log.greenhouse_built_message",
+				textParams: { campLevel: campLevel },
+			}, { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
 		},
 		
 		buildLuxuryResourceOutpost: function (sectorPos) {
@@ -2338,10 +2342,11 @@ define(['ash',
 			}
 
 			let resourceName = TribeConstants.getLuxuryDisplayName(resource);
-			let msg = "Resource outpost is ready. " + Text.capitalize(resourceName) + " is now available in all camps.";
-
 			this.buildImprovement(action, improvementNames.luxuryOutpost, sector);
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), msg, { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), {
+				textKey: "ui.log.luxury_outpost_built_message",
+				textParams: { resourceName: Text.capitalize(resourceName) },
+			}, { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
 		},
 		
 		buildTradeConnector: function (sectorPos) {
@@ -2349,7 +2354,7 @@ define(['ash',
 			var position = this.getPositionVO(sectorPos);
 			var sector = this.getActionSector(action, sectorPos);
 			this.buildImprovement(action, improvementNames.tradepost_connector, sector);
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "Great Elevator is ready.", { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.trade_connector_built_message", { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
 		},
 		
 		buildSundome: function (sectorPos) {
@@ -2357,7 +2362,7 @@ define(['ash',
 			let position = this.getPositionVO(sectorPos).getPositionInCamp();
 			var sector = this.getActionSector(action, sectorPos);
 			this.buildImprovement(action, improvementNames.sundome, sector);
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "Sundome is completed.", { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.sundome_built_message", { position: position, visibility: LogConstants.MSG_VISIBILITY_CAMP });
 		},
 		
 		improveOutImprovement: function (param) {
@@ -2410,8 +2415,7 @@ define(['ash',
 		buildLights: function (sectorPos) {
 			let sector = this.getActionSectorOrCurrent(sectorPos);
 			this.buildImprovement("build_in_lights", GameGlobals.playerActionsHelper.getImprovementNameForAction("build_in_lights"), sector);
-			var msg = "Installed lights in the camp.";
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_BUILT_LIGHTS, msg, { position: sector.get(PositionComponent).getPositionInCamp() });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_BUILT_LIGHTS, "ui.log.lights_built_message", { position: sector.get(PositionComponent).getPositionInCamp() });
 		},
 
 		buildStorage: function (sectorPos) {
@@ -2422,7 +2426,7 @@ define(['ash',
 		buildFortification: function (sectorPos) {
 			let sector = this.getActionSectorOrCurrent(sectorPos);
 			this.buildImprovement("build_in_fortification", GameGlobals.playerActionsHelper.getImprovementNameForAction("build_in_fortification"), sector);
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_BUILT_FORTIFICATION, "Fortified the camp.", { position: sector.get(PositionComponent).getPositionInCamp() });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_BUILT_FORTIFICATION, "ui.log.fortification_built_message", { position: sector.get(PositionComponent).getPositionInCamp() });
 		},
 
 		buildAqueduct: function (sectorPos) {
@@ -2553,7 +2557,7 @@ define(['ash',
 				this.buildImprovement(action, GameGlobals.playerActionsHelper.getImprovementNameForAction(action), sector);
 				if (GameGlobals.storyHelper.isReadyForLaunch(true)) {
 					let msgOptions = { position: sectorPosVO.getPositionInCamp() };
-					GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "The colony ship is ready to launch.", msgOptions);
+					GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.colony_ship_built_message", msgOptions);
 				}
 			} else {
 				log.w("Couldn't find sectors for building space ship.");
@@ -2648,8 +2652,10 @@ define(['ash',
 				GlobalSignals.improvementBuiltSignal.dispatch();
 				sys.save();
 				
-				let msg = "Dismantled " + Text.addArticle(displayName);
-				GameGlobals.playerHelper.addLogMessage("MSG_ID_DISMANTLE_" + improvementName, msg, { position: sector.get(PositionComponent).getPositionInCamp() });
+				GameGlobals.playerHelper.addLogMessage("MSG_ID_DISMANTLE_" + improvementName, {
+					textKey: "ui.log.building_dismantled_message",
+					textParams: { buildingName: Text.addArticle(displayName) },
+				}, { position: sector.get(PositionComponent).getPositionInCamp() });
 			});
 		},
 		
@@ -2781,7 +2787,7 @@ define(['ash',
 			} else {
 				perksComponent.addPerk(PerkConstants.getPerk(PerkConstants.perkIds.healthBonus2));
 			}
-			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_HOSPITAL2, "Augmentation complete.");
+			GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_HOSPITAL2, "ui.log.hospital_augmentation_completed_message");
 			this.completeAction("use_in_hospital_2");
 		},
 		
@@ -2959,14 +2965,14 @@ define(['ash',
 					} else {
 						log.w("No injury found that can be healed!");
 					}
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_FIRST_AID_KIT, "Used a first aid kit.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_FIRST_AID_KIT, "ui.log.use_item_first_aid_kit_message");
 					this.forceStatsBarUpdate();
 					break;
 				
 				case "stamina_potion":
 					GameGlobals.playerHelper.addPerk(PerkConstants.perkIds.staminaBonus);
 					this.engine.updateComplete.addOnce(function () {
-						GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_STAMINA_POTION, "Feeling stronger and more awake.");
+						GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_STAMINA_POTION, "ui.log.use_item_stamina_potion_message");
 						sys.playerStatsNodes.head.stamina.stamina += PlayerStatConstants.STAMINA_GAINED_FROM_POTION_1;
 						sys.engine.updateComplete.addOnce(function () {
 							sys.forceStatsBarUpdate();
@@ -2992,13 +2998,16 @@ define(['ash',
 					let suppliesCacheRewards = GameGlobals.playerActionResultsHelper.getUseItemRewards(itemId);
 					let suppliesResultMsg = GameGlobals.playerActionResultsHelper.getRewardsMessageText(suppliesCacheRewards);
 					GameGlobals.playerActionResultsHelper.collectRewards(true, suppliesCacheRewards);
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_SUPPLIES_CACHE, "Used " + Text.addArticle(itemName) + ". " + suppliesResultMsg);
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_SUPPLIES_CACHE, {
+						textKey: "ui.log.use_item_cache_supplies_message",
+						textParams: { itemName: Text.addArticle(itemName), rewardsMessage: suppliesResultMsg },
+					});
 					break;
 
 				case "cache_robots":
 					let robotsCacheRewards = GameGlobals.playerActionResultsHelper.getUseItemRewards(itemId);
 					GameGlobals.playerActionResultsHelper.collectRewards(true, robotsCacheRewards);
-					GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "Repaired the Robot and took it to the Factory.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.use_item_cache_robots_message");
 					break;
 					
 				case "cache_evidence":
@@ -3017,7 +3026,10 @@ define(['ash',
 						resultVO
 					);
 					this.playerStatsNodes.head.evidence.value += evidence;
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_BOOK, "Read a book. Gained " + evidence + " evidence.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_BOOK, {
+						textKey: "ui.log.use_item_cache_evidence_message",
+						textParams: { amount: evidence },
+					});
 					break;
 				
 				case "cache_rumours":
@@ -3031,7 +3043,10 @@ define(['ash',
 						resultVO
 					);
 					this.playerStatsNodes.head.rumours.value += rumours;
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_NEWSPAPER, "Read a newspaper. Gained " + rumours + " rumours.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_NEWSPAPER, {
+						textKey: "ui.log.use_item_cache_rumours_message",
+						textParams: { amount: rumours },
+					});
 					break;
 				
 				case "cache_hope":
@@ -3045,7 +3060,10 @@ define(['ash',
 						resultVO
 					);
 					this.playerStatsNodes.head.entity.get(HopeComponent).hope += hope;
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_SEED, "Donated seeds. Gained " + hope + " hope.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_SEED, {
+						textKey: "ui.log.use_item_cache_hope_message",
+						textParams: { amount: hope },
+					});
 					break;
 				
 				case "cache_insight":
@@ -3059,7 +3077,10 @@ define(['ash',
 						resultVO
 					);
 					this.playerStatsNodes.head.insight.value += insight;
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_RESEARCHPAPER, "Read a research paper. Gained " + insight + " insight.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_RESEARCHPAPER, {
+						textKey: "ui.log.use_item_cache_insight_message",
+						textParams: { amount: insight },
+					});
 					break;
 				
 				case "document":
@@ -3092,14 +3113,14 @@ define(['ash',
 					GameGlobals.gameState.increaseGameStatSimple("numExplorersRecruited");
 					GlobalSignals.explorersChangedSignal.dispatch();
 					
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_RECRUIT, "Robot repaired. It has joined the explorers.");
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_RECRUIT, "ui.log.use_item_robot_message");
 					break;
 
 				case "consumable_graffiti":
 					GameGlobals.uiFunctions.showInput("Graffiti", "Choose message to leave to this sector.", "", false,
 						function (input) {
 							sectorStatus.graffiti = input;
-							GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "Left a message in the City.");
+							GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.use_item_consumable_graffiti_message");
 							GlobalSignals.actionCompletedSignal.dispatch();
 						});
 					GameGlobals.gameState.increaseGameStatSimple("numGraffitiMade");
@@ -3271,12 +3292,15 @@ define(['ash',
 			
 			let hasDeity = GameGlobals.tribeHelper.hasDeity();
 			let hasInsight = this.playerStatsNodes.head.insight.value > 0;
-			let baseMsg = "Milestone claimed. People refer to this place as a" + newMilestone.name + ".";
+			let baseMsg = Text.t("ui.log.milestone_claimed_message", { milestoneName: newMilestone.name });
 			let popupMsg = "<p>" + baseMsg + "</p>";
 			popupMsg += "<p>" + UIConstants.getMilestoneUnlocksDescriptionHTML(newMilestone, oldMilestone, true, true, hasDeity, hasInsight) + "<p>";
 			GameGlobals.uiFunctions.showInfoPopup("Milestone", popupMsg, "Continue", null, null, false, false);
 
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), baseMsg, { visibility: LogConstants.MSG_VISIBILITY_CAMP });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), {
+				textKey: "ui.log.milestone_claimed_message",
+				textParams: { milestoneName: newMilestone.name },
+			}, { visibility: LogConstants.MSG_VISIBILITY_CAMP });
 			
 			GlobalSignals.milestoneUnlockedSignal.dispatch();
 		},
@@ -3311,7 +3335,7 @@ define(['ash',
 			}
 
 			if (totalCollected < 1 && maxToCollect >= 1) {
-				GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_COLLECTOR_FAIL, "Nothing to collect yet.");
+				GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_COLLECTOR_FAIL, "ui.log.collector_empty_message");
 			}
 
 			this.completeAction(actionName);
@@ -3382,7 +3406,7 @@ define(['ash',
 		},
 
 		launch: function () {
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "The colony ship launches.", { visibility: LogConstants.MSG_VISIBILITY_GLOBAL });
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.colony_ship_launched_message", { visibility: LogConstants.MSG_VISIBILITY_GLOBAL });
 			
 			GameGlobals.gameState.isLaunched = true;
 			GameGlobals.metaState.hasCompletedGame = true;

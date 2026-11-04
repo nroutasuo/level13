@@ -43,8 +43,8 @@ define(function () {
 				if (i > 0 && textVO.delimiter) result += this.t(textVO.delimiter);
 				let fragment = textVO.textFragments[i];
 				if (!fragment) continue;
-				if (fragment.rawText) result += fragment.rawText;
-				if (fragment.textKey) result += this.t(fragment.textKey, fragment.textParams);
+				let text = this.getFragmentText(fragment);
+				result += text;
 			}
 
 			return result;
@@ -161,6 +161,14 @@ define(function () {
 			}
 
 			return null;
+		},
+
+		getFragmentText: function (fragment) {
+			if (fragment.rawText) return fragment.rawText;
+			if (fragment.textKey) return this.t(fragment.textKey, fragment.textParams);
+			if (typeof fragment === "string") return fragment;
+			if (this.isDebugMode) log.w("could not resolve text fragment");
+			return "";
 		},
 
 		replaceParameters: function (key, text, options) {

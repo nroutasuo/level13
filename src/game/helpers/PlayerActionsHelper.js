@@ -229,6 +229,7 @@ define([
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_MIN_IMPROVEMENTS) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_SECTOR_FEATURES) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_EXPOSED) return true;
+			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_HAZARD) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_VISION) return true;
 			if (reqsCheck.reason.baseReason == PlayerActionConstants.DISABLED_REASON_BUILDING_DAMAGED) return true;
 			
@@ -445,6 +446,8 @@ define([
 			let reasonParams = {};
 			let baseReason = null;
 			let reasonDebugInfo = null;
+
+			// NOTE: order matters: if multiple things block an action, the first reason is returned (and shown to player)
 
 			if (hasRequirements) {
 				sector = GameGlobals.sectorHelper.getCurrentActionSector(sector);
@@ -1813,20 +1816,24 @@ define([
 		},
 
 		checkRequirementsHazards: function (requirements, values) {
+			let baseReason = PlayerActionConstants.DISABLED_REASON_HAZARD;
+
 			for (let hazard in requirements) {
 				let range = requirements[hazard];
 				let currentVal = values[hazard] || 0;
+				let textParams = { hazard: TextConstants.getHazrdDisplayNameNoun(hazard) };
+
 				let result = this.checkRequirementsRange(
 					range,
 					currentVal,
-					"Min {min} " + hazard,
-					"Max {max} " + hazard,
-					"Requires " + hazard,
-					"Too much " + hazard + " here",
+					this.getDisabledReasonVOWithFallback("ui.action.disabled_reason_not_enough_hazard_" + hazard, "ui.action.disabled_reason_not_enough_hazard", textParams, baseReason), //"Min {min} " + hazard,
+					this.getDisabledReasonVOWithFallback("ui.action.disabled_reason_too_much_hazard_" + hazard, "ui.action.disabled_reason_too_much_hazard", textParams, baseReason), //"Max {max} " + hazard,
+					this.getDisabledReasonVOWithFallback("ui.action.disabled_reason_requires_hazard_" + hazard, "ui.action.disabled_reason_requires_hazard", textParams, baseReason), //"Requires " + hazard,
+					this.getDisabledReasonVOWithFallback("ui.action.disabled_reason_excludes_hazard_" + hazard, "ui.action.disabled_reason_excludes_hazard", textParams, baseReason), //"Too much " + hazard + " here",
+					baseReason
 				);
-				if (result) {
-					return result;
-				}
+				
+				if (result) return result;
 			}
 
 			return null;
@@ -1918,6 +1925,11 @@ define([
 			}
 
 			return true;
+		},
+
+		getDisabledReasonVOWithFallback: function (textKey, textKey2, textParams, baseReason, debugInfo) {
+			let validTextKey = TextConstants.getTextKeyWithFallback(textKey, textKey2);
+			return this.getDisabledReasonVO(validTextKey, textParams, baseReason, debugInfo);
 		},
 
 		getDisabledReasonVO: function (textKey, textParams, baseReason, debugInfo) {
