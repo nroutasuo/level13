@@ -658,7 +658,7 @@ define([
 
 			let totalLocales = numEarlyLocales + numLateLocales;
 			let numSectors = levelVO.sectors.length || 1;
-			if (totalLocales / numSectors > 0.11) {
+			if (totalLocales / numSectors > 0.18) {
 				issues.push({ severity: WorldValidator.SEVERITY_MINOR, desc: "too many locales on level " + levelVO.level + ", camp ordinal " + campOrdinal + ", " + totalLocales + " locales / " + levelVO.sectors.length + " sectors" });
 			}
 

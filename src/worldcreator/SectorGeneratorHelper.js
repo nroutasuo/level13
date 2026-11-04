@@ -197,6 +197,9 @@ define([
 					possibleTypes.push(localeTypes.grocery);
 					possibleTypes.push(localeTypes.house);
 					possibleTypes.push(localeTypes.house);
+					possibleTypes.push(localeTypes.house);
+					possibleTypes.push(localeTypes.pharmacy);
+					possibleTypes.push(localeTypes.store);
 					possibleTypes.push(localeTypes.warehouse);
 					if (isValidForSettlement) {
 						possibleTypes.push(localeTypes.camp);

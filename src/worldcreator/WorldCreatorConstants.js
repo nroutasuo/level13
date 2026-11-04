@@ -470,7 +470,7 @@ function (Ash, CampConstants, PlayerStatConstants, WorldConstants, MathUtils) {
 		getMaxLocales: function (blueprints) {
 			return Math.max(
 				this.getMinLocales(blueprints) + 2,
-				Math.round(blueprints + blueprints / 2)
+				Math.round(blueprints * 1.4)
 			);
 		},
 

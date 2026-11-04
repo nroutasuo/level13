@@ -2049,7 +2049,7 @@ define([
 				if (isEarly) numExistingEarly++;
 				else numExistingLate++;
 			}
-			
+
 			// min number of (easy) locales ensures that player can get all upgrades intended for that level
 			// two brackets of locales for critical paths, those on path 2 can require tech from path 1 to reach but not the other way around
 			let numEarlyBlueprints = getNumBlueprints(true);
