@@ -5,6 +5,7 @@ define([
 	'game/GlobalSignals',
 	'game/constants/LevelConstants',
 	'game/constants/LocaleConstants',
+	'game/constants/LogConstants',
 	'game/nodes/level/LevelNode',
 	'game/nodes/sector/SectorNode',
 	'game/nodes/PlayerLocationNode',
@@ -24,6 +25,7 @@ define([
 		GlobalSignals,
 		LevelConstants,
 		LocaleConstants,
+		LogConstants,
 		LevelNode,
 		SectorNode,
 		PlayerLocationNode,
@@ -59,6 +61,7 @@ define([
 			GlobalSignals.add(this, GlobalSignals.gameStateReadySignal, this.updateAll);
 			GlobalSignals.add(this, GlobalSignals.levelStateReadySignal, this.onLevelStateReady);
 			GlobalSignals.add(this, GlobalSignals.sectorScoutedSignal, this.onSectorScouted);
+			GlobalSignals.add(this, GlobalSignals.localeScoutedSignal, this.onLocaleScouted);
 			GlobalSignals.add(this, GlobalSignals.improvementBuiltSignal, this.updateAll);
 			GlobalSignals.add(this, GlobalSignals.campBuiltSignal, this.updateAllLevels);
 			GlobalSignals.add(this, GlobalSignals.playerLocationChangedSignal, this.onPlayerLocationChanged);
@@ -224,6 +227,22 @@ define([
 		onSectorScouted: function (sector) {
 			this.updateAllLevels();
 			this.registerScoutedFeatures(sector);
+			this.logLevelFullyExplored(sector);
+		},
+
+		onLocaleScouted: function (localeType) {
+			let sector = this.playerLocationNodes.head.entity;
+			this.logLevelFullyExplored(sector);
+		},
+
+		logLevelFullyExplored: function (sector) {
+			if (!sector) return;
+
+			let level = sector.get(PositionComponent).level;
+			let levelStats = GameGlobals.levelHelper.getLevelStats(level);
+			if (levelStats.percentClearedSectors < 1) return;
+
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.level_fully_explored_message");
 		},
 		
 		onPlayerLocationChanged: function () {
