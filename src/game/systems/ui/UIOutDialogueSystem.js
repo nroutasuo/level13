@@ -212,7 +212,8 @@ define([
 				}
 				if (validRandomKeys.length > 0) {
 					let random = pageVO.randomSeed || 0;
-					return validRandomKeys[random & validRandomKeys.length].textKey;
+					let randomKey = validRandomKeys[random % validRandomKeys.length];
+					return randomKey.textKey;
 				}
 			}
 			// plain text key

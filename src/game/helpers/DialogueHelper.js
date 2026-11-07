@@ -109,11 +109,11 @@ define(['ash',
 
                     // - dialogue specific: enemy
                     if (conditions.enemy && this.getDialogueEnemyCandidates(conditions.enemy).length == 0) return false;
-                }
 
-                // some dialogues can ONLY be triggered when they are marked as pending dialogues from story (or requested for triggering one)
-                if (conditions.pendingDialogue && !storyTag) {
-                    if (!explorerVO || explorerVO.pendingDialogue != dialogueVO.storyTag) return false;
+                    // some dialogues can ONLY be triggered when they are marked as pending dialogues from story (or requested for triggering one)
+                    if (conditions.pendingDialogue && !storyTag) {
+                        if (!explorerVO || explorerVO.pendingDialogue != dialogueVO.storyTag) return false;
+                    }
                 }
 
                 return true;
