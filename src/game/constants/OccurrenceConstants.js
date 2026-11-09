@@ -42,6 +42,7 @@ define(['ash', 'utils/MathUtils', 'game/constants/CampConstants', 'game/constant
 
 		campOccurrenceCooldownsNew: {
 			trader: 60,
+			visitor: 120,
 		},
 		
 		campOccurrenceCooldownsVariations: {
