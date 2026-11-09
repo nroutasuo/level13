@@ -772,6 +772,7 @@ define([
 			let playerScavengers = this.playerStatsNodes.head.explorers.getExplorersByType(ExplorerConstants.explorerType.SCAVENGER);
 
 			result.numTotalExplorers = playerExplorers.length;
+			result.icons = [];
 			result.numExplorersByType = {};
 			result.numExplorersByType[ExplorerConstants.explorerType.FIGHTER] = playerFighters.length;
 			result.numExplorersByType[ExplorerConstants.explorerType.SCOUT] = playerScouts.length;
@@ -779,9 +780,11 @@ define([
 
 			result.numExplorersByAbilityType = {};
 			for (let i = 0; i < playerExplorers.length; i++) {
-				let abilityType = playerExplorers[i].abilityType;
+				let explorerVO = playerExplorers[i];
+				let abilityType = explorerVO.abilityType;
 				if (!result.numExplorersByAbilityType[abilityType]) result.numExplorersByAbilityType[abilityType] = 0;
 				result.numExplorersByAbilityType[abilityType] += 1;
+				result.icons.push(explorerVO.icon);
 			}
 
 			result.minExplorersByType = Math.min(playerFighters.length, playerScouts.length, playerScavengers.length);

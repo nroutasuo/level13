@@ -1,4 +1,5 @@
 define(['ash',
+	'utils/ArrayUtils',
 	'utils/MathUtils',
 	'game/vos/ExplorerVO',
 	'game/vos/LocaleVO',
@@ -6,6 +7,7 @@ define(['ash',
 	'game/constants/ItemConstants',
 	'game/constants/WorldConstants'
 ], function (Ash,
+	ArrayUtils,
 	MathUtils,
 	ExplorerVO,
 	LocaleVO,
@@ -196,7 +198,7 @@ define(['ash',
 
 			let abilityType = forcedAbilityType || template.abilityType || this.getAbilityTypeFromTemplate(source, template, campOrdinal, forcedExplorerType, options.explorerStats);
 			let abilityLevel = this.getRandomAbilityLevelByCampOrdinal(abilityType, campOrdinal, options.forcedAbilityLevelRandomFactor);
-			
+
 			let gender = null;
 			let name = null;
 			let icon = null;
@@ -209,7 +211,7 @@ define(['ash',
 				animalType = template.animalType || ExplorerConstants.animalType[animalTypes[MathUtils.getWeightedRandom(0, animalTypes.length)]];
 				gender = template.gender || CultureConstants.getRandomGender();
 				name = this.getRandomAnimalName(animalType);
-				icon = this.getRandomAnimalIcon(animalType);
+				icon = this.getRandomAnimalIcon(animalType, options.explorerStats);
 			} else if (isRobot) {
 				gender = CultureConstants.genders.OTHER;
 				name = this.getRandomRobotName();
@@ -219,7 +221,7 @@ define(['ash',
 				let cultures = this.getExplorerCulturesFromTemplate(template, origin);
 				gender = template.gender || CultureConstants.getRandomGender();
 				name = CultureConstants.getRandomShortName(gender, origin, cultures);
-				icon = this.getRandomIcon(gender, origin, cultures, abilityType, template.dialogueSource);
+				icon = this.getRandomIcon(gender, origin, cultures, abilityType, template.dialogueSource, options.explorerStats);
 			}
 			
 			let result = new ExplorerVO(id, name, abilityType, abilityLevel, icon, gender, origin, source, template.dialogueSource);
@@ -479,8 +481,10 @@ define(['ash',
 			}
 		},
 		
-		getRandomAnimalIcon: function (animalType) {
+		getRandomAnimalIcon: function (animalType, explorerStats) {
 			let icons = [];
+			let existingIcons = explorerStats?.icons || [];
+
 			switch (animalType) {
 				case ExplorerConstants.animalType.DOG:
 					icons.push("img/characters/animal_dog.png");
@@ -509,6 +513,8 @@ define(['ash',
 					return "img/characters/animal_dog.png";
 			}
 
+			icons = ArrayUtils.filterIfAny(icons, icon => existingIcons.indexOf(icon) < 0);
+
 			return MathUtils.randomElement(icons);
 		},
 
@@ -525,7 +531,9 @@ define(['ash',
 			return MathUtils.randomElement(robotIcons);
 		},
 		
-		getRandomIcon: function (gender, origin, cultures, abilityType, dialogueSource) {
+		getRandomIcon: function (gender, origin, cultures, abilityType, dialogueSource, explorerStats) {
+			let existingIcons = explorerStats?.icons || [];
+
 			let validIcons = [];
 			let preferredIcons = [];
 			let explorerType = this.getExplorerTypeForAbilityType(abilityType);
@@ -537,8 +545,11 @@ define(['ash',
 					if (iconDef.dialogueSource) preferredIcons.push(iconDef);
 				}
 			}
-			
+
+			preferredIcons = ArrayUtils.filterIfAny(preferredIcons, icon => existingIcons.indexOf(icon) < 0);
 			if (preferredIcons.length > 0) return MathUtils.randomElement(preferredIcons).icon;
+
+			validIcons = ArrayUtils.filterIfAny(validIcons, icon => existingIcons.indexOf(icon) < 0);
 			if (validIcons.length > 0) return MathUtils.randomElement(validIcons).icon;
 
 			log.w("no icon found for explorer with params: " + gender + ", " + origin + ", " + cultures + "," + abilityType + ", " + dialogueSource);

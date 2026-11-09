@@ -27,6 +27,7 @@ define([
 
 			// add current non generic explorers to excluded dialogue sources to avoid duplicates
 			options.excludedDialogueSources = options.excludedDialogueSources || [];
+			
 			let currentExplorers = GameGlobals.playerHelper.getExplorers();
 			for (let i = 0; i < currentExplorers.length; i++) {
 				let explorerVO = currentExplorers[i];
