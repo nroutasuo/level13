@@ -824,12 +824,11 @@ define([
 			return enemyDesc + (hasHazards ? hazardDesc : notCampableDesc);
 		},
 
-		updateOutImprovementsList: function (improvements) {
+		updateOutImprovementsList: function () {
 			if (!this.playerLocationNodes.head) return;
 			if (GameGlobals.playerHelper.isInCamp()) return;
-			var improvements = this.playerLocationNodes.head.entity.get(SectorImprovementsComponent);
-			var uiFunctions = GameGlobals.uiFunctions;
-			var numVisible = 0;
+			let improvements = this.playerLocationNodes.head.entity.get(SectorImprovementsComponent);
+			let numVisible = 0;
 			$.each(this.elements.outImprovementsTR, function () {
 				var actionName = $(this).attr("btn-action");
 

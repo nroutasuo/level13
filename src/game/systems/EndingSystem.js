@@ -60,7 +60,7 @@ define([
 			msg += "<p>Into a new unimaginably vast darkness.";
 			msg += "<p>The ship is crowded. We brought as many as we could. More will follow. Somehow, we will find another home.</p>";
 			
-			GameGlobals.uiFunctions.showInfoPopup("Launch", msg, "Continue", null,
+			GameGlobals.uiFunctions.showInfoPopup("Launch", msg, "ui.common.continue_button_label", null,
 				function () {
 					setTimeout(function () {
 						sys.showMetaPopup();

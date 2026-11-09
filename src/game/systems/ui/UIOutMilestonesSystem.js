@@ -6,24 +6,15 @@ define([
 	'game/constants/UIConstants',
 	'game/constants/CampConstants',
 	'game/constants/ImprovementConstants',
-	'game/constants/OccurrenceConstants',
 	'game/constants/TextConstants',
 	'game/constants/WorldConstants',
 	'game/nodes/sector/CampNode',
 	'game/nodes/PlayerPositionNode',
 	'game/nodes/player/PlayerStatsNode',
-	'game/nodes/tribe/TribeUpgradesNode',
-	'game/components/common/PositionComponent',
-	'game/components/common/ResourcesComponent',
-	'game/components/common/ResourceAccumulationComponent',
-	'game/components/player/HopeComponent',
-	'game/components/type/LevelComponent',
-	'game/components/sector/improvements/SectorImprovementsComponent',
-	'game/components/sector/OutgoingCaravansComponent'
+	'game/nodes/tribe/TribeUpgradesNode'
 ], function (
-	Ash, Text, GameGlobals, GlobalSignals, UIConstants, CampConstants, ImprovementConstants, OccurrenceConstants, TextConstants, WorldConstants,
-	CampNode, PlayerPositionNode, PlayerStatsNode, TribeUpgradesNode,
-	PositionComponent, ResourcesComponent, ResourceAccumulationComponent, HopeComponent, LevelComponent, SectorImprovementsComponent, OutgoingCaravansComponent
+	Ash, Text, GameGlobals, GlobalSignals, UIConstants, CampConstants, ImprovementConstants, TextConstants, WorldConstants,
+	CampNode, PlayerPositionNode, PlayerStatsNode, TribeUpgradesNode
 ) {
 	var UIOutMilestonesSystem = Ash.System.extend({
 
@@ -94,9 +85,9 @@ define([
 			let hasNextMilestone = nextMilestone.name && nextMilestone.name.length > 0;
 			
 			// texts
-			$("#milestone-current-name").text(currentMilestone.name + " (" + currentMilestone.index + ")");
-			$("#milestone-current-description").text(TextConstants.sentencify(currentMilestone.description));
-			$("#milestone-next-name").text(nextMilestone.name + " (" + nextMilestone.index + ")");
+			$("#milestone-current-name").text(Text.t("ui.milestones.name_with_index_template", { name: Text.t(currentMilestone.nameKey), index: currentMilestone.index }));
+			$("#milestone-current-description").text(TextConstants.sentencify(Text.t(currentMilestone.descriptionKey)));
+			$("#milestone-next-name").text(Text.t("ui.milestones.name_with_index_template", { name: Text.t(nextMilestone.nameKey), index: nextMilestone.index }));
 			GameGlobals.uiFunctions.toggle($("#milestone-next-description"), false);
 			
 			GameGlobals.uiFunctions.toggle($("#milestone-container-next"), hasNextMilestone);
@@ -133,7 +124,8 @@ define([
 				}
 				if (reqs.tribe && reqs.tribe.projects) {
 					for (let improvementID in reqs.tribe.projects) {
-						let improvementName = improvementNames[improvementID];
+						let improvementLevel = GameGlobals.campHelper.getCurrentMaxBuiltImprovementLevel(improvementID);
+						let improvementName = ImprovementConstants.getImprovementDisplayName(improvementID, improvementLevel);
 						requirementsDiv += this.getMilestoneReqsListEntry(improvementName, reqs.tribe.projects[improvementID], GameGlobals.playerActionsHelper.getCurrentImprovementCountTotal(improvementID));
 					}
 				}
@@ -144,7 +136,7 @@ define([
 			
 			// unlock button
 			$("#milestone-next-button-container").empty();
-			$("#milestone-next-button-container").append("<div><button class='action' action='" + action + "'>Unlock</button></div>");
+			$("#milestone-next-button-container").append("<div><button class='action' action='" + action + "'>" + Text.t("ui.milestones.unlock_button_label") + "</button></div>");
 			
 			GameGlobals.uiFunctions.createButtons("#milestone-next-button-container");
 		},
@@ -185,8 +177,8 @@ define([
 			let isReady = currentAmount >= reqAmount;
 			let spanName = "<span>" + displayName + "</span>";
 			let spanAmount = "<span class='" + (isReady ? "" : "action-cost-blocker") + "'>" + currentAmount + "/" + reqAmount + "</span>";
-			let spanIcon = isReady ? "<span class='reqs-checkmark' title='checkmark' />" : "";
-			return "<span class='reqs-list-entry'>" + spanName + ": " + spanAmount + spanIcon + "</span>";
+			let spanIcon = isReady ? "<span class='reqs-checkmark' title='" + Text.t("ui.common.checkmark_label") + "' />" : "";
+			return "<span class='reqs-list-entry'>" + Text.t("ui.milestones.requirement_entry_template", { name: spanName, amount: spanAmount }) + spanIcon + "</span>";
 		},
 
 		onTabChanged: function () {

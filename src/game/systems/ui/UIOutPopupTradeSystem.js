@@ -1,5 +1,6 @@
 define([
 	'ash',
+	'text/Text',
 	'utils/MathUtils',
 	'game/GameGlobals',
 	'game/GlobalSignals',
@@ -11,7 +12,7 @@ define([
 	'game/constants/ItemConstants',
 	'game/constants/TradeConstants',
 	'game/vos/ResourcesVO'
-], function (Ash, MathUtils, GameGlobals, GlobalSignals, PlayerLocationNode, ItemsNode, TraderComponent, HorizontalSelect, UIConstants, ItemConstants, TradeConstants, ResourcesVO) {
+], function (Ash, Text, MathUtils, GameGlobals, GlobalSignals, PlayerLocationNode, ItemsNode, TraderComponent, HorizontalSelect, UIConstants, ItemConstants, TradeConstants, ResourcesVO) {
 	var UIOutPopupTradeSystem = Ash.System.extend({
 
 		itemNodes: null,
@@ -59,7 +60,7 @@ define([
 		setupPopup: function () {
 			var traderComponent = this.playerLocationNodes.head.entity.get(TraderComponent);
 			var caravan = traderComponent.caravan;
-			$("#incoming-caravan-popup h3").text(caravan.name);
+			$("#incoming-caravan-popup h3").text(Text.t(caravan.name));
 			$("#incoming-caravan-popup-markup").text((TradeConstants.VALUE_MARKUP_INCOMING_CARAVANS * 100) + "% markup");
 		},
 

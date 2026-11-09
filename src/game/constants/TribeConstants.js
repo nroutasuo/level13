@@ -5,7 +5,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 		milestones: [
 			{
 				name: "lone camp",
-				description: "A shelter for a few rugged outcasts with sparse belongings",
+				nameKey: "ui.milestones.milestone_0_name",
+				descriptionKey: "ui.milestones.milestone_0_description",
 				maxRumours: 100,
 				maxEvidence: 100,
 				maxHope: 0,
@@ -14,7 +15,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "small settlement",
-				description: "A safe place that several people call home and is starting to accumulate some resources",
+				nameKey: "ui.milestones.milestone_1_name",
+				descriptionKey: "ui.milestones.milestone_1_description",
 				maxRumours: 500,
 				maxEvidence: 500,
 				maxHope: 1,
@@ -24,7 +26,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "multi-level collective",
-				description: "The start of something that spans multiple levels",
+				nameKey: "ui.milestones.milestone_2_name",
+				descriptionKey: "ui.milestones.milestone_2_description",
 				maxRumours: 800,
 				maxEvidence: 500,
 				maxHope: 10,
@@ -33,7 +36,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "sanguine tribe",
-				description: "Enough people to call it a tribe",
+				nameKey: "ui.milestones.milestone_3_name",
+				descriptionKey: "ui.milestones.milestone_3_description",
 				maxRumours: 2000,
 				maxEvidence: 1000,
 				maxHope: 100,
@@ -42,7 +46,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "city within the City",
-				description: "An organized society with specialized labour and reliable means of food production",
+				nameKey: "ui.milestones.milestone_4_name",
+				descriptionKey: "ui.milestones.milestone_4_description",
 				maxRumours: 3000,
 				maxEvidence: 1500,
 				maxHope: 300,
@@ -52,7 +57,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "multiplex society",
-				description: "A tribe that spans multiple levels",
+				nameKey: "ui.milestones.milestone_5_name",
+				descriptionKey: "ui.milestones.milestone_5_description",
 				maxRumours: 8000,
 				maxEvidence: 2000,
 				maxHope: 600,
@@ -61,7 +67,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "dominant state",
-				description: "A society that has shown it can not only survive, but progress",
+				nameKey: "ui.milestones.milestone_6_name",
+				descriptionKey: "ui.milestones.milestone_6_description",
 				maxRumours: 15000,
 				maxEvidence: 3000,
 				maxHope: 1000,
@@ -70,7 +77,8 @@ define(['ash', 'game/constants/OccurrenceConstants', 'game/constants/UIConstants
 			},
 			{
 				name: "civilization rebuilt",
-				description: "A new civilization born from the ruins of the old one",
+				nameKey: "ui.milestones.milestone_7_name",
+				descriptionKey: "ui.milestones.milestone_7_description",
 				maxRumours: 20000,
 				maxEvidence: 4000,
 				maxHope: 1500,

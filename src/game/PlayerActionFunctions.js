@@ -1626,12 +1626,13 @@ define(['ash',
 		},
 		
 		wait: function () {
-			var sys = this;
+			let sys = this;
+			let action = "wait";
 			GameGlobals.uiFunctions.setGameElementsVisibility(false);
 			GameGlobals.uiFunctions.showInfoPopup(
-				"Wait",
-				"Passed some time just waiting.",
-				"Continue",
+				GameGlobals.playerActionsHelper.getActionDisplayName(action),
+				"game.actions.wait_completed_message",
+				"ui.common.continue_button_label",
 				null,
 				() => {
 					GameGlobals.uiFunctions.hideGame(false);
@@ -1639,15 +1640,15 @@ define(['ash',
 						ExceptionHandler.wrapTimeout(function () {
 							GameGlobals.uiFunctions.showGame();
 							GameGlobals.uiFunctions.onPlayerPositionChanged(); // reset cooldowns
-							let msgFail = "Settled down to pass some time but got attacked.";
+							let msgFail = "game.actions.wait_fight_message";
 							let messages = {
 								id: LogConstants.MSG_ID_WAIT,
-								msgSuccess:  "Waited some time.",
+								msgSuccess: "game.actions.wait_completed_message",
 								msgFlee: msgFail,
 								msgDefeat: msgFail,
 								addToLog: false,
 							};
-							sys.handleOutActionResults("wait", messages, false, false);
+							sys.handleOutActionResults(action, messages, false, false);
 						}, 720);
 					});
 				}
@@ -1690,7 +1691,7 @@ define(['ash',
 		handleActionRewards: function (action, rewards, messages, callback, showResultPopup, options) {
 			let baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
 
-			let popupTitle = messages.popupTitle || TextConstants.getActionName(baseActionID);
+			let popupTitle = messages.popupTitle || GameGlobals.playerActionsHelper.getActionDisplayNameLong(baseActionID);
 			let popupMsg = messages.msgSuccess;
 
 			let logMsg = messages.msgSuccess;
@@ -1751,9 +1752,6 @@ define(['ash',
 			
 			if (showResultPopup) {
 				GameGlobals.uiFunctions.showResultPopup(popupTitle, popupMsg, rewards, resultPopupCallback, options);
-			} else {
-				GameGlobals.uiFunctions.showResultFlyout(rewards);
-				resultPopupCallback(true);
 			}
 		},
 
@@ -2224,7 +2222,7 @@ define(['ash',
 
 		despair: function () {
 			let playerPos = this.playerPositionNodes.head.position;
-			this.engine.getSystem(FaintingSystem).despair();
+			this.engine.getSystem(FaintingSystem).despair(false);
 			GameGlobals.gameState.increaseGameStatKeyed("numTimesDespairedPerLevel", playerPos.level);
 			GameGlobals.gameState.stats.numTimesDespaired++;
 			this.completeAction("despair");
@@ -2745,7 +2743,7 @@ define(['ash',
 
 			campComponent.campFireStarted = true;
 
-			let msg = Text.t("ui.camp.campfire_started_message")
+			let msg = "ui.camp.campfire_started_message";
 			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), msg);
 
 			this.completeAction("use_in_campfire_2");
@@ -3022,7 +3020,7 @@ define(['ash',
 					GameGlobals.uiFunctions.showInfoPopup(
 						itemName,
 						message,
-						"Continue",
+						"ui.common.continue_button_label",
 						resultVO
 					);
 					this.playerStatsNodes.head.evidence.value += evidence;
@@ -3039,7 +3037,7 @@ define(['ash',
 					GameGlobals.uiFunctions.showInfoPopup(
 						itemName,
 						message,
-						"Continue",
+						"ui.common.continue_button_label",
 						resultVO
 					);
 					this.playerStatsNodes.head.rumours.value += rumours;
@@ -3056,7 +3054,7 @@ define(['ash',
 					GameGlobals.uiFunctions.showInfoPopup(
 						itemName,
 						Text.t(message),
-						"Continue",
+						"ui.common.continue_button_label",
 						resultVO
 					);
 					this.playerStatsNodes.head.entity.get(HopeComponent).hope += hope;
@@ -3073,7 +3071,7 @@ define(['ash',
 					GameGlobals.uiFunctions.showInfoPopup(
 						itemName,
 						message,
-						"Continue",
+						"ui.common.continue_button_label",
 						resultVO
 					);
 					this.playerStatsNodes.head.insight.value += insight;
@@ -3094,7 +3092,7 @@ define(['ash',
 						GameGlobals.uiFunctions.showInfoPopup(
 							itemName,
 							message,
-							"Continue",
+							"ui.common.continue_button_label",
 							resultVO
 						);
 					}
@@ -3265,7 +3263,7 @@ define(['ash',
 			let hints = GameGlobals.upgradeEffectsHelper.getEffectHints(upgradeID);
 			if (hints && hints.length > 0) message += "<p class='p-meta'>" + hints + "</p>";
 			
-			GameGlobals.uiFunctions.showInfoPopup(title, message, "Continue", null, null, true, false, function () {
+			GameGlobals.uiFunctions.showInfoPopup(title, message, "ui.common.continue_button_label", null, null, true, false, function () {
 				let $effect = $("#common-popup .upgrade-effects-reveal");
 				$effect.removeClass(UIAnimations.REVEAL_PENDING_CLASS);
 				UIAnimations.animateElement($effect, UIAnimations.REVEAL_ANIMATION_CLASS);
@@ -3292,14 +3290,15 @@ define(['ash',
 			
 			let hasDeity = GameGlobals.tribeHelper.hasDeity();
 			let hasInsight = this.playerStatsNodes.head.insight.value > 0;
-			let baseMsg = Text.t("ui.log.milestone_claimed_message", { milestoneName: newMilestone.name });
+			let milestoneName = Text.t(newMilestone.nameKey);
+			let baseMsg = Text.t("ui.log.milestone_claimed_message", { milestoneName: milestoneName });
 			let popupMsg = "<p>" + baseMsg + "</p>";
 			popupMsg += "<p>" + UIConstants.getMilestoneUnlocksDescriptionHTML(newMilestone, oldMilestone, true, true, hasDeity, hasInsight) + "<p>";
-			GameGlobals.uiFunctions.showInfoPopup("Milestone", popupMsg, "Continue", null, null, false, false);
+			GameGlobals.uiFunctions.showInfoPopup(Text.t("ui.milestones.claimed_popup_title"), popupMsg, Text.t("ui.common.continue_button_label"), null, null, false, false);
 
 			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), {
 				textKey: "ui.log.milestone_claimed_message",
-				textParams: { milestoneName: newMilestone.name },
+				textParams: { milestoneName: milestoneName },
 			}, { visibility: LogConstants.MSG_VISIBILITY_CAMP });
 			
 			GlobalSignals.milestoneUnlockedSignal.dispatch();

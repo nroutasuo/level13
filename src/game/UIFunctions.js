@@ -1737,19 +1737,23 @@ define(['ash',
 			},
 
 			showInfoPopup: function (title, msg, buttonLabel, resultVO, callback, isMeta, isDismissable, onShownCallback) {
-				if (!buttonLabel) buttonLabel = "Continue";
+				let sys = this;
+				if (!buttonLabel) buttonLabel = "ui.common.continue_button_label";
 				let options = {
 					isMeta: isMeta,
 					isDismissable: isDismissable,
 					onShownCallback: onShownCallback,
 				};
-				this.popupManager.showPopup(title, msg, buttonLabel, false, resultVO, callback, null, options);
+				let cb = function () {
+					if (callback) callback();
+				};
+				this.popupManager.showPopup(title, msg, buttonLabel, false, resultVO, cb, null, options);
 			},
 
 			showResultPopup: function (title, msg, resultVO, callback, options) {
 				options = options || {};
 				options.isDismissable = !resultVO || resultVO.isVisuallyEmpty();
-				this.popupManager.showPopup(title, msg, "Continue", false, resultVO, callback, null, options);
+				this.popupManager.showPopup(title, msg, null, false, resultVO, callback, null, options);
 			},
 
 			showActionPopup: function (action, title, msg) {
@@ -1839,10 +1843,6 @@ define(['ash',
 				$("#game-options-extended").toggle(show);
 				$("#btn-more").text(show ? Text.t("ui.meta.more_options_button_label") : Text.t("ui.meta.more_options_button_label"));
 				GlobalSignals.elementToggledSignal.dispatch($("#game-options-extended"), show);
-			},
-
-			showResultFlyout: function (resultVO) {
-				
 			},
 		});
 

@@ -73,6 +73,7 @@ define(function () {
 			let hasKey = this.hasKey(key);
 
 			let wrap = function (text) { return isDebugMode && hasKey ? ("|" + text + "|") : text };
+			// let wrap = function (text) { return "" };
 
 			if (!hasKey) {
 				if (this.isDebugMode) log.w("no such text key: [" + key + "]");

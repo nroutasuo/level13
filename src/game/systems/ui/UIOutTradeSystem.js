@@ -7,6 +7,7 @@ define([
 	'game/constants/ItemConstants',
 	'game/constants/OccurrenceConstants',
 	'game/constants/UIConstants',
+	'game/constants/TextConstants',
 	'game/nodes/PlayerLocationNode',
 	'game/nodes/player/ItemsNode',
 	'game/nodes/tribe/TribeUpgradesNode',
@@ -17,7 +18,7 @@ define([
 	'game/vos/ResourcesVO',
 	'game/vos/OutgoingCaravanVO'
 ], function (
-	Ash, Text, GameGlobals, GlobalSignals, TradeConstants, ItemConstants, OccurrenceConstants, UIConstants, PlayerLocationNode, ItemsNode, TribeUpgradesNode, PositionComponent, OutgoingCaravansComponent, TraderComponent, SectorImprovementsComponent, ResourcesVO, OutgoingCaravanVO
+	Ash, Text, GameGlobals, GlobalSignals, TradeConstants, ItemConstants, OccurrenceConstants, UIConstants, TextConstants, PlayerLocationNode, ItemsNode, TribeUpgradesNode, PositionComponent, OutgoingCaravansComponent, TraderComponent, SectorImprovementsComponent, ResourcesVO, OutgoingCaravanVO
 ) {
 	var UIOutTradeSystem = Ash.System.extend({
 
@@ -122,13 +123,14 @@ define([
 				let savedSellOption = GameGlobals.gameState.uiStatus.lastSelection["outoing-caravan-sell-" + traderId];
 				let savedBuyOption = GameGlobals.gameState.uiStatus.lastSelection["outoing-caravan-buy-" + traderId];
 				
-				let tdName = "<td class='item-name'>" + partner.name + "</td>";
-				let buysS = partner.buysResources.join(", ");
-				let sellsS = partner.sellsResources.join(", ");
-				if (sellsS.length <= 0) sellsS = "-";
-				let tdTrades = "<td>Buys: " + buysS + "<br/>Sells: " + sellsS + "</td>";
+				let partnerName = Text.t("ui.trade.partner_" + traderId + "_name");
+				let tdName = "<td class='item-name'>" + partnerName + "</td>";
+				let buysS = partner.buysResources.map(resource => TextConstants.getResourceDisplayName(resource)).join(Text.t("ui.common.list_template_many_delimiter"));
+				let sellsS = partner.sellsResources.map(resource => TextConstants.getResourceDisplayName(resource)).join(Text.t("ui.common.list_template_many_delimiter"));
+				if (sellsS.length <= 0) sellsS = Text.t("ui.trade.no_goods_label");
+				let tdTrades = "<td>" + Text.t("ui.trade.partner_trade_summary_template", { buys: buysS, sells: sellsS }) + "</td>";
 				let toggleBtnID = "btn_send_caravan_" + partner.campOrdinal + "_toggle";
-				let btn = "<button id='" + toggleBtnID + "' class='btn-trade-caravans-outgoing-toggle'>Send caravan</button>";
+				let btn = "<button id='" + toggleBtnID + "' class='btn-trade-caravans-outgoing-toggle'>" + Text.t("ui.trade.send_caravan_button_label") + "</button>";
 				if (totalCaravans < 1) {
 					btn = "";
 				}
@@ -139,7 +141,7 @@ define([
 				let sendTR = "<tr style='display:none;' class='trade-caravans-outgoing-plan highlightbox' id='trade-caravans-outgoing-plan-" + partner.campOrdinal + "'>";
 				sendTR += "<td colspan='2'>";
 				sendTR += "<div class='row-detail-indicator'>></div>";
-				sendTR += "Sell: <select class='trade-caravans-outgoing-select-sell' data-trader-id='" + traderId +"'>";
+				sendTR += Text.t("ui.trade.sell_good_label") + ": <select class='trade-caravans-outgoing-select-sell' data-trader-id='" + traderId +"'>";
 				for (let j = 0; j < partner.buysResources.length; j++) {
 					sendTR += getOptionElement(partner.buysResources[j], partner.buysResources[j], savedSellOption);
 				}
@@ -160,23 +162,23 @@ define([
 				sendTR += "<span class='trade-caravans-outgoing-buy'>";
 				sendTR += "&nbsp;&nbsp;|&nbsp;&nbsp;"
 				
-				sendTR += "Get: <select class='trade-caravans-outgoing-select-buy' data-trader-id='" + traderId + "'>";
+				sendTR += Text.t("ui.trade.good_by_selection_label") + ": <select class='trade-caravans-outgoing-select-buy' data-trader-id='" + traderId + "'>";
 				for (let k = 0; k < partner.sellsResources.length; k++) {
 					let sellRes = partner.sellsResources[k];
 					sendTR += getOptionElement(sellRes, sellRes, savedBuyOption);
 				}
 				if (partner.usesCurrency) {
-					sendTR += getOptionElement(TradeConstants.GOOD_TYPE_NAME_CURRENCY, "silver", savedBuyOption);
+					sendTR += getOptionElement(TradeConstants.GOOD_TYPE_NAME_CURRENCY, Text.t("game.resources.currency_name"), savedBuyOption);
 				}
 				if (partner.sellsIngredients) {
-					sendTR += getOptionElement(TradeConstants.GOOD_TYPE_NAME_INGREDIENTS, "ingredients", savedBuyOption);
+					sendTR += getOptionElement(TradeConstants.GOOD_TYPE_NAME_INGREDIENTS, Text.t("game.item.type_ingredient_name"), savedBuyOption);
 				}
 				sendTR += "</select>";
 				
 				sendTR += " <span class='trade-buy-value'>0</span>";
 				sendTR += "</span>";
 				sendTR += "</td>";
-				sendTR += "<td class='minwidth'><button class='action btn-trade-caravans-outgoing-send' action='send_caravan_" + partner.campOrdinal + "'>Send</button></td></tr>";
+				sendTR += "<td class='minwidth'><button class='action btn-trade-caravans-outgoing-send' action='send_caravan_" + partner.campOrdinal + "'>" + Text.t("ui.trade.send_button_label") + "</button></td></tr>";
 				$("#trade-caravans-outgoing-container table").append(sendTR);
 			}
 			
@@ -238,13 +240,16 @@ define([
 
 				// caravans summary
 				if (totalCaravans > 0) {
-					$("#trade-caravans-outgoing-num").html(
-						"Available caravans: <span class='hl-functionality'>" + numAvailableCaravans + "/" + totalCaravans + "</span>. " +
-						"Capacity: <span class='hl-functionality'>" + this.getCaravanCapacity() + "</span> per caravan.");
+					$("#trade-caravans-outgoing-num").html(Text.t("ui.trade.available_caravans_summary_template", {
+						available: "<span class='hl-functionality'>" + numAvailableCaravans + "/" + totalCaravans + "</span>",
+						capacity: "<span class='hl-functionality'>" + this.getCaravanCapacity() + "</span>",
+					}));
 				} else {
 					var stableUnlocked = GameGlobals.playerActionsHelper.isRequirementsMet("build_in_stable");
 					if (stableUnlocked) {
-						$("#trade-caravans-outgoing-num").html("Available caravans: <span class='hl-functionality'>0</span> (build the stable to send caravans)");
+						$("#trade-caravans-outgoing-num").html(Text.t("ui.trade.available_caravans_without_stable_template", {
+							available: "<span class='hl-functionality'>0</span>",
+						}));
 					} else {
 						$("#trade-caravans-outgoing-num").html("");
 					}
@@ -262,12 +267,23 @@ define([
 
 					let buyAmount = this.getTradeAmountReceivedForOutgoingCaravan(caravan.buyGood, caravan.sellGood, caravan.sellAmount);
 
+					let partnerName = Text.t("ui.trade.partner_" + caravan.tradePartnerOrdinal + "_name");
+					let sellGoodName = this.getTradeGoodDisplayName(caravan.sellGood);
+					let buyGoodName = this.getTradeGoodDisplayName(caravan.buyGood);
 					let li = "<li class='trade-caravan-outgoing-item'>";
-					li += "<span class='name'>" + partner.name + "</span>";
+					li += "<span class='name'>" + partnerName + "</span>";
 					li += " - ";
-					li += "<span class='sell'>Sell: " + caravan.sellGood + " x" + caravan.sellAmount + "</span>";
-					li += "<span class='buy'>Get: " + caravan.buyGood + " x" + buyAmount + "</span>";
-					li += "<span class='return-time'>Returns in: " + timeUntilString + "</span>";
+					li += "<span class='sell'>" + Text.t("ui.trade.good_amount_template", {
+						label: Text.t("ui.trade.sell_good_label"),
+						good: sellGoodName,
+						amount: caravan.sellAmount,
+					}) + "</span>";
+					li += "<span class='buy'>" + Text.t("ui.trade.good_amount_template", {
+						label: Text.t("ui.trade.good_by_selection_label"),
+						good: buyGoodName,
+						amount: buyAmount,
+					}) + "</span>";
+					li += "<span class='return-time'>" + Text.t("ui.trade.caravan_returns_in_template", { time: timeUntilString }) + "</span>";
 					li += "</li>";
 					$("#trade-caravans-outgoing-list").append(li);
 				}
@@ -275,14 +291,14 @@ define([
 		},
 
 		hideOutgoingPlanRows: function () {
-			$(".btn-trade-caravans-outgoing-toggle").text("Send caravan");
+			$(".btn-trade-caravans-outgoing-toggle").text(Text.t("ui.trade.send_caravan_button_label"));
 			GameGlobals.uiFunctions.toggle(".trade-caravans-outgoing-plan", false, true);
 			$(".trade-caravans-outgoing").toggleClass("selected", false);
 		},
 
 		showOutgoingPlanRow: function (tradePartnerOrdinal) {
 			var tr = $("#trade-caravans-outgoing-plan-" + tradePartnerOrdinal);
-			$("#trade-caravans-outgoing-" + tradePartnerOrdinal + " button").text("cancel");
+			$("#trade-caravans-outgoing-" + tradePartnerOrdinal + " button").text(Text.t("ui.common.cancel_button_label"));
 			$("#trade-caravans-outgoing-" + tradePartnerOrdinal).toggleClass("selected", true);
 			GameGlobals.uiFunctions.toggle(tr, true);
 			this.initPendingCaravan(tradePartnerOrdinal);
@@ -312,7 +328,7 @@ define([
 			$("#trade-caravans-incoming-container table").empty();
 			if (caravan) {
 				let traderLevel = GameGlobals.campHelper.getEventUpgradeLevel(OccurrenceConstants.campOccurrenceTypes.trader);
-				let nameTD = "<td class='item-name'>" + caravan.name + " <span class='p-meta'>level " + traderLevel + "</span></td>";
+				let nameTD = "<td class='item-name'>" + Text.t(caravan.name) + " <span class='p-meta'>" + Text.t("ui.trade.trader_level_template", { level: traderLevel }) + "</span></td>";
 
 				let inventoryUL = "<ul class='ul-horizontal'>";
 				let numLis = 0;
@@ -359,8 +375,8 @@ define([
 
 				inventoryUL += "</ul>";
 				var inventoryTD = "<td><div style='margin-right: 5px'>" + inventoryUL + "</div></td>";
-				var buttonsTD = "<td class='nowrap-on-regular-layout'><button class='trade-caravans-incoming-trade'>Trade</button>";
-				buttonsTD += "<button class='trade-caravans-incoming-dismiss btn-secondary'>Dismiss</button></td>";
+				var buttonsTD = "<td class='nowrap-on-regular-layout'><button class='trade-caravans-incoming-trade'>" + Text.t("ui.trade.trade_button_label") + "</button>";
+				buttonsTD += "<button class='trade-caravans-incoming-dismiss btn-secondary'>" + Text.t("ui.trade.dismiss_trader_button_label") + "</button></td>";
 
 				var tr = "<tr>" + nameTD + (isSmallLayout ? "" : inventoryTD) + buttonsTD + "</tr>";
 				$("#trade-caravans-incoming-container table").append(tr);
@@ -413,7 +429,9 @@ define([
 			} else {
 				GameGlobals.uiFunctions.toggle(sellSlider, false);
 				GameGlobals.uiFunctions.toggle(trID + " .trade-sell-value-invalid", true);
-				$(trID + " .trade-sell-value-invalid").text("Not enough " + selectedSell);
+				$(trID + " .trade-sell-value-invalid").text(Text.t("ui.trade.not_enough_resource_message", {
+					resource: TextConstants.getResourceDisplayName(selectedSell),
+				}));
 				GameGlobals.uiFunctions.toggle(trID + " .trade-sell-value", false);
 			}
 
@@ -481,6 +499,12 @@ define([
 		getTradeAmountReceivedForOutgoingCaravan: function (buyGood, sellGood, sellAmount) {
 			let amountGetRaw = TradeConstants.getAmountTraded(buyGood, sellGood, sellAmount);
 			return Math.min(amountGetRaw, this.getCaravanCapacity());
+		},
+
+		getTradeGoodDisplayName: function (good) {
+			if (good === TradeConstants.GOOD_TYPE_NAME_CURRENCY) return Text.t("game.resources.currency_name");
+			if (good === TradeConstants.GOOD_TYPE_NAME_INGREDIENTS) return Text.t("game.item.type_ingredient_name");
+			return TextConstants.getResourceDisplayName(good);
 		},
 		
 		getCaravanCapacity: function () {

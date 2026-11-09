@@ -45,9 +45,7 @@ define([
 
 		update: function () {
 			if (GameGlobals.gameState.uiStatus.isHidden) return;
-			if (!this.playerActionResultNodes.head)
-				return;
-				
+			if (!this.playerActionResultNodes.head) return;
 			if (!this.playerActionResultNodes.head.result.pendingResultVO) return;
 
 			if (this.pendingButtonsUpdate) {
@@ -61,17 +59,23 @@ define([
 		},
 
 		updateButtons: function() {
-			var resultNode = this.playerActionResultNodes.head;
-			if (resultNode) {
-				var rewards = resultNode.result.pendingResultVO;
-				var hasPickedSomething = this.getHasSelectedSomething(rewards);
-				var canPickSomething = rewards && (rewards.gainedResources.getTotal() > 0 || rewards.gainedItems.length > 0);
-				$(".inventory-selection-ok .btn-label").text(hasPickedSomething ? "Take selected" : canPickSomething ? "Leave" : "Continue");
-				$(".inventory-selection-ok").toggleClass("btn-secondary", !hasPickedSomething && canPickSomething);
-				this.pendingButtonsUpdate = false;
+			let resultNode = this.playerActionResultNodes.head;
+			if (!resultNode) return;
 
-				GlobalSignals.updateButtonsSignal.dispatch();
-			}
+			let rewards = resultNode.result.pendingResultVO;
+			let hasPickedSomething = this.getHasSelectedSomething(rewards);
+			let canPickSomething = rewards && (rewards.gainedResources.getTotal() > 0 || rewards.gainedItems.length > 0);
+			let buttonLabelKey = "ui.common.continue_button_label";
+			if (canPickSomething) buttonLabelKey = "ui.inventory_management.take_nothing_button_label";
+			if (hasPickedSomething) buttonLabelKey = "ui.inventory_management.take_selected_button_label";
+			let buttonLabel = Text.t(buttonLabelKey);
+			$label = $("#common-popup .inventory-selection-ok .btn-label");
+			$label.text(buttonLabel);
+			$("#common-popup .inventory-selection-ok").toggleClass("btn-secondary", !hasPickedSomething && canPickSomething);
+
+			this.pendingButtonsUpdate = false;
+
+			GlobalSignals.updateButtonsSignal.dispatch();
 		},
 
 		updateLists: function () {
@@ -330,6 +334,7 @@ define([
 
 		onPopupShown: function () {
 			this.pendingListUpdate = true;
+			this.pendingButtonsUpdate = true;
 		},
 
 	});

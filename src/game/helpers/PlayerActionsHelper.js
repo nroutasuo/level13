@@ -3096,6 +3096,10 @@ define([
 				textParams.improvementName = improvementName;
 			}
 
+			if (!Text.hasKey(textKey)) {
+				textKey = this.getActionDisplayNameKey(action);
+			}
+
 			return { textKey: textKey, textParams: textParams };
 		},
 

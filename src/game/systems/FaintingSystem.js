@@ -5,10 +5,10 @@ define([
 	'game/GameGlobals',
 	'game/GlobalSignals',
 	'game/constants/GameConstants',
-	'game/constants/PlayerActionConstants',
 	'game/constants/LogConstants',
 	'game/constants/PerkConstants',
 	'game/constants/PositionConstants',
+	'game/constants/UIConstants',
 	'game/nodes/player/PlayerResourcesNode',
 	'game/nodes/player/PlayerStatsNode',
 	'game/nodes/sector/SectorNode',
@@ -20,7 +20,6 @@ define([
 	'game/components/sector/SectorFeaturesComponent',
 	'game/components/sector/SectorStatusComponent',
 	'game/components/sector/MovementOptionsComponent',
-	'game/components/player/HopeComponent',
 	'game/components/player/PlayerActionResultComponent',
 	'game/systems/PlayerPositionSystem'
 ], function (Ash,
@@ -28,10 +27,10 @@ define([
 	GameGlobals,
 	GlobalSignals,
 	GameConstants,
-	PlayerActionConstants,
 	LogConstants,
 	PerkConstants,
 	PositionConstants,
+	UIConstants,
 	PlayerResourcesNode,
 	PlayerStatsNode,
 	SectorNode,
@@ -43,7 +42,6 @@ define([
 	SectorFeaturesComponent,
 	SectorStatusComponent,
 	MovementOptionsComponent,
-	HopeComponent,
 	PlayerActionResultComponent,
 	PlayerPositionSystem
 ) {
@@ -78,100 +76,97 @@ define([
 			this.sectorNodes = null;
 		},
 		
-		despair: function () {
-			if (this.isInCampOrCampSector()) return;
+		despair: function (isFight) {
+			if (this.isInCampOrCampSector()) {
+				log.w("tried to despair but player is already in camp", this);
+				return;
+			}
+
+			let allowRescue = !isFight;
+			let handleResults = !isFight;
 
 			let moveCost = GameGlobals.playerHelper.getCurrentMoveCost();
 			
-			var hasFood = this.playerResourcesNodes.head.resources.resources.getResource(resourceNames.food) >= 1;
-			var hasWater = this.playerResourcesNodes.head.resources.resources.getResource(resourceNames.water) >= 1;
-			var hasStamina = this.playerStatsNodes.head.stamina.stamina > moveCost.stamina;
-			var canMove = this.playerLocationNodes.head.entity.get(MovementOptionsComponent).canMove();
+			let hasFood = this.playerResourcesNodes.head.resources.resources.getResource(resourceNames.food) >= 1;
+			let hasWater = this.playerResourcesNodes.head.resources.resources.getResource(resourceNames.water) >= 1;
+			let hasStamina = this.playerStatsNodes.head.stamina.stamina > moveCost.stamina;
+			let canMove = this.playerLocationNodes.head.entity.get(MovementOptionsComponent).canMove();
 			
-			if (hasFood && hasWater && hasStamina && canMove) {
-				this.log("You rest a bit, eat and drink some. Then you decide to continue.");
+			if (!isFight && hasFood && hasWater && hasStamina && canMove) {
+				log.w("tried to despair but player can move", this);
 				return;
 			}
-			
-			let hasDeity = GameGlobals.tribeHelper.hasDeity();
-			let hasExplorers = this.playerStatsNodes.head.explorers.getParty().length > 0;
-			let hasCampOnLevel = this.nearestCampNodes.head !== null;
-			
-			// TODO rework texts
-			// TODO check distance to camp / safety - if fainted 1-2 tiles away from camp, be saved by workers
-			
-			var msgAdjective = hasWater ? (hasFood ? "exhausted" : "hungry") : "thirsty";
-			var msgMain = "";
-			var msgLog = "";
 
-			// rescued by luck perks: back to nearest camp, keep items, maybe injured
-			let perksComponent = this.playerStatsNodes.head.perks;
-			let playerLuck = perksComponent.getTotalEffect(PerkConstants.perkTypes.luck);
-			let hasRestartPerk = perksComponent.hasOneOfPerks(PerkConstants.restartPerkIDs);
-			if (hasRestartPerk && this.lastVisitedCampNodes.head && Math.random() < playerLuck / 100) {
-				let restarPerk = perksComponent.getOneOfPerks(PerkConstants.restartPerkIDs);
-				let perkName = restarPerk.name;
-				msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>You wake up back in camp. <span class='hl-functionality'>" + perkName + "</span> have guided you home.";
-				msgLog = "The world fades. You wake up back in camp.";
-				this.fadeOut(msgMain, msgLog, true, this.lastVisitedCampNodes.head.entity, 0, 0.25, 0, 0);
-				return;
-			}
+			let campSector = this.getFadeoutCampSector();
+
+			let msgMain = { textFragments: [] };
+			let msgLog = "ui.exploration.despair_log_message_default";
 			
-			// rescued by explorers: back to nearest camp, keep items, maybe injured
-			if (hasExplorers && this.lastVisitedCampNodes.head && Math.random() < 0.1) {
-				let party = this.playerStatsNodes.head.explorers.getParty();
-				let explorer = party[MathUtils.randomIntBetween(0, party.length)];
-				msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>You wake up back in camp. <span class='hl-functionality'>" + explorer.name + "</span> brought you back.";
-				msgLog = "The world fades. You wake up back in camp.";
-				this.fadeOut(msgMain, msgLog, true, this.lastVisitedCampNodes.head.entity, 0, 0.5, 0, 0);
-				return;
+			let msgAdjective = "ui.exploration.despair_reason_adjective_default";
+			if (!hasFood) msgAdjective = "ui.exploration.despair_reason_adjective_no_food";
+			if (!hasWater) msgAdjective = "ui.exploration.despair_reason_adjective_no_water";
+
+			msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_intro", textParams: { adjective: msgAdjective } });
+
+			if (allowRescue && campSector) {
+				// rescued by luck perks: back to nearest camp, keep items, maybe injured
+				let perksComponent = this.playerStatsNodes.head.perks;
+				let playerLuck = perksComponent.getTotalEffect(PerkConstants.perkTypes.luck);
+				let hasRestartPerk = perksComponent.hasOneOfPerks(PerkConstants.restartPerkIDs);
+				if (hasRestartPerk && Math.random() < playerLuck / 100) {
+					let restarPerk = perksComponent.getOneOfPerks(PerkConstants.restartPerkIDs);
+					let perkName = UIConstants.getPerkDisplayName(restarPerk);
+					msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_rescue_perk", textParams: { perk: perkName } });
+					msgLog = "ui.exploration.despair_log_message_rescued";
+					this.fadeOut(msgMain, msgLog, handleResults, campSector, 0, 0.25, 0, 0);
+					return;
+				}
+				
+				// rescued by explorers: back to nearest camp, keep items, maybe injured
+				let hasExplorers = this.playerStatsNodes.head.explorers.getParty().length > 0;
+				if (hasExplorers && Math.random() < 0.1) {
+					let party = this.playerStatsNodes.head.explorers.getParty();
+					let explorer = party[MathUtils.randomIntBetween(0, party.length)];
+					msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_rescue_explorer", textParams: { explorer: explorer.name }});
+					msgLog = "ui.exploration.despair_log_message_rescued";
+					this.fadeOut(msgMain, msgLog, handleResults, campSector, 0, 0.5, 0, 0);
+					return;
+				}
+				
+				// rescued by camp inhabitants: back to nearest camp, keep items, get injured
+				let hasCampOnLevel = this.nearestCampNodes.head !== null;
+				let distanceToCamp = GameGlobals.playerHelper.getDistanceToCamp();
+				let workerRescueProbability = MathUtils.map(distanceToCamp, 10, 1, 0.1, 0.5);
+				if (hasCampOnLevel && this.nearestCampNodes.head.camp.population >= 2 && distanceToCamp < 10 && Math.random() < workerRescueProbability) {
+					msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_rescue_inhabitants"});
+					msgLog = "ui.exploration.despair_log_message_rescued";
+					this.fadeOut(msgMain, msgLog, handleResults, campSector, 0, 1, 0, 0);
+					return;
+				}
+				
+				// rescued by deity: back to nearest camp, keep items, maybe injured
+				let hasDeity = GameGlobals.tribeHelper.hasDeity();
+				if (hasDeity && Math.random() < 0.1) {
+					msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_rescue_deity"});
+					msgLog = "ui.exploration.despair_log_message_rescued";
+					this.fadeOut(msgMain, msgLog, handleResults, campSector, 0, 0.5, 0, 0);
+					return;
+				}
 			}
-			
-			// rescued by campers: back to nearest camp, keep items, get injured
-			if (hasCampOnLevel && this.lastVisitedCampNodes.head && this.lastVisitedCampNodes.head.camp.population >= 1 && Math.random() < 0.2) {
-				msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>You wake up back in camp. Some of the scavengers found you and brought you home.";
-				msgLog = "The world fades. You wake up back in camp.";
-				this.fadeOut(msgMain, msgLog, true, this.lastVisitedCampNodes.head.entity, 0, 1, 0, 0);
-				return;
-			}
-			
-			// rescued by deity: back to nearest camp, keep items, maybe injured
-			if (hasDeity && this.lastVisitedCampNodes.head && Math.random() < 0.1) {
-				msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>You wake up back in camp. The spirits have guided you home.";
-				msgLog = "The world fades. You wake up back in camp.";
-				this.fadeOut(msgMain, msgLog, true, this.lastVisitedCampNodes.head.entity, 0, 0.5, 0, 0);
-				return;
-			}
-			
-			// pass out and teleport to last visited camp: lose items, back to last visited camp, injury
-			if (this.lastVisitedCampNodes.head !== null) {
-				this.fadeOutToLastVisitedCamp(this.lastVisitedCampNodes.head.entity, true, msgAdjective);
-				return;
-			}
-			
-			// pass out and teleport to first camp: lose items, injury
-			let firstSector = GameGlobals.levelHelper.getSectorByPosition(13, 0, 0);
-			if (firstSector !== null && firstSector.has(CampComponent)) {
-				this.fadeOutToLastVisitedCamp(firstSector, true, msgAdjective);
+
+			// pass out and teleport to camp: lose items, injury
+			if (campSector) {
+				msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_norescue_camp"});
+				msgLog = "ui.exploration.despair_log_message_default";
+				this.fadeOut(msgMain, msgLog, handleResults, campSector, 1, 1, 0.5, 0.25);
 				return;
 			}
 			
 			// pass out and teleport to nearest safe sector (with scavengable food & water)
-			this.fadeOutToOutside(msgAdjective);
-		},
-		
-		fadeOutToOutside: function (msgAdjective) {
 			let sector = this.getFadeOutOutsideSector();
-			let msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>When you wake up, you find yourself back in a familiar area.";
-			let msgLog = "The world fades. You wake up with no memory of how you got here.";
-			this.fadeOut(msgMain, msgLog, true, sector, 1, 0, 0, 0);
-		},
-		
-		fadeOutToLastVisitedCamp: function (sector, handleResults, msgAdjective) {
-			sector = sector || this.lastVisitedCampNodes.head.entity;
-			var msgMain = "Weak and " + msgAdjective + ", you sit to rest. Your consciousness fades.<br/>When you wake up, you find yourself back in camp.";
-			var msgLog = "The world fades. You wake up with no memory of how you found your way back.";
-			this.fadeOut(msgMain, msgLog, handleResults, sector, 1, 1, 0.5, 0.25);
+			msgMain.textFragments.push({ textKey: "ui.exploration.despair_message_norescue_nocamp"});
+			msgLog = "ui.exploration.despair_log_message_nocamp";
+			this.fadeOut(msgMain, msgLog, handleResults, sector, 1, 0, 0, 0);
 		},
 		
 		fadeOut: function (msg, msgLog, handleResults, sector, loseInventoryProbability, injuryProbability, loseAugmentationProbability, loseExplorerProbability) {
@@ -198,7 +193,7 @@ define([
 					finalStep();
 				};
 				GameGlobals.playerActionResultsHelper.preCollectRewards(resultVO);
-				GameGlobals.uiFunctions.showResultPopup("Exhaustion", msg, resultVO, resultPopUpCallback);
+				GameGlobals.uiFunctions.showResultPopup("ui.exploration.despair_popup_title", msg, resultVO, resultPopUpCallback);
 			} else {
 				finalStep();
 			}
@@ -241,6 +236,19 @@ define([
 		
 		save: function () {
 			GlobalSignals.saveGameSignal.dispatch(GameConstants.SAVE_SLOT_DEFAULT, false);
+		},
+
+		getFadeoutCampSector: function () {
+			if (this.lastVisitedCampNodes.head !== null) {
+				return this.lastVisitedCampNodes.head.entity;
+			}
+			 
+			let startSector = GameGlobals.levelHelper.getSectorByPosition(13, 0, 0)
+			if (startSector.has(CampComponent)) {
+				return startSector;
+			}
+
+			return null;
 		},
 
 		getFadeOutOutsideSector: function () {

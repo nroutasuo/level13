@@ -76,7 +76,7 @@ define([
 				explorer.abilityLevel = explorer.pendingAbilityLevel;
 				explorer.pendingAbilityLevel = -1;
 
-				let msg = Text.t("story.messages.explorer_level_up_message_01", explorer.name);
+				let msg = { textKey: "story.messages.explorer_level_up_message_01", textParams: { name: explorer.name } };
 				GameGlobals.playerHelper.addLogMessage(LogConstants.MDS_ID_EXPLORER_LEVEL_UP, msg, { visibility: LogConstants.MSG_VISIBILITY_CAMP });
 
 				GlobalSignals.explorersChangedSignal.dispatch();

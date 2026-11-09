@@ -447,7 +447,7 @@ define([
 		
 		showLevelPopup: function (title, msg) {
 			setTimeout(function () {
-				GameGlobals.uiFunctions.showInfoPopup(title, msg, "Continue", null, null, true, false);
+				GameGlobals.uiFunctions.showInfoPopup(title, msg, "ui.common.continue_button_label", null, null, true, false);
 			}, 300);
 		},
 

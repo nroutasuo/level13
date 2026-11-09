@@ -33,7 +33,14 @@ define([
 					log.w("html element with class .text-key has no text key defined");
 					return;
 				}
-				$(this).text(Text.t(key));
+				let element = $(this);
+				let text = Text.t(key);
+				let buttonLabel = element.is("button.action") ? element.find(".btn-label") : $();
+				if (buttonLabel.length > 0) {
+					buttonLabel.text(text);
+				} else {
+					element.text(text);
+				}
 			});
 			GameGlobals.uiFunctions.updateTexts();
 		},

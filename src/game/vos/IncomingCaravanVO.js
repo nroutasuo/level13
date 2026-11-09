@@ -2,7 +2,8 @@ define(['ash', 'game/vos/ResourcesVO', 'game/constants/ItemConstants'], function
 
 	let IncomingCaravanVO = Ash.Class.extend({
 
-		name: "",
+		type: null, // TradeConstnats.traderType
+		name: null, // TextFragmentVO
 		sellItems: [],
 		sellResources: null,
 		buyItemTypes: [],
@@ -25,7 +26,8 @@ define(['ash', 'game/vos/ResourcesVO', 'game/constants/ItemConstants'], function
 		traderOfferValue: 0,
 		campOfferValue: 0,
 
-		constructor: function (name, sellItems, sellResources, buyItemTypes, buyResources, usesCurrency, currency) {
+		constructor: function (type, name, sellItems, sellResources, buyItemTypes, buyResources, usesCurrency, currency) {
+			this.type = type;
 			this.name = name;
 			this.sellItems = sellItems ? sellItems : [];
 			this.sellResources = sellResources ? sellResources : new ResourcesVO();
@@ -65,7 +67,10 @@ define(['ash', 'game/vos/ResourcesVO', 'game/constants/ItemConstants'], function
 		},
 
 		customLoadFromSave: function (componentValues) {
+			this.type = componentValues.type;
 			this.name = componentValues.name;
+			if (typeof this.name === "string") this.name = { rawText: this.name };
+			
 			this.sellItems = [];
 			for (let i in componentValues.sellItems) {
 				let savedItem =  componentValues.sellItems[i];

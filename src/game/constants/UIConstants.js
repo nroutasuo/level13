@@ -750,6 +750,10 @@ define(['ash',
 			}
 			return result;
 		},
+
+		getPerkDisplayName: function (perkVO) {
+			return Text.t(TextConstants.getTextKeyWithFallback("ui.perks." + perkVO.id + "_name", perkVO.name))
+		},
 		
 		getPerkTimerText: function (perk, isResting) {
 			if (perk.removeTimer >= 0) {
@@ -987,11 +991,11 @@ define(['ash',
 				
 				if (showDetails) {
 					if (change > 0 && (storage - value > 0)) {
-						$indicator.children(".forecast").text("(" + this.getTimeToNum((storage - value) / change) + " to cap)");
+						$indicator.children(".forecast").text(Text.t("ui.common.time_to_resource_cap_template", { time: this.getTimeToNum((storage - value) / change) }));
 					} else if (change < 0 && value > 0) {
-						$indicator.children(".forecast").text("(" + this.getTimeToNum(value / change) + " to 0)");
+						$indicator.children(".forecast").text(Text.t("ui.common.time_to_resource_empty_template", { time: this.getTimeToNum(value / change) }));
 					} else if (value >= storage) {
-						$indicator.children(".forecast").text("(full)");
+						$indicator.children(".forecast").text(Text.t("ui.common.resource_full_indicator"));
 					} else {
 						$indicator.children(".forecast").text("");
 					}
@@ -1084,45 +1088,43 @@ define(['ash',
 			
 			let addValue = function (label, value) {
 				html += "<span class='text-list-entry'>";
-				html += label;
-				if (value || value === 0) {
-					html += ": ";
-					html += value;
-				}
+				html += Text.t("ui.milestones.unlock_value_entry_template", { label: label, value: value });
 				html += "</span>";
 			};
 			
 			let addGroup = function (title, items, getItemDisplayName) {
-				if (!items || items.length == 0) return
-				if  (title && title.length > 0) html += title + ": ";
+				if (!items || items.length == 0) return;
+				if (title) html += Text.t("ui.milestones.unlock_group_title_template", { title: Text.t(title) });
 				if (showMultiline) html += "<br/>";
 				for (let i = 0; i < items.length; i++) {
-					if (i > 0) html += ", ";
-					html += getItemDisplayName ? getItemDisplayName(items[i]).toLowerCase() : items[i];
+					if (i > 0) html += Text.t("ui.common.list_template_many_delimiter");
+					html += getItemDisplayName ? getItemDisplayName(items[i]) : items[i];
 				}
 				html += "<br/>";
 			};
 			
-			addValue("Base reputation", baseReputation);
+			addValue(Text.t("ui.milestones.base_reputation_label"), baseReputation);
 			
-			addValue("Max evidence", milestone.maxEvidence);
-			addValue("Max rumours", milestone.maxRumours);
+			addValue(Text.t("ui.milestones.max_evidence_label"), milestone.maxEvidence);
+			addValue(Text.t("ui.milestones.max_rumours_label"), milestone.maxRumours);
 			
 			if (milestone.maxHope && hasDeity) {
-				addValue("Max hope", milestone.maxHope);
+				addValue(Text.t("ui.milestones.max_hope_label"), milestone.maxHope);
 			}
 			
 			if (milestone.maxInsight && hasInvestigate) {
-				addValue("Max insight", milestone.maxInsight);
+				addValue(Text.t("ui.milestones.max_insight_label"), milestone.maxInsight);
 			}
 			
 			if (isNew) {
 				addGroup("", milestone.unlockedFeatures, UIConstants.getUnlockedFeatureDisplayName);
-				addGroup("New events", milestone.unlockedEvents);
+				addGroup("ui.milestones.new_events_title", milestone.unlockedEvents, (eventType) => {
+					let eventNameKey = "ui.camp.event_" + eventType + "_name";
+					return Text.hasKey(eventNameKey) ? Text.t(eventNameKey) : eventType;
+				});
 				
 				let unlockedUpgrades = GameGlobals.milestoneEffectsHelper.getUnlockedUpgrades(milestone.index);
-				addGroup("Unlocked upgrades", unlockedUpgrades, (upgradeID) => {
-					let upgrade = UpgradeConstants.upgradeDefinitions[upgradeID];
+				addGroup("ui.milestones.unlocked_upgrades_title", unlockedUpgrades, (upgradeID) => {
 					let name = TextConstants.getUpgradeDisplayName(upgradeID);
 					let isOtherRequirementsMet = GameGlobals.playerActionsHelper.isRequirementsMet(upgradeID, null, [ PlayerActionConstants.DISABLED_REASON_MILESTONE ]);
 					let c = isOtherRequirementsMet ? "" : "strike-through";
@@ -1130,7 +1132,13 @@ define(['ash',
 				});
 				
 				let unlockedActions = GameGlobals.milestoneEffectsHelper.getUnlockedGeneralActions(milestone.index);
-				addGroup("Other", unlockedActions);
+				addGroup("ui.milestones.other_unlocks_title", unlockedActions, (action) => {
+					let actionKey = "ui.milestones.unlocked_action_" + action;
+					if (Text.hasKey(actionKey)) return Text.t(actionKey);
+					let baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
+					let actionNameKey = "game.actions." + baseActionID + "_name_long";
+					return Text.hasKey(actionNameKey) ? Text.t(actionNameKey) : TextConstants.getActionName(baseActionID);
+				});
 			}
 			
 			return html;
@@ -1264,15 +1272,15 @@ define(['ash',
 			var days = hours / 24;
 
 			if (days > 2) {
-				return Math.floor(days) + "days";
+				return Text.t("ui.common.time_days_template", { value: Math.floor(days) });
 			} else if (hours > 2) {
-				return Math.floor(hours) + "h";
+				return Text.t("ui.common.time_hours_template", { value: Math.floor(hours) });
 			} else if (minutes > 2) {
-				return Math.floor(minutes) + "min";
+				return Text.t("ui.common.time_minutes_template", { value: Math.floor(minutes) });
 			} else if (hideSeconds) {
-				return "very soon";
+				return Text.t("ui.common.time_to_very_soon");
 			} else {
-				return Math.round(seconds) + "s";
+				return Text.t("ui.common.time_to_seconds_template", { value: Math.round(seconds) });
 			}
 		},
 
@@ -1283,32 +1291,32 @@ define(['ash',
 
 			var interval = Math.floor(seconds / 31536000);
 			if (interval > 1) {
-				return interval + " years";
+				return Text.t("ui.common.time_years_template", { value: interval });
 			}
 			interval = Math.floor(seconds / 2592000);
 			if (interval > 1) {
-				return interval + " months";
+				return Text.t("ui.common.time_months_template", { value: interval });
 			}
 			interval = Math.floor(seconds / 86400);
 			if (interval > 1) {
-				return interval + " days";
+				return Text.t("ui.common.time_days_template", { value: interval });
 			}
 			interval = Math.floor(seconds / 3600);
 			if (interval > 1) {
-				return interval + " hours";
+				return Text.t("ui.common.time_hours_template", { value: interval });
 			}
 			interval = Math.floor(seconds / 60);
 			if (interval > 1) {
-				return interval + " minutes";
+				return Text.t("ui.common.time_minutes_template", { value: interval });
 			}
 			if (interval === 1) {
-				return interval + " minute";
+				return Text.t("ui.common.time_minute_template");
 			}
 			if (seconds < 10) {
-				return "a few seconds";
+				return Text.t("ui.common.time_few_seconds");
 			}
 
-			return "less than a minute";
+			return Text.t("ui.common.time_less_than_minute");
 		},
 
 		getInGameDate: function (gameTime) {
@@ -1354,8 +1362,8 @@ define(['ash',
 
 		getUnlockedFeatureDisplayName: function (featureID) {
 			switch (featureID) {
-				case UIConstants.UNLOCKABLE_FEATURE_MAP_MODES: return "map modes";
-				case UIConstants.UNLOCKABLE_FEATURE_WORKER_AUTO_ASSIGNMENT: return "worker auto-assignment";
+				case UIConstants.UNLOCKABLE_FEATURE_MAP_MODES: return Text.t("ui.milestones.unlocked_feature_map_modes");
+				case UIConstants.UNLOCKABLE_FEATURE_WORKER_AUTO_ASSIGNMENT: return Text.t("ui.milestones.unlocked_feature_worker_auto_assignment");
 			}
 			return featureID;
 		},

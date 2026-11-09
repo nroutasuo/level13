@@ -35,7 +35,8 @@ define([
 			// TODO make this part of the story (just need to make sure to trigger at the right time relative to loading)
 			let title = Text.t("story.messages.game_intro_title");
 			let intro = Text.t("story.messages.game_intro_message");
-			GameGlobals.uiFunctions.showInfoPopup(title, intro, "Continue", null, null, true, false);
+			let buttonLabel = Text.t("ui.common.continue_button_label");
+			GameGlobals.uiFunctions.showInfoPopup(title, intro, buttonLabel, null, null, true, false);
 		},
 		
 		onGamestateLoaded: function (hasState) {

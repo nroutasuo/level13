@@ -37,6 +37,8 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 		// - setupCallback - callback to set up the popup before it's actually shown
 		// - onShownCallback - callback after the popup is visible
 		showPopup: function (title, msg, okButtonLabel, cancelButtonLabel, resultVO, okCallback, cancelCallback, options) {
+			title = title || "";
+			msg = msg || "";
 			options = options || {};
 			let isMeta = options.isMeta || false;
 			let forceShowInventoryManagement = options.forceShowInventoryManagement;
@@ -94,6 +96,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 			$("#common-popup .buttonbox").empty();
 
 			if (!action) {
+				if (Text.hasKey(okButtonLabel)) okButtonLabel = Text.t(okButtonLabel);
 				$("#common-popup .buttonbox").append("<button id='info-ok' class='action'>" + okButtonLabel + "</button>");
 				$("#info-ok").attr("action", showRewardsDiv ? "accept_inventory" : null);
 				$("#info-ok").toggleClass("inventory-selection-ok", showRewardsDiv);

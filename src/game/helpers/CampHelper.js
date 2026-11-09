@@ -646,8 +646,11 @@ define([
 			traderTypeRelativeProbabilities[TradeConstants.traderType.GENERAL] = 1;
 			traderTypeRelativeProbabilities[TradeConstants.traderType.CRAFTING] = 0.75 - (traderLevel - 1) * 0.1;
 			traderTypeRelativeProbabilities[TradeConstants.traderType.RESOURCES] = 1.5 + traderLevel * 0.1;
-			traderTypeRelativeProbabilities[TradeConstants.traderType.PARTNER] = 1.1;
 			traderTypeRelativeProbabilities[TradeConstants.traderType.VALUABLES] = (traderLevel - 1) * 0.2;
+
+			if (campOrdinal >= TradeConstants.TRADING_PARTNERS[0].campOrdinal) {
+				traderTypeRelativeProbabilities[TradeConstants.traderType.PARTNER] = 1.1;
+			}
 			
 			if (neededIngredient) {
 				traderTypeRelativeProbabilities[TradeConstants.traderType.CRAFTING] = 10;
@@ -658,7 +661,7 @@ define([
 		},
 		
 		getRandomIncomingCaravanWithType: function (traderType, campOrdinal, levelOrdinal, traderLevel, unlockedResources, neededIngredient) {
-			let name = "";
+			let nameVO = { textKey: "", textParams: {} };
 			let sellItems = [];
 			let sellResources = new ResourcesVO();
 			let buyItemTypes = [];
@@ -753,12 +756,12 @@ define([
 				let ids = [];
 
 				if (rand2 <= 0.33) {
-					name = "weapons trader";
+					nameVO.textKey = "ui.trade.incoming_weapons_trader_name";
 					categories.push("weapon");
 					ids.push("consumable_weapon");
 					ids.push("stamina_potion_1");
 				} else if (rand2 <= 0.66) {
-					name = "clothing trader";
+					nameVO.textKey = "ui.trade.incoming_clothing_trader_name";
 					categories.push("clothing_over");
 					categories.push("clothing_upper");
 					categories.push("clothing_lower");
@@ -766,7 +769,7 @@ define([
 					categories.push("clothing_head");
 					categories.push("shoes");
 				} else {
-					name = "equipment trader";
+					nameVO.textKey = "ui.trade.incoming_equipment_trader_name";
 					categories.push("light");
 					categories.push("bag");
 					categories.push("exploration");
@@ -788,7 +791,7 @@ define([
 				usesCurrency = traderLevel > 1;
 			} else if (traderType == TradeConstants.traderType.GENERAL) {
 				// 2) misc trader: sells ingredients, random items, buys all items, uses currency
-				name = "general trader";
+				nameVO.textKey = "ui.trade.incoming_general_trader_name";
 				let categories = [];
 				while (categories.length < 3) {
 					if (Math.random() <= 0.2) categories.push("light");
@@ -820,7 +823,7 @@ define([
 				usesCurrency = traderLevel > 1;
 			} else if (traderType == TradeConstants.traderType.CRAFTING) {
 				// 3) ingredient trader: sells ingredients, buys ingredients, occational items, no currency
-				name = "crafting trader";
+				nameVO.textKey = "ui.trade.incoming_crafting_trader_name";
 				let ingredientProbability = 0.25;
 				let num = 5 + campOrdinal * 3;
 				while (sellItems.length < num && ingredientProbability <= 1) {
@@ -844,12 +847,12 @@ define([
 				let mainResource = RandomUtils.selectOneFromRelativeProbabilities(mainResourceRelativeProbabilities);
 					
 				if (mainResource == resourceNames.herbs) {
-					name = "herbs trader";
+					nameVO.textKey = "ui.trade.incoming_herbs_trader_name";
 					sellResources.addResource(resourceNames.herbs, minResAmount + Math.random() * randResAmount);
 					buyResources.push(resourceNames.herbs);
 					if (unlockedResources.medicine && Math.random() < 0.75) {
 						if (campOrdinal > 8) {
-							name = "medicine trader";
+							nameVO.textKey = "ui.trade.incoming_medicine_trader_name";
 							sellResources.addResource(resourceNames.medicine, minResAmount + Math.random() * randResAmount);
 						}
 						buyResources.push(resourceNames.medicine);
@@ -858,25 +861,25 @@ define([
 						addSellItemsFromCategories([ "voucher" ], 0.3, 1, 1, true, "cache_hope");
 					}
 				} else if (mainResource == resourceNames.tools) {
-					name = "tools trader";
+					nameVO.textKey = "ui.trade.incoming_tools_trader_name";
 					sellResources.addResource(resourceNames.tools, minResAmount + Math.random() * randResAmount);
 					buyResources.push(resourceNames.tools);
 				} else if (mainResource == resourceNames.fuel) {
-					name = "fuel trader";
+					nameVO.textKey = "ui.trade.incoming_fuel_trader_name";
 					sellResources.addResource(resourceNames.fuel, minResAmount + Math.random() * randResAmount);
 					buyResources.push(resourceNames.fuel);
 				} else if (mainResource == resourceNames.rubber) {
-					name = "rubber trader";
+					nameVO.textKey = "ui.trade.incoming_rubber_trader_name";
 					sellResources.addResource(resourceNames.rubber, minResAmount + Math.random() * randResAmount);
 					buyResources.push(resourceNames.rubber);
 				} else if (mainResource == resourceNames.water) {
-					name = "supplies trader";
+					nameVO.textKey = "ui.trade.incoming_supplies_trader_name";
 					sellResources.addResource(resourceNames.water, minResAmount + Math.random() * randResAmount);
 					sellResources.addResource(resourceNames.food, minResAmount + Math.random() * randResAmount);
 					buyResources.push(resourceNames.water);
 					buyResources.push(resourceNames.food);
 				} else {
-					name = "materials trader";
+					nameVO.textKey = "ui.trade.incoming_materials_trader_name";
 					sellResources.addResource(resourceNames.metal, minResAmount + Math.random() * randResAmount);
 					buyResources.push(resourceNames.metal);
 					sellResources.addResource(resourceNames.rope, minResAmount + Math.random() * randResAmount);
@@ -890,8 +893,9 @@ define([
 				usesCurrency = true;
 			} else if (traderType == TradeConstants.traderType.PARTNER) {
 				// 5) trading partner trader: buys and sells same stuff as partner, plus occational items, currency based on partner
-				var partner = TradeConstants.getRandomTradePartner(campOrdinal);
-				name = "trader from " + partner.name;
+				let partner = TradeConstants.getRandomTradePartner(campOrdinal);
+				nameVO.textKey = "ui.trade.incoming_partner_trader_name_template";
+				nameVO.textParams.settlementName = partner.name;
 				for (let i = 0; i < partner.sellsResources.length; i++) {
 					sellResources.addResource(partner.sellsResources[i], minResAmount + Math.random() * randResAmount, "get-trader");
 				}
@@ -914,7 +918,7 @@ define([
 				usesCurrency = partner.usesCurrency;
 			} else if (traderType == TradeConstants.traderType.VALUABLES) {
 				// 6) valuables trader (artefacts, cahces)
-				name = "rarities trader";
+				nameVO.textKey = "ui.trade.incoming_valuables_trader_name";
 				addSellItemsFromCategories([ "bag" ], 0.1, 1, 1, false);
 				addSellItemsFromCategories([ "light" ], 0.1, 1, 1, false);
 				addSellItemsFromCategories([ "artefact" ], 0.3, 1, 2, true);
@@ -934,7 +938,7 @@ define([
 			}
 			
 			let currency = usesCurrency ? Math.floor(traderLevel * 2 + Math.floor(Math.random() * levelOrdinal) * 0.5) : 0;
-			return new IncomingCaravanVO(name, sellItems, sellResources, buyItemTypes, buyResources, usesCurrency, currency);
+			return new IncomingCaravanVO(traderType, nameVO, sellItems, sellResources, buyItemTypes, buyResources, usesCurrency, currency);
 		},
 		
 		getMaxWorkers: function (sector, workerID) {

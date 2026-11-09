@@ -501,7 +501,7 @@ define([
 					let traderLevel = GameGlobals.campHelper.getEventUpgradeLevel(OccurrenceConstants.campOccurrenceTypes.trader);
 					var caravan = GameGlobals.campHelper.getRandomIncomingCaravan(numCamps, GameGlobals.gameState.level, traderLevel, GameGlobals.gameState.getUnlockedResources(), neededIngredient);
 					campNode.entity.add(new TraderComponent(caravan));
-					logMsg = Text.capitalize(Text.addArticle(caravan.name)) + " arrives. ";
+					logMsg = Text.t(caravan.name) + " arrives. ";
 					break;
 					
 				case OccurrenceConstants.campOccurrenceTypes.recruit:
