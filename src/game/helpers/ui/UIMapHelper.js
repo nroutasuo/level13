@@ -881,7 +881,9 @@ function (Ash, Text, CanvasUtils, MapElements, MapUtils, MathUtils,
 			let hasIngredientsToShow = allItems.length > 0;
 			let showIngredients = showIngredientIcons && hasIngredientsToShow;
 
-			let hideUnknownIcon = (showResources || showIngredients);
+			let showSpring = showResourceIcons && sectorFeatures.hasSpring;
+
+			let hideUnknownIcon = (showResources || showIngredients || showSpring);
 			let hasIcon = this.drawIconsOnSector(ctx, options, sector, levelEntity, sectorXpx, sectorYpx, sectorSize, knownItems, allItems, hideUnknownIcon, showIngredientIcons);
 	
 			// sector contents: resources

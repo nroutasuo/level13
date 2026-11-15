@@ -599,69 +599,74 @@ define([
 		},
 		
 		getPOIText: function (sector, isScouted) {
-			if (!isScouted) return "?";
-			
-			let position = sector.get(PositionComponent);
-			let levelEntity = GameGlobals.levelHelper.getLevelEntityForPosition(position.level);
-			let hasCampOnLevel = levelEntity.get(CampComponent) !== null;
-			let sectorFeatures = sector.get(SectorFeaturesComponent);
-			let sectorPassages = sector.get(PassagesComponent);
-			let statusComponent = this.selectedSector.get(SectorStatusComponent);
-			let localesComponent = sector.get(SectorLocalesComponent);
-			let improvements = sector.get(SectorImprovementsComponent);
-			let unScoutedLocales = GameGlobals.sectorHelper.getNumUnscoutedLocales(sector);
-			let numUnexaminedSpots = GameGlobals.sectorHelper.getNumUnexaminedSpots(sector);
-			
 			let result = [];
+
+			let position = sector.get(PositionComponent);
+			let sectorFeatures = sector.get(SectorFeaturesComponent);
+			let statusComponent = this.selectedSector.get(SectorStatusComponent);
+			let improvements = sector.get(SectorImprovementsComponent);
+
+			let isInSuppliesDetectionRange = GameGlobals.sectorHelper.isInDetectionRange(sector, ItemConstants.itemBonusTypes.detect_supplies);
+			let showScoutableSupplies = isScouted || isInSuppliesDetectionRange;
+
+			if (showScoutableSupplies) result.push(TextConstants.getSpringName(sectorFeatures));
+			
 			if (sector.has(CampComponent)) result.push("camp");
-			if (sector.has(WorkshopComponent)) {
-				let workshopComponent = sector.get(WorkshopComponent);
-				if (workshopComponent.isClearable) {
-					let sectorControlComponent = sector.get(SectorControlComponent);
-					if (sectorControlComponent.hasControlOfLocale(LocaleConstants.LOCALE_ID_WORKSHOP)) {
-						result.push("workshop (cleared)");
-					} else {
-						result.push("workshop (not cleared)");
+			if (improvements.getCount(improvementNames.beacon) > 0) result.push("beacon");
+
+			if (isScouted) {
+				let levelEntity = GameGlobals.levelHelper.getLevelEntityForPosition(position.level);
+				let hasCampOnLevel = levelEntity.get(CampComponent) !== null;
+				let sectorPassages = sector.get(PassagesComponent);
+				let localesComponent = sector.get(SectorLocalesComponent);
+				let unScoutedLocales = GameGlobals.sectorHelper.getNumUnscoutedLocales(sector);
+				let numUnexaminedSpots = GameGlobals.sectorHelper.getNumUnexaminedSpots(sector);
+				
+				if (sector.has(WorkshopComponent)) {
+					let workshopComponent = sector.get(WorkshopComponent);
+					if (workshopComponent.isClearable) {
+						let sectorControlComponent = sector.get(SectorControlComponent);
+						if (sectorControlComponent.hasControlOfLocale(LocaleConstants.LOCALE_ID_WORKSHOP)) {
+							result.push("workshop (cleared)");
+						} else {
+							result.push("workshop (not cleared)");
+						}
+					}
+				}
+				
+				if (improvements.getCount(improvementNames.greenhouse)) result.push("greenhouse");
+				if (!hasCampOnLevel && sectorFeatures.canHaveCamp()) result.push("good place for camp");
+				if (sectorPassages.passageUp) {
+					var passageUpBuilt = improvements.getCount(improvementNames.passageUpStairs) +
+						improvements.getCount(improvementNames.passageUpElevator) +
+						improvements.getCount(improvementNames.passageUpHole) > 0;
+					result.push(TextConstants.getPassageDescription(sectorPassages.passageUp, PositionConstants.DIRECTION_UP, passageUpBuilt, true));
+				}
+				if (sectorPassages.passageDown) {
+					var passageDownBuilt = improvements.getCount(improvementNames.passageDownStairs) +
+						improvements.getCount(improvementNames.passageDownElevator) +
+						improvements.getCount(improvementNames.passageDownHole) > 0;
+					result.push(TextConstants.getPassageDescription(sectorPassages.passageDown, PositionConstants.DIRECTION_DOWN, passageDownBuilt, true));
+				}
+				if (unScoutedLocales > 0) result.push("unscouted locales (" + unScoutedLocales + ")");
+				if (numUnexaminedSpots > 0) result.push("unexamined features");
+				
+				for (let i = 0; i < localesComponent.locales.length; i++) {
+					let localeVO = localesComponent.locales[i];
+					let isLocaleScouted = statusComponent.isLocaleScouted(i);
+					if (isLocaleScouted && localeVO.type == localeTypes.tradingpartner) {
+						let campOrdinal = GameGlobals.worldState.getCampOrdinal(position.level);
+						let partner = TradeConstants.getTradePartner(campOrdinal);
+						if (partner) result.push(Text.t("ui.map.sector_detail_poi_trading_partner", partner.name));
+					} else if (LocaleConstants.canBeScoutedAgain(localeVO.type)) {
+						result.push(TextConstants.getLocaleName(localeVO, sectorFeatures));
 					}
 				}
 			}
 			
-			if (improvements.getCount(improvementNames.greenhouse)) result.push("greenhouse");
-			if (!hasCampOnLevel && sectorFeatures.canHaveCamp()) result.push("good place for camp");
-			if (sectorPassages.passageUp) {
-				var passageUpBuilt = improvements.getCount(improvementNames.passageUpStairs) +
-					improvements.getCount(improvementNames.passageUpElevator) +
-					improvements.getCount(improvementNames.passageUpHole) > 0;
-				result.push(TextConstants.getPassageDescription(sectorPassages.passageUp, PositionConstants.DIRECTION_UP, passageUpBuilt, true));
-			}
-			if (sectorPassages.passageDown) {
-				var passageDownBuilt = improvements.getCount(improvementNames.passageDownStairs) +
-					improvements.getCount(improvementNames.passageDownElevator) +
-					improvements.getCount(improvementNames.passageDownHole) > 0;
-				result.push(TextConstants.getPassageDescription(sectorPassages.passageDown, PositionConstants.DIRECTION_DOWN, passageDownBuilt, true));
-			}
-			if (unScoutedLocales > 0) result.push("unscouted locales (" + unScoutedLocales + ")");
-			if (numUnexaminedSpots > 0) result.push("unexamined features");
-			if (sectorFeatures.hasSpring) result.push(TextConstants.getSpringName(sectorFeatures));
-			
-			for (let i = 0; i < localesComponent.locales.length; i++) {
-				let localeVO = localesComponent.locales[i];
-				let isLocaleScouted = statusComponent.isLocaleScouted(i);
-				if (isLocaleScouted && localeVO.type == localeTypes.tradingpartner) {
-					let campOrdinal = GameGlobals.worldState.getCampOrdinal(position.level);
-					let partner = TradeConstants.getTradePartner(campOrdinal);
-					if (partner) result.push(Text.t("ui.map.sector_detail_poi_trading_partner", partner.name));
-				} else if (LocaleConstants.canBeScoutedAgain(localeVO.type)) {
-					result.push(TextConstants.getLocaleName(localeVO, sectorFeatures));
-				}
-			}
-			
-			
-			if (improvements.getCount(improvementNames.beacon) > 0) {
-				result.push("beacon");
-			}
-			
-			if (result.length < 1) return "-";
+			if (!isScouted && result.length == 0) return "?";
+			if (result.length == 0) return "-";
+
 			else return result.join(", ");
 		},
 		
@@ -677,7 +682,7 @@ define([
 			
 			let showIngredients = GameGlobals.sectorHelper.hasSectorVisibleIngredients(sector);
 
-			if (resources.length < 1 && !showIngredients) {
+			if (knownResources.length < 1 && !showIngredients) {
 				result = "-";
 			} else {
 				if (knownResources.length > 0) result += TextConstants.getScaResourcesString(resources, knownResources, featuresComponent.resourcesScavengable);
@@ -710,10 +715,12 @@ define([
 			
 			let collectorFood = improvements.getVO(improvementNames.collector_food);
 			let collectorWater = improvements.getVO(improvementNames.collector_water);
+
+			let isInSuppliesDetectionRange = GameGlobals.sectorHelper.isInDetectionRange(sector, ItemConstants.itemBonusTypes.detect_supplies);
 			
 			var result1 = [];
 			var result2 = [];
-			if (isScouted) {
+			if (isScouted || isInSuppliesDetectionRange) {
 				if (collectorFood.count === 1) result1.push("1 trap");
 				if (collectorFood.count > 1) result1.push("traps");
 				if (collectorFood.count == 0 && featuresComponent.resourcesCollectable.food > 0 && hazards.territory == 0) result2.push ("food")
