@@ -222,8 +222,8 @@ define(['ash', 'text/Text', 'game/constants/TextConstants', 'game/constants/Item
 			},
 			"story_tribe_double_guess_escape_01": {
 				triggers: [ "change_position" ],
-				conditions: { inCamp: false, numCamps: 3, storyFlags: {  "ESCAPE_SEARCHING_FOR_GROUND": true } },
-				chance: 0.005,
+				conditions: { inCamp: false, numCamps: 3, distanceToCamp: [ -1, 10 ], storyFlags: {  "ESCAPE_SEARCHING_FOR_GROUND": true } },
+				chance: 0.004,
 				message: "ui.log.ambient_story_tribe_double_guess_escape_02_message"
 			},
 			"action_despair": {

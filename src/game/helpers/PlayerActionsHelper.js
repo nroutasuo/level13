@@ -1550,8 +1550,8 @@ define([
 						var range = requirements.level.population;
 						var value = levelComponent.habitability;
 						let result = this.checkRequirementsRange(range, value,
-							"Not enough people on this level",
-							"Too many people on this level",
+							"ui.action.disabled_reason_habitability_low",
+							"ui.action.disabled_reason_habitability_high",
 							null, null, PlayerActionConstants.DISABLED_REASON_HABITABILITY
 						);
 						if (result) return result;

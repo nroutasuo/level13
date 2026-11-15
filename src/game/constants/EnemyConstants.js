@@ -63,7 +63,7 @@ function (Ash, EnemyVO, PerkConstants) {
 				verbsDefeated: ["killed", "cleared"],
 			},
 			structure: {
-				nouns: ["automated structures"],
+				nouns: ["automated structure"],
 				groupNouns: ["group", "set"],
 				verbsActive: ["blocked by"],
 				verbsDefeated: ["disabled"],

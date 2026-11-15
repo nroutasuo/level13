@@ -16,8 +16,7 @@ define(function () {
 
 		compose: function (textVO) {
 			if (!textVO) {
-				if (this.isDebugMode) debugger
-				log.w("no TextVO provided for Text.compose");
+				this.logWarning("no TextVO provided for Text.compose");
 				return "";
 			}
 
@@ -26,8 +25,7 @@ define(function () {
 			}
 
 			if (!textVO.textFragments) {
-				if (this.isDebugMode) debugger
-				log.w("invalid TextVO provided for Text.compose");
+				this.logWarning("invalid TextVO provided for Text.compose");
 				return "";
 			}
 
@@ -53,14 +51,20 @@ define(function () {
 		// key: string or TextVO
 		// options: (optional) Object with textParams, or single wildcard textParam value
 		t: function (key, options, fallbackKey) {
-			if (!key) {
-				if (this.isDebugMode) log.w("no key provided for Text.t");
-				return "";
-			}
+			if (!key) return "";
 			
 			if (key.textKey) {
 				options = key.textParams;
 				key = key.textKey;
+			}
+
+			if (key.rawText || key.rawText == "") {
+				return key.rawText;
+			}
+
+			if (!key.replace) {
+				if (this.isDebugMode) this.logWarning("invalid key provided for Text.t");
+				return "";
 			}
 
 			fallbackKey = fallbackKey || key.replace(/_\d*_/, "_");
@@ -76,7 +80,7 @@ define(function () {
 			// let wrap = function (text) { return "" };
 
 			if (!hasKey) {
-				if (this.isDebugMode) log.w("no such text key: [" + key + "]");
+				this.logWarning("no such text key: [" + key + "]");
 			}
 
 			let text = key;
@@ -154,11 +158,11 @@ define(function () {
 
 			if (hasLanguage) {
 				if (key in this.currentTexts) return this.currentTexts[key];
-				log.w("no text found for key [" + key + "] in current texts");
+				this.logWarning("no text found for key [" + key + "] in current texts");
 			}
 			if (!skipFallback) {
 				if (key in this.defaultTexts) return this.defaultTexts[key];
-				log.w("no text found for key [" + key + "] in default texts");
+				this.logWarning("no text found for key [" + key + "] in default texts");
 			}
 
 			return null;
@@ -168,7 +172,7 @@ define(function () {
 			if (fragment.rawText) return fragment.rawText;
 			if (fragment.textKey) return this.t(fragment.textKey, fragment.textParams);
 			if (typeof fragment === "string") return fragment;
-			if (this.isDebugMode) log.w("could not resolve text fragment");
+			this.logWarning("could not resolve text fragment");
 			return "";
 		},
 
@@ -193,7 +197,7 @@ define(function () {
 				} else if (isValidValue(options[wildcard])) {
 					value = options[wildcard];
 				} else {
-					if (this.isDebugMode) log.w("no parameter value [" + p + "] provided for key [" + key + "]");
+					this.logWarning("no parameter value [" + p + "] provided for key [" + key + "]");
 					return value;
 				}
 
@@ -287,7 +291,13 @@ define(function () {
 				return parts.join(" ");
 			}
 			return null;
-		}
+		},
+
+		logWarning: function (warning) {
+			if (!this.isDebugMode) return;
+			log.w(warning);
+			debugger
+		},
 		
 	};
 	return Text;

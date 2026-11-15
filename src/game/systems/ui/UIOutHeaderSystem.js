@@ -15,7 +15,6 @@ define([
 	'game/constants/FightConstants',
 	'game/constants/PerkConstants',
 	'game/constants/TextConstants',
-	'game/constants/UpgradeConstants',
 	'game/constants/PlayerStatConstants',
 	'game/systems/SaveSystem',
 	'game/nodes/player/PlayerStatsNode',
@@ -23,7 +22,6 @@ define([
 	'game/nodes/tribe/TribeUpgradesNode',
 	'game/nodes/player/DeityNode',
 	'game/components/player/BagComponent',
-	'game/components/player/ItemsComponent',
 	'game/components/player/PlayerActionComponent',
 	'game/components/common/PositionComponent',
 	'game/components/common/CampComponent',
@@ -39,11 +37,10 @@ define([
 	MathUtils,
 	UIList, 
 	GameGlobals, GlobalSignals, 
-	ColorConstants, GameConstants, CampConstants, LevelConstants, UIConstants, ExplorerConstants, ItemConstants, FightConstants, PerkConstants, TextConstants, UpgradeConstants, PlayerStatConstants,
+	ColorConstants, GameConstants, CampConstants, LevelConstants, UIConstants, ExplorerConstants, ItemConstants, FightConstants, PerkConstants, TextConstants, PlayerStatConstants,
 	SaveSystem,
 	PlayerStatsNode, PlayerLocationNode, TribeUpgradesNode, DeityNode,
 	BagComponent,
-	ItemsComponent,
 	PlayerActionComponent,
 	PositionComponent,
 	CampComponent,
@@ -214,7 +211,7 @@ define([
 			let playerStatNames = [ "vision", "health", "stamina", "scavenge-bonus" ];
 			for (let i = 0; i < playerStatNames.length; i++) {
 				let playerStatName = playerStatNames[i];
-				let playerStatTextKey = "game.stats." + playerStatName + "_name";
+				let playerStatTextKey = "game.stats." + playerStatName.replace("-", "_") + "_name";
 				if (playerStatName == "scavenge") playerStatTextKey += "_short";
 
 				statDiv = "";
@@ -410,18 +407,18 @@ define([
 
 			GameGlobals.uiFunctions.toggle(this.elements.statIndicatorVision, !isSmallLayout || !isInCamp);
 			this.elements.valVision.text(shownVision + " / " + maxVision);
-			this.updateStatCalloutWithMax("Makes exploration safer and scavenging more effective", this.elements.statIndicatorVision, playerStatsNode.vision.maxSources);
+			this.updateStatCalloutWithMax("game.stats.vision_description", this.elements.statIndicatorVision, playerStatsNode.vision.maxSources);
 			this.updateChangeIndicator(this.elements.changeIndicatorVision, maxVision - shownVision, shownVision < maxVision);
 
 			GameGlobals.uiFunctions.toggle(this.elements.statIndicatorHealth, !isSmallLayout);
 			this.elements.valHealth.text(Math.round(playerStatsNode.stamina.health));
-			this.updateHealthStatCallout("Determines maximum stamina", this.elements.statIndicatorHealth);
+			this.updateHealthStatCallout("game.stats.health_description", this.elements.statIndicatorHealth);
 			let healthAccumulation = playerStatsNode.stamina.healthAccumulation;
 			this.updateChangeIndicator(this.elements.changeIndicatorHealth, healthAccumulation, healthAccumulation != 0, false);
 
 			GameGlobals.uiFunctions.toggle($("#stats-stamina"), GameGlobals.gameState.unlockedFeatures.scavenge);
 			this.elements.valStamina.text(showStamina + " / " + maxStamina);
-			this.updateStatCalloutWithAcc("Required for exploration", this.elements.statIndicatorStamina, playerStatsNode.stamina.accSources);
+			this.updateStatCalloutWithAcc("game.stats.stamina_description", this.elements.statIndicatorStamina, playerStatsNode.stamina.accSources);
 			this.updateChangeIndicator(this.elements.changeIndicatorStamina, playerStatsNode.stamina.accumulation, playerStamina < maxStamina, isResting || isHealing);
 
 			this.elements.valVision.toggleClass("warning", playerVision <= 25);
@@ -582,7 +579,7 @@ define([
 				}
 			}
 			
-			let content = description + (description && modifiers ? "<hr/>" : "") + modifiers;
+			let content = Text.t(description) + (description && modifiers ? "<hr/>" : "") + modifiers;
 			
 			UIConstants.updateCalloutContent($indicatorElem, content);
 		},
@@ -636,7 +633,7 @@ define([
 				}
 			}
 			
-			let content = description + (description && sources ? "<hr/>" : "") + sources;
+			let content = Text.t(description) + (description && sources ? "<hr/>" : "") + sources;
 			
 			UIConstants.updateCalloutContent($indicatorElem, content);
 		},

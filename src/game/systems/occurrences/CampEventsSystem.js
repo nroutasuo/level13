@@ -473,14 +473,18 @@ define([
 			let duration = OccurrenceConstants.getDuration(event);
 			let campPos = campNode.entity.get(PositionComponent);
 			let campOrdinal = GameGlobals.worldState.getCampOrdinal(campPos.level);
+			let isPlayerInCamp = this.isPlayerInCamp(campNode);
 
 			let logMsg = null;
+			let logMsgParams = {};
+
 			switch (event) {
 				case OccurrenceConstants.campOccurrenceTypes.disaster:
 					let disasterType = MathUtils.randomElement(GameGlobals.campHelper.getValidDisasterTypes(campNode.entity));
 					campNode.entity.add(new DisasterComponent(disasterType));
-					if (this.isPlayerInCamp(campNode)) {
-						logMsg = "A " + disasterType + "!";
+					if (isPlayerInCamp) {
+						logMsg = TextConstants.getValidTextKey("ui.tribe.event_started_disaster_" + disasterType + "_message", "ui.tribe.event_started_disaster_message");
+						logMsgParams.disasterType = disasterType;
 					}
 					break;
 
@@ -489,7 +493,7 @@ define([
 					let numUpdates = MathUtils.randomIntBetween(2, 8);
 					GameGlobals.campHelper.addDisabledPopulation(campNode.entity, num, null, CampConstants.DISABLED_POPULATION_REASON_DISEASE, -1);
 					campNode.entity.add(new DiseaseComponent("disease", numUpdates));
-					logMsg = "Disease outbreak!";
+					logMsg = "ui.tribe.event_started_disease_message";
 					break;
 
 				case OccurrenceConstants.campOccurrenceTypes.trader:
@@ -501,7 +505,8 @@ define([
 					let traderLevel = GameGlobals.campHelper.getEventUpgradeLevel(OccurrenceConstants.campOccurrenceTypes.trader);
 					var caravan = GameGlobals.campHelper.getRandomIncomingCaravan(numCamps, GameGlobals.gameState.level, traderLevel, GameGlobals.gameState.getUnlockedResources(), neededIngredient);
 					campNode.entity.add(new TraderComponent(caravan));
-					logMsg = Text.t(caravan.name) + " arrives. ";
+					logMsg = "ui.tribe.event_started_trader_message";
+					logMsgParams.traderName = Text.t(caravan.name);
 					break;
 					
 				case OccurrenceConstants.campOccurrenceTypes.recruit:
@@ -513,8 +518,9 @@ define([
 					let isFoundAsReward = hasPendingExplorer && explorer.source != ExplorerConstants.explorerSource.EVENT;
 					campNode.entity.add(new RecruitComponent(explorer, isFoundAsReward));
 					
-					let building = hasInn ? "the inn" : "the camp";
-					logMsg = isFoundAsReward ? "Explorer met when exploring is waiting at " + building + "." : "An explorer arrives at " + building + ".";
+					let building = hasInn ?  ImprovementConstants.getImprovementDisplayName(improvementNames.inn) : ImprovementConstants.getImprovementDisplayName(improvementNames.camp);
+					logMsg = isFoundAsReward ? "ui.tribe.event_started_recruit_encountered_message" : "ui.tribe.event_started_recruit_regular_message";
+					logMsgParams.building = building;
 					GameGlobals.playerActionFunctions.unlockFeature("explorers");
 					if (hasPendingExplorer) {
 						duration = OccurrenceConstants.EVENT_DURATION_INFINITE;
@@ -523,9 +529,7 @@ define([
 
 				case OccurrenceConstants.campOccurrenceTypes.raid:
 					campNode.entity.add(new RaidComponent());
-					if (this.isPlayerInCamp(campNode)) {
-						logMsg = "A raid! The camp is under attack.";
-					}
+					if (isPlayerInCamp) logMsg = "ui.tribe.event_started_raid_message";
 					break;
 
 				case OccurrenceConstants.campOccurrenceTypes.refugees:
@@ -534,7 +538,7 @@ define([
 					let isStoryRefugees = GameGlobals.gameState.getStoryFlag(StoryConstants.flags.APOCALYPSE_PENDING_REFUGEES);
 					let dialogueSource = isStoryRefugees ? "character_refugees_earthquake" : "character_refugees_default";
 					campNode.entity.add(new RefugeesComponent(refugeesNum, dialogueSource));
-					logMsg = "A group of refugees from the City arrives at the camp.";
+					logMsg = "ui.tribe.event_started_refugees_message";
 					break;
 
 				case OccurrenceConstants.campOccurrenceTypes.visitor:
@@ -542,7 +546,7 @@ define([
 					let isExpedition = GameGlobals.campHelper.isValidCampForExpeditionVisitors(campOrdinal);
 					let visitorDialogueSource = isExpedition ? "visitor_expedition" : CharacterConstants.getDialogueSourceID(visitorType);
 					campNode.entity.add(new VisitorComponent(visitorType, visitorDialogueSource));
-					logMsg = "A visitor arrives.";
+					logMsg = "ui.tribe.event_started_visitor_message";
 					break;
 			}
 			
@@ -555,7 +559,7 @@ define([
 			GameGlobals.gameState.increaseGameStatKeyed("numCampEventsByType", event);
 			GlobalSignals.campEventStartedSignal.dispatch(event);
 
-			if (logMsg) this.addLogMessage(logMsg, campNode);
+			if (logMsg) this.addLogMessage({ textKey: logMsg, textParams: logMsgParams }, campNode);
 
 			if (duration == 0) {
 				this.endEvent(campNode, event);

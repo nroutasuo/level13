@@ -47,7 +47,7 @@ function (Ash, PlayerActionConstants, ItemConstants, UpgradeConstants, BagConsta
 		},
 		
 		getRandomTradePartner: function (campOrdinal) {
-			var options = this.getValidTradePartners(campOrdinal);
+			let options = this.getValidTradePartners(campOrdinal);
 			return options[Math.floor(Math.random() * options.length)];
 		},
 		

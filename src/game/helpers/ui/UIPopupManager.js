@@ -1,6 +1,6 @@
 // Manages showing and hiding pop-ups
-define(['ash', 'text/Text', 'core/ExceptionHandler', 'game/GameGlobals', 'game/GlobalSignals', 'game/constants/UIConstants'],
-function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) {
+define(['ash', 'text/Text', 'core/ExceptionHandler', 'game/GameGlobals', 'game/GlobalSignals', 'game/constants/UIConstants', 'game/constants/TextConstants'],
+function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, TextConstants) {
 
 	let UIPopupManager = Ash.Class.extend({
 
@@ -37,8 +37,6 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 		// - setupCallback - callback to set up the popup before it's actually shown
 		// - onShownCallback - callback after the popup is visible
 		showPopup: function (title, msg, okButtonLabel, cancelButtonLabel, resultVO, okCallback, cancelCallback, options) {
-			title = title || "";
-			msg = msg || "";
 			options = options || {};
 			let isMeta = options.isMeta || false;
 			let forceShowInventoryManagement = options.forceShowInventoryManagement;
@@ -51,8 +49,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 			
 			let isDismissable = options.isDismissable || (typeof options.isDismissable == 'undefined' && !showRewardsDiv && !cancelButtonLabel);
 
-			let debugTitle = title;
-			if (title.textKey) debugTitle = title.textKey;
+			let debugTitle = TextConstants.getDebugText(title);
 			
 			if (GameGlobals.gameState.uiStatus.isHidden && !isMeta) {
 				log.i("queue popup (" + debugTitle + ")", "ui");
@@ -75,11 +72,9 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 			let $popup = $("#common-popup");
 			
 			// text
-			let message = msg;
-			if (message.textFragments) message = Text.compose(msg);
 			GameGlobals.uiFunctions.toggle("#common-popup-input-container", false);
-			$("#common-popup h3").text(Text.t(title));
-			$("#common-popup p#common-popup-desc").html(message || "");
+			$("#common-popup h3").text(Text.t(TextConstants.getTextFragmentVO(title)));
+			$("#common-popup p#common-popup-desc").html(Text.compose(TextConstants.getTextVO(msg)) || "");
 			
 			// results and rewards
 			GameGlobals.uiFunctions.toggle("#info-results", showRewardsDiv);
@@ -96,8 +91,8 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 			$("#common-popup .buttonbox").empty();
 
 			if (!action) {
-				if (Text.hasKey(okButtonLabel)) okButtonLabel = Text.t(okButtonLabel);
-				$("#common-popup .buttonbox").append("<button id='info-ok' class='action'>" + okButtonLabel + "</button>");
+				let okButtonLabelText = Text.t(TextConstants.getTextFragmentVO(okButtonLabel));
+				$("#common-popup .buttonbox").append("<button id='info-ok' class='action'>" + okButtonLabelText + "</button>");
 				$("#info-ok").attr("action", showRewardsDiv ? "accept_inventory" : null);
 				$("#info-ok").toggleClass("inventory-selection-ok", showRewardsDiv);
 				$("#info-ok").toggleClass("action", showRewardsDiv);
@@ -132,7 +127,8 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants) 
 			}
 			
 			if (cancelButtonLabel) {
-				$("#common-popup .buttonbox").append("<button id='confirmation-cancel'>" + cancelButtonLabel + "</button>");
+				let cancelButtonLabelText = Text.t(TextConstants.getTextFragmentVO(cancelButtonLabel));
+				$("#common-popup .buttonbox").append("<button id='confirmation-cancel'>" + cancelButtonLabelText + "</button>");
 				$("#confirmation-cancel").click(ExceptionHandler.wrapClick(function (e) {
 					if (!GameGlobals.gameState.isPlayerInputAccepted()) return;
 					popUpManager.closePopup("common-popup");

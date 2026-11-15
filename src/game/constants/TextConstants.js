@@ -698,6 +698,46 @@ function (Ash, TextData, ArrayUtils, MathUtils, ObjectUtils, DescriptionMapper, 
 			return this.getListTextVO(list);
 		},
 		
+		getValidTextVO: function (text) {
+			let textVO = this.getTextVO(text);
+			if (!textVO) return null;
+			if (textVO.textFragments.length == 0) return null; 
+			if (!textVO.textFragments[0].textKey) return null;
+			if (!this.getValidTextKey(textVO.textFragments[0].textKey)) return null;
+			return textVO;
+		},
+
+		getTextVO: function (text, requireValid) {
+			if (!text) return { textFragments: [] };
+			if (text.textFragments) return text;
+
+			let fragmentVO = this.getTextFragmentVO(text);
+			return { textFragments: [ fragmentVO ] };
+		},
+ 
+		getTextFragmentVO: function (text) {
+			if (!text) return { rawText: "" };
+			if (text.textKey || text.rawText) return text;
+			if (text.textFragments && text.textFragments.length > 0) return text.textFragments[0];
+
+			if (typeof text === "string") {
+				let key = this.getValidTextKey(text);
+				if (key) return { textKey: key };
+				
+				return { rawText: text };
+			}
+
+			return { rawText: "" };
+		},
+
+		getDebugText: function (text) {
+			if (typeof text === "string") return text;
+			if (text.textFragments && text.textFragments.length > 0) return this.getDebugText(text.textFragments[0]);
+			if (text.rawText) return text.rawText;
+			if (text.textKey) return text.textKey;
+			return text;
+		},
+		
 		getFightChancesText: function (probability) {
 			if (probability >= 0.9) {
 				return "fairly harmless";

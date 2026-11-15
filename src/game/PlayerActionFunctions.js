@@ -1751,7 +1751,8 @@ define(['ash',
 			GameGlobals.playerActionResultsHelper.preCollectRewards(rewards);
 			
 			if (showResultPopup) {
-				GameGlobals.uiFunctions.showResultPopup(popupTitle, popupMsg, rewards, resultPopupCallback, options);
+				let title = TextConstants.getValidTextVO(popupTitle) || "ui.exploration.action_results_generic_title";
+				GameGlobals.uiFunctions.showResultPopup(title, popupMsg, rewards, resultPopupCallback, options);
 			}
 		},
 
