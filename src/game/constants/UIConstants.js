@@ -700,7 +700,7 @@ define(['ash',
 				case ItemConstants.itemBonusTypes.res_water: return short ? "water prot" : "water protection";
 				case ItemConstants.itemBonusTypes.shade: return short ? "sun prot" : "sunblindness protection";
 				case ItemConstants.itemBonusTypes.detect_hazards: return short ? "hazards" : "surveying (hazards)";
-				case ItemConstants.itemBonusTypes.detect_supplies: return short ? "supplies" : "surveying (supplies)";
+				case ItemConstants.itemBonusTypes.detect_supplies: return short ? "supplies" : "surveying (resources)";
 				case ItemConstants.itemBonusTypes.detect_ingredients: return short ? "ingredients" : "surveying (ingredients)";
 				case ItemConstants.itemBonusTypes.detect_poi: return short ? "poi" : "surveying (poi)";
 				default:
