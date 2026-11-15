@@ -731,10 +731,15 @@ define([
 				case "passage":
 					if (passagesComponent.hasLevelPassage()) return {};
 					break;
-				case "poi":
+				case "poi-any":
+					if (sectorLocales.locales.length > 0) return {};
+					if (sectorFeatures.examineSpots.length > 0) return {};
+					if (sectorFeatures.hasTradeConnectorSpot) return {};
+					if (passagesComponent.hasLevelPassage()) return {};
+					break;
+				case "poi-interactable":
 					if (this.getNumUnscoutedLocales(sector) > 0) return {};
 					if (this.getNumUnexaminedSpots(sector) > 0) return {};
-					if (passagesComponent.hasLevelPassage()) return {};
 					break;
 				case "settlement":
 					if (sectorLocales.hasLocale(localeTypes.tradingpartner)) {
