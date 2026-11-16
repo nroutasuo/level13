@@ -12,7 +12,7 @@ define(['game/constants/ColorConstants', 'game/constants/SectorConstants'], func
 		getSectorSize: function (zoomLevel) {
 			zoomLevel = zoomLevel || this.MAP_ZOOM_DEFAULT;
 			if (zoomLevel == this.MAP_ZOOM_MINIMAP) return 16;
-			return 11;
+			return 12;
 		},
 
 		getSectorPadding: function (zoomLevel) {
