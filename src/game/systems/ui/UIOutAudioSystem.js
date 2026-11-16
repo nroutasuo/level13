@@ -15,7 +15,7 @@ define([
 
 		previousSound: null,
 
-		volume: 0.8,
+		volume: 0.5,
 
 		soundTimestamps: {}, // triggerID -> timestamp
 
