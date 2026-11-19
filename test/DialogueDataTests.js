@@ -111,6 +111,7 @@ define([
 			let exemptKeys = [ "ui.party.explorer_injured_in_party_hint" ];
 
 			for (let dialogueID in DialogueConstants.dialogues) {
+				if (dialogueID.startsWith("locale_")) continue;
 				let textKeys = getDialogueTextKeys(dialogueID, DialogueConstants.dialogues[dialogueID]);
 
 				for (let i = 0; i < textKeys.length; i++) {

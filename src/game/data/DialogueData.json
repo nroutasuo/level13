@@ -78,7 +78,7 @@
 				]
 			}
 		},
-		"bundle_explorer_generic_ability_interact": {
+		"bundle_explorer_generic_ability": {
 			"dialogues": {
 				"interact": [
 					"explorer_generic_ability_interact_cost_collectors_in_02",
@@ -144,6 +144,30 @@
 					"explorer_generic_ability_interact_stat_rumours_in_02",
 					"explorer_generic_ability_interact_stat_rumours_outside_01",
 					"explorer_generic_ability_interact_stat_rumours_outside_02"
+				],
+				"meet": [
+					"explorer_generic_ability_event_attack_01",
+					"explorer_generic_ability_event_cost_collectors_01",
+					"explorer_generic_ability_event_cost_lockpick_01",
+					"explorer_generic_ability_event_cost_movement_01",
+					"explorer_generic_ability_event_cost_scavenge_01",
+					"explorer_generic_ability_event_cost_scout_01",
+					"explorer_generic_ability_event_defence_01",
+					"explorer_generic_ability_event_detect_hazards_01",
+					"explorer_generic_ability_event_detect_ingredients_01",
+					"explorer_generic_ability_event_detect_poi_01",
+					"explorer_generic_ability_event_detect_supplies_01",
+					"explorer_generic_ability_event_flee_01",
+					"explorer_generic_ability_event_mapping_01",
+					"explorer_generic_ability_event_scavenge_blueprints_01",
+					"explorer_generic_ability_event_scavenge_general_01",
+					"explorer_generic_ability_event_scavenge_handler_01",
+					"explorer_generic_ability_event_scavenge_ingredients_01",
+					"explorer_generic_ability_event_scavenge_supplies_01",
+					"explorer_generic_ability_event_scavenge_valuables_01",
+					"explorer_generic_ability_event_stat_evidence_01",
+					"explorer_generic_ability_event_stat_hope_01",
+					"explorer_generic_ability_event_stat_rumours_01"
 				]
 			}
 		},
@@ -1577,155 +1601,6 @@
 				"character_elder_default_interact_08_p1"
 			]
 		},
-		"character_fortuneTeller_event_fortune": {
-			"pages": [
-				{
-					"id": "request",
-					"key": "character_fortuneTeller_default_fortune_intro_01_p1",
-					"options": [
-						{
-							"buttonKey": "character_generic_default_response_agree",
-							"costs": {
-								"silver": 1
-							},
-							"response": "accept"
-						},
-						{
-							"buttonKey": "character_generic_default_response_reject",
-							"response": "reject"
-						}
-					]
-				},
-				{
-					"id": "accept",
-					"key": "random",
-					"randomKeys": [
-						{
-							"key": "character_fortuneTeller_default_fortune_01_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_02_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_03_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_04_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_05_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_06_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_07_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_08_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_09_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_10_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_11_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_12_p1"
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_13_p1",
-							"conditions": {
-								"maxNumCamps": 8
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_14_p1",
-							"conditions": {
-								"maxNumCamps": 8
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_15_p1",
-							"conditions": {
-								"maxNumCamps": 8
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_16_p1",
-							"conditions": {
-								"deity": false
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_17_p1",
-							"conditions": {
-								"deity": false
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_18_p1",
-							"conditions": {
-								"storyFlags": {
-								"RESCUE_EXPLORER_FOUND": false,
-								"RESCUE_EXPLORER_LEFT": false
-								}
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_19_p1",
-							"conditions": {
-								"storyFlags": {
-								"RESCUE_EXPLORER_FOUND": false,
-								"RESCUE_EXPLORER_LEFT": false
-								}
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_20_p1",
-							"conditions": {
-								"maxNumCamps": 12
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_21_p1",
-							"conditions": {
-								"maxNumCamps": 12
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_22_p1",
-							"conditions": {
-								"maxNumCamps": 12
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_23_p1",
-							"conditions": {
-								"maxNumCamps": 12
-							}
-						},
-						{
-							"key": "character_fortuneTeller_default_fortune_24_p1",
-							"conditions": {
-								"maxNumCamps": 12
-							}
-						}
-					],
-					"options": "END",
-					"result": {
-						"replaceDialogue": true
-					}
-				},
-				{
-					"id": "reject",
-					"key": "character_fortuneTeller_default_fortune_skip_01_p1"
-				}
-			]
-		},
 		"character_fortuneTeller_default_event_done_01": {
 			"conditions": {
 				"character": {
@@ -1781,191 +1656,174 @@
 				"character_fortuneTeller_default_meet_05_p1"
 			]
 		},
-		"character_generic_helpful_meet_enemy_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "current_district"
-				},
-				"inCamp": false
-			},
+		"character_fortuneTeller_event_fortune": {
 			"pages": [
-				"character_generic_helpful_meet_enemy_01_p1"
+				{
+					"id": "request",
+					"key": "character_fortuneTeller_default_fortune_intro_01_p1",
+					"options": [
+						{
+							"buttonKey": "character_generic_default_response_agree",
+							"costs": {
+								"silver": 1
+							},
+							"response": "accept"
+						},
+						{
+							"buttonKey": "character_generic_default_response_reject",
+							"response": "reject"
+						}
+					]
+				},
+				{
+					"id": "accept",
+					"key": "random",
+					"options": "END",
+					"randomKeys": [
+						{
+							"key": "character_fortuneTeller_default_fortune_01_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_02_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_03_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_04_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_05_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_06_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_07_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_08_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_09_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_10_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_11_p1"
+						},
+						{
+							"key": "character_fortuneTeller_default_fortune_12_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 8
+							},
+							"key": "character_fortuneTeller_default_fortune_13_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 8
+							},
+							"key": "character_fortuneTeller_default_fortune_14_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 8
+							},
+							"key": "character_fortuneTeller_default_fortune_15_p1"
+						},
+						{
+							"conditions": {
+								"deity": false
+							},
+							"key": "character_fortuneTeller_default_fortune_16_p1"
+						},
+						{
+							"conditions": {
+								"deity": false
+							},
+							"key": "character_fortuneTeller_default_fortune_17_p1"
+						},
+						{
+							"conditions": {
+								"storyFlags": {
+									"RESCUE_EXPLORER_FOUND": false,
+									"RESCUE_EXPLORER_LEFT": false
+								}
+							},
+							"key": "character_fortuneTeller_default_fortune_18_p1"
+						},
+						{
+							"conditions": {
+								"storyFlags": {
+									"RESCUE_EXPLORER_FOUND": false,
+									"RESCUE_EXPLORER_LEFT": false
+								}
+							},
+							"key": "character_fortuneTeller_default_fortune_19_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 12
+							},
+							"key": "character_fortuneTeller_default_fortune_20_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 12
+							},
+							"key": "character_fortuneTeller_default_fortune_21_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 12
+							},
+							"key": "character_fortuneTeller_default_fortune_22_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 12
+							},
+							"key": "character_fortuneTeller_default_fortune_23_p1"
+						},
+						{
+							"conditions": {
+								"maxNumCamps": 12
+							},
+							"key": "character_fortuneTeller_default_fortune_24_p1"
+						}
+					],
+					"result": {
+						"replaceDialogue": true
+					}
+				},
+				{
+					"id": "reject",
+					"key": "character_fortuneTeller_default_fortune_skip_01_p1"
+				}
 			]
 		},
-		"character_generic_helpful_meet_enemy_02": {
+		"character_generic_default_interact_outside_sector_style_karboque_01": {
 			"conditions": {
-				"enemy": {
-					"preference": "common",
-					"source": "current_level"
-				},
-				"inCamp": false
-			},
-			"pages": [
-				"character_generic_helpful_meet_enemy_02_p1"
-			]
-		},
-		"character_generic_helpful_meet_enemy_03": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "other_district"
-				},
 				"inCamp": false,
-				"vicinity": "dangerous_district"
+				"sector": {
+					"sectorStyle": "karboque"
+				}
 			},
 			"pages": [
-				"character_generic_helpful_meet_enemy_03_p1"
+				"character_generic_default_interact_outside_sector_style_karboque_01_p1"
 			]
 		},
-		"character_generic_helpful_meet_poi_blocker_debris_01": {
+		"character_generic_default_interact_outside_zone_early_01": {
 			"conditions": {
-				"vicinity": "blocker_debris"
+				"sector": {
+					"zone": "e"
+				}
 			},
 			"pages": [
-				"character_generic_helpful_meet_poi_blocker_debris_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_blocker_explosives_01": {
-			"conditions": {
-				"vicinity": "blocker_explosives"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_blocker_explosives_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_blocker_gap_01": {
-			"conditions": {
-				"vicinity": "blocker_gap"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_blocker_gap_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_blocker_gate_01": {
-			"conditions": {
-				"vicinity": "blocker_gate"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_blocker_gate_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_blocker_waste_01": {
-			"conditions": {
-				"vicinity": "blocker_waste"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_blocker_waste_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_campable_01": {
-			"conditions": {
-				"level": {
-					"hasCamp": false
-				},
-				"vicinity": "campable"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_campable_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_campable_02": {
-			"conditions": {
-				"level": {
-					"hasCamp": false
-				},
-				"vicinity": "campable"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_campable_02_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_hazard_cold_01": {
-			"conditions": {
-				"vicinity": "hazard_cold"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_hazard_cold_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_hazard_debris_01": {
-			"conditions": {
-				"vicinity": "hazard_debris"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_hazard_debris_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_hazard_flooded_01": {
-			"conditions": {
-				"vicinity": "hazard_flooded"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_hazard_flooded_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_hazard_pollution_01": {
-			"conditions": {
-				"vicinity": "hazard_pollution"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_hazard_pollution_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_hazard_radiation_01": {
-			"conditions": {
-				"vicinity": "hazard_radiation"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_hazard_radiation_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_hazard_territory_01": {
-			"conditions": {
-				"vicinity": "hazard_territory"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_hazard_territory_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_ingredients_01": {
-			"conditions": {
-				"vicinity": "ingredients"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_ingredients_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_passage_01": {
-			"conditions": {
-				"vicinity": "passage"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_passage_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_settlement": {
-			"conditions": {
-				"vicinity": "settlement"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_settlement_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_water_01": {
-			"conditions": {
-				"vicinity": "spring"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_water_01_p1"
-			]
-		},
-		"character_generic_helpful_meet_poi_water_02": {
-			"conditions": {
-				"vicinity": "spring"
-			},
-			"pages": [
-				"character_generic_helpful_meet_poi_water_02_p1"
+				"character_generic_default_interact_outside_zone_early_01_p1"
 			]
 		},
 		"character_generic_default_meet_district_current_commercial_01": {
@@ -2034,215 +1892,6 @@
 			},
 			"pages": [
 				"character_generic_default_meet_district_warning_02_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_collapse_01": {
-			"conditions": {
-				"vicinity": "feature_collapse"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_collapse_01_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_collapse_02": {
-			"conditions": {
-				"vicinity": "feature_collapse"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_collapse_02_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_giga_center_01": {
-			"conditions": {
-				"vicinity": "feature_hq"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_giga_center_01_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_mountain_01": {
-			"conditions": {
-				"vicinity": "feature_mountain"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_mountain_01_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_mountain_02": {
-			"conditions": {
-				"vicinity": "feature_mountain"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_mountain_02_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_sunwell_01": {
-			"conditions": {
-				"vicinity": "feature_well"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_sunwell_01_p1"
-			]
-		},
-		"character_generic_default_meet_world_feature_sunwell_02": {
-			"conditions": {
-				"vicinity": "feature_well"
-			},
-			"pages": [
-				"character_generic_default_meet_world_feature_sunwell_02_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_apparition_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "apparition"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_apparition_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_big_animal_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "big_animal"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_big_animal_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_bird_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "bird"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_bird_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_common_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "common",
-					"source": "current_level"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_common_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_flora_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "flora"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_flora_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_fungi_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "fungi"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_fungi_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_rare_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "rare",
-					"source": "encountered"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_rare_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_robot_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "robot"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_robot_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_small_animal_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "small_animal"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_small_animal_01_p1"
-			]
-		},
-		"character_generic_nature_meet_enemy_structure_01": {
-			"conditions": {
-				"enemy": {
-					"source": "encountered",
-					"type": "structure"
-				}
-			},
-			"pages": [
-				"character_generic_nature_meet_enemy_structure_01_p1"
-			]
-		},
-		"character_generic_default_interact_outside_sector_style_karboque_01": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorStyle": "karboque"
-				}
-			},
-			"pages": [
-				"character_generic_default_interact_outside_sector_style_karboque_01_p1"
-			]
-		},
-		"character_generic_default_interact_outside_zone_early_01": {
-			"conditions": {
-				"sector": {
-					"zone": "e"
-				}
-			},
-			"pages": [
-				"character_generic_default_interact_outside_zone_early_01_p1"
-			]
-		},
-		"character_generic_reserved_meet_01": {
-			"conditions": {},
-			"pages": [
-				"character_generic_reserved_meet_01_p1"
-			]
-		},
-		"character_generic_reserved_meet_02": {
-			"pages": [
-				"character_generic_reserved_meet_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_sector_type_empty_01": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorType": "empty"
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_sector_type_empty_01_p1"
 			]
 		},
 		"character_generic_default_meet_story_explain_ground_01": {
@@ -2532,6 +2181,382 @@
 				}
 			]
 		},
+		"character_generic_default_meet_world_feature_collapse_01": {
+			"conditions": {
+				"vicinity": "feature_collapse"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_collapse_01_p1"
+			]
+		},
+		"character_generic_default_meet_world_feature_collapse_02": {
+			"conditions": {
+				"vicinity": "feature_collapse"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_collapse_02_p1"
+			]
+		},
+		"character_generic_default_meet_world_feature_giga_center_01": {
+			"conditions": {
+				"vicinity": "feature_hq"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_giga_center_01_p1"
+			]
+		},
+		"character_generic_default_meet_world_feature_mountain_01": {
+			"conditions": {
+				"vicinity": "feature_mountain"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_mountain_01_p1"
+			]
+		},
+		"character_generic_default_meet_world_feature_mountain_02": {
+			"conditions": {
+				"vicinity": "feature_mountain"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_mountain_02_p1"
+			]
+		},
+		"character_generic_default_meet_world_feature_sunwell_01": {
+			"conditions": {
+				"vicinity": "feature_well"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_sunwell_01_p1"
+			]
+		},
+		"character_generic_default_meet_world_feature_sunwell_02": {
+			"conditions": {
+				"vicinity": "feature_well"
+			},
+			"pages": [
+				"character_generic_default_meet_world_feature_sunwell_02_p1"
+			]
+		},
+		"character_generic_default_meet_world_level_numbers_01": {
+			"conditions": {
+				"player": {
+					"position": {
+						"level": [ 15, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"character_generic_default_meet_world_level_numbers_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_enemy_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "current_district"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"character_generic_helpful_meet_enemy_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_enemy_02": {
+			"conditions": {
+				"enemy": {
+					"preference": "common",
+					"source": "current_level"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"character_generic_helpful_meet_enemy_02_p1"
+			]
+		},
+		"character_generic_helpful_meet_enemy_03": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "other_district"
+				},
+				"inCamp": false,
+				"vicinity": "dangerous_district"
+			},
+			"pages": [
+				"character_generic_helpful_meet_enemy_03_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_blocker_debris_01": {
+			"conditions": {
+				"vicinity": "blocker_debris"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_blocker_debris_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_blocker_explosives_01": {
+			"conditions": {
+				"vicinity": "blocker_explosives"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_blocker_explosives_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_blocker_gap_01": {
+			"conditions": {
+				"vicinity": "blocker_gap"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_blocker_gap_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_blocker_gate_01": {
+			"conditions": {
+				"vicinity": "blocker_gate"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_blocker_gate_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_blocker_waste_01": {
+			"conditions": {
+				"vicinity": "blocker_waste"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_blocker_waste_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_campable_01": {
+			"conditions": {
+				"level": {
+					"hasCamp": false
+				},
+				"vicinity": "campable"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_campable_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_campable_02": {
+			"conditions": {
+				"level": {
+					"hasCamp": false
+				},
+				"vicinity": "campable"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_campable_02_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_hazard_cold_01": {
+			"conditions": {
+				"vicinity": "hazard_cold"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_hazard_cold_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_hazard_debris_01": {
+			"conditions": {
+				"vicinity": "hazard_debris"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_hazard_debris_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_hazard_flooded_01": {
+			"conditions": {
+				"vicinity": "hazard_flooded"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_hazard_flooded_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_hazard_pollution_01": {
+			"conditions": {
+				"vicinity": "hazard_pollution"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_hazard_pollution_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_hazard_radiation_01": {
+			"conditions": {
+				"vicinity": "hazard_radiation"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_hazard_radiation_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_hazard_territory_01": {
+			"conditions": {
+				"vicinity": "hazard_territory"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_hazard_territory_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_ingredients_01": {
+			"conditions": {
+				"vicinity": "ingredients"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_ingredients_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_passage_01": {
+			"conditions": {
+				"vicinity": "passage"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_passage_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_settlement": {
+			"conditions": {
+				"vicinity": "settlement"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_settlement_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_water_01": {
+			"conditions": {
+				"vicinity": "spring"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_water_01_p1"
+			]
+		},
+		"character_generic_helpful_meet_poi_water_02": {
+			"conditions": {
+				"vicinity": "spring"
+			},
+			"pages": [
+				"character_generic_helpful_meet_poi_water_02_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_apparition_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "apparition"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_apparition_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_big_animal_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "big_animal"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_big_animal_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_bird_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "bird"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_bird_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_common_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "common",
+					"source": "current_level"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_common_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_flora_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "flora"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_flora_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_fungi_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "fungi"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_fungi_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_rare_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "rare",
+					"source": "encountered"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_rare_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_robot_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "robot"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_robot_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_small_animal_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "small_animal"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_small_animal_01_p1"
+			]
+		},
+		"character_generic_nature_meet_enemy_structure_01": {
+			"conditions": {
+				"enemy": {
+					"source": "encountered",
+					"type": "structure"
+				}
+			},
+			"pages": [
+				"character_generic_nature_meet_enemy_structure_01_p1"
+			]
+		},
+		"character_generic_reserved_meet_01": {
+			"conditions": {},
+			"pages": [
+				"character_generic_reserved_meet_01_p1"
+			]
+		},
+		"character_generic_reserved_meet_02": {
+			"pages": [
+				"character_generic_reserved_meet_02_p1"
+			]
+		},
 		"character_generic_stranded_meet_directions": {
 			"pages": [
 				{
@@ -2665,18 +2690,6 @@
 				"character_generic_traveler_meet_sector_type_residential_01_p1"
 			]
 		},
-		"character_generic_default_meet_world_level_numbers_01": {
-			"conditions": {
-				"player": {
-					"position": {
-						"level": [ 15, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"character_generic_default_meet_world_level_numbers_01_p1"
-			]
-		},
 		"character_guard_default_meet_01": {
 			"pages": [
 				"character_guard_default_meet_01_p1"
@@ -2794,7 +2807,7 @@
 		},
 		"character_machineCultist_default_meet_06": {
 			"pages": [
-				{ 
+				{
 					"key": "character_machineCultist_default_meet_06_p1",
 					"result": {
 						"gainedItems": [
@@ -2894,9 +2907,9 @@
 			},
 			"pages": [
 				{
-					"key": "character_mercenary_default_meet_06_p1",
 					"buttonKey": "character_generic_default_response_brace",
 					"fightEnemy": "character_mercenary",
+					"key": "character_mercenary_default_meet_06_p1",
 					"result": {
 						"removeCharacter": true
 					}
@@ -3691,40 +3704,34 @@
 				"character_trader_default_meet_05_p1"
 			]
 		},
-		"character_trafficker_story_meet_intro": {
-			"storyTag": "trafficker_intro",
-			"pages": [
-				"character_trafficker_story_meet_intro_p1",
-				"character_trafficker_story_meet_intro_p2"
-			]
-		},
 		"character_trafficker_story_meet_betrayal": {
-			"storyTag": "trafficker_betrayal",
 			"pages": [
 				{
 					"key": "character_trafficker_story_meet_betrayal_p1"
 				},
 				{
-					"key": "character_trafficker_story_meet_betrayal_p2",
 					"fightEnemy": "character_trafficker",
+					"key": "character_trafficker_story_meet_betrayal_p2",
 					"result": {
 						"removeCharacter": true
 					}
 				}
-			]
+			],
+			"storyTag": "trafficker_betrayal"
 		},
-		"character_workerGeneric_academic_default_interact_camp_worker_academic_bonus_01": {
-			"conditions": {
-				"camp": {
-					"feature": {
-						"workerAcademicFactor": [ 1.01, -1 ]
-					}
-				},
-				"inCamp": true
-			},
+		"character_trafficker_story_meet_intro": {
 			"pages": [
-				"character_workerGeneric_academic_default_interact_camp_worker_academic_bonus_01_p1"
-			]
+				"character_trafficker_story_meet_intro_p1",
+				"character_trafficker_story_meet_intro_p2"
+			],
+			"storyTag": "trafficker_intro"
+		},
+		"character_unique_visitor_expedition_01": {
+			"pages": [
+				"character_unique_visitor_expedition_01_p1",
+				"character_unique_visitor_expedition_01_p2"
+			],
+			"storyTag": "expedition_visitors"
 		},
 		"character_workerApothecary_default_interact_01": {
 			"pages": [
@@ -3744,19 +3751,6 @@
 		"character_workerApothecary_default_interact_04": {
 			"pages": [
 				"character_workerApothecary_default_interact_04_p1"
-			]
-		},
-		"character_workerGeneric_artisan_interact_camp_worker_artisan_bonus_01": {
-			"conditions": {
-				"camp": {
-					"feature": {
-						"workerArtisanFactor": [ 1.01, -1 ]
-					}
-				},
-				"inCamp": true
-			},
-			"pages": [
-				"character_workerGeneric_artisan_interact_camp_worker_artisan_bonus_01_p1"
 			]
 		},
 		"character_workerChemist_default_interact_01": {
@@ -3858,9 +3852,51 @@
 				"character_workerGardener_default_meet_01_p1"
 			]
 		},
+		"character_workerGeneric_academic_default_interact_camp_worker_academic_bonus_01": {
+			"conditions": {
+				"camp": {
+					"feature": {
+						"workerAcademicFactor": [ 1.01, -1 ]
+					}
+				},
+				"inCamp": true
+			},
+			"pages": [
+				"character_workerGeneric_academic_default_interact_camp_worker_academic_bonus_01_p1"
+			]
+		},
+		"character_workerGeneric_artisan_interact_camp_worker_artisan_bonus_01": {
+			"conditions": {
+				"camp": {
+					"feature": {
+						"workerArtisanFactor": [ 1.01, -1 ]
+					}
+				},
+				"inCamp": true
+			},
+			"pages": [
+				"character_workerGeneric_artisan_interact_camp_worker_artisan_bonus_01_p1"
+			]
+		},
+		"character_workergeneric_default_interact_01": {
+			"conditions": {
+				"deity": false
+			},
+			"pages": [
+				"character_workergeneric_default_interact_01_p1"
+			]
+		},
 		"character_workerGeneric_default_interact_01": {
 			"pages": [
 				"character_workerGeneric_default_interact_01_p1"
+			]
+		},
+		"character_workergeneric_default_interact_02": {
+			"conditions": {
+				"deity": false
+			},
+			"pages": [
+				"character_workergeneric_default_interact_02_p1"
 			]
 		},
 		"character_workerGeneric_default_interact_02": {
@@ -3873,22 +3909,6 @@
 			},
 			"pages": [
 				"character_workerGeneric_default_interact_02_p1"
-			]
-		},
-		"character_workergeneric_default_interact_01": {
-			"conditions": {
-				"deity": false
-			},
-			"pages": [
-				"character_workergeneric_default_interact_01_p1"
-			]
-		},
-		"character_workergeneric_default_interact_02": {
-			"conditions": {
-				"deity": false
-			},
-			"pages": [
-				"character_workergeneric_default_interact_02_p1"
 			]
 		},
 		"character_workergeneric_default_interact_03": {
@@ -4182,6 +4202,16 @@
 				"character_workergeneric_default_interact_camp_worker_water_bonus_01_p1"
 			]
 		},
+		"character_workergeneric_default_interact_defences_01": {
+			"conditions": {
+				"camp": {
+					"lowDefences": true
+				}
+			},
+			"pages": [
+				"character_workergeneric_default_interact_defences_01_p1"
+			]
+		},
 		"character_workergeneric_default_interact_disease_01": {
 			"conditions": {
 				"camp": {
@@ -4203,16 +4233,6 @@
 			},
 			"pages": [
 				"character_workergeneric_default_interact_disease_02_p1"
-			]
-		},
-		"character_workergeneric_default_interact_defences_01": {
-			"conditions": {
-				"camp": {
-					"lowDefences": true
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_defences_01_p1"
 			]
 		},
 		"character_workergeneric_default_interact_escape_01": {
@@ -4419,96 +4439,6 @@
 				"character_workergeneric_default_interact_l15_01_p1"
 			]
 		},
-		"character_workergeneric_default_interact_overcrowded_01": {
-			"conditions": {
-				"camp": {
-					"overcrowded": true
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_overcrowded_01_p1"
-			]
-		},
-		"character_workergeneric_default_interact_searching_for_greenhouse_01": {
-			"conditions": {
-				"storyFlags": {
-					"GREENHOUSE_FOUND": false,
-					"GREENHOUSE_SEARCHING_FOR_CURE": true
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_searching_for_greenhouse_01_p1"
-			]
-		},
-		"character_workergeneric_default_interact_searching_for_greenhouse_02": {
-			"conditions": {
-				"storyFlags": {
-					"GREENHOUSE_FOUND": false,
-					"GREENHOUSE_SEARCHING_FOR_CURE": true
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_searching_for_greenhouse_02_p1"
-			]
-		},
-		"character_workergeneric_default_interact_spirits_01": {
-			"conditions": {
-				"deity": true,
-				"improvements": {
-					"shrine": [ 1, -1 ]
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_spirits_01_p1"
-			]
-		},
-		"character_workergeneric_default_interact_spirits_02": {
-			"conditions": {
-				"deity": true
-			},
-			"pages": [
-				"character_workergeneric_default_interact_spirits_02_p1"
-			]
-		},
-		"character_workergeneric_default_interact_spirits_03": {
-			"conditions": {
-				"deity": true,
-				"tribe": {
-					"projects": {
-						"greenhouse": 1
-					}
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_spirits_03_p1"
-			]
-		},
-		"character_workergeneric_default_interact_story_greenhouse_fixed_01": {
-			"conditions": {
-				"player": {
-					"position": {
-						"level": [ -1, 16 ]
-					}
-				},
-				"storyFlags": {
-					"GREENHOUSE_RESTORED": true
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_story_greenhouse_fixed_01_p1"
-			]
-		},
-		"character_workergeneric_default_interact_story_greenhouse_found_01": {
-			"conditions": {
-				"storyFlags": {
-					"GREENHOUSE_FOUND": true,
-					"GREENHOUSE_RESTORED": false
-				}
-			},
-			"pages": [
-				"character_workergeneric_default_interact_story_greenhouse_found_01_p1"
-			]
-		},
 		"character_workerGeneric_default_interact_luxury_amber_available_01": {
 			"conditions": {
 				"camp": {
@@ -4713,14 +4643,68 @@
 				"character_workerGeneric_default_interact_luxury_edible_available_01_p1"
 			]
 		},
-		"character_workerGeneric_default_meet_01": {
+		"character_workergeneric_default_interact_overcrowded_01": {
+			"conditions": {
+				"camp": {
+					"overcrowded": true
+				}
+			},
 			"pages": [
-				"character_workerGeneric_default_meet_01_p1"
+				"character_workergeneric_default_interact_overcrowded_01_p1"
 			]
 		},
-		"character_workerGeneric_default_meet_02": {
+		"character_workergeneric_default_interact_searching_for_greenhouse_01": {
+			"conditions": {
+				"storyFlags": {
+					"GREENHOUSE_FOUND": false,
+					"GREENHOUSE_SEARCHING_FOR_CURE": true
+				}
+			},
 			"pages": [
-				"character_workerGeneric_default_meet_02_p1"
+				"character_workergeneric_default_interact_searching_for_greenhouse_01_p1"
+			]
+		},
+		"character_workergeneric_default_interact_searching_for_greenhouse_02": {
+			"conditions": {
+				"storyFlags": {
+					"GREENHOUSE_FOUND": false,
+					"GREENHOUSE_SEARCHING_FOR_CURE": true
+				}
+			},
+			"pages": [
+				"character_workergeneric_default_interact_searching_for_greenhouse_02_p1"
+			]
+		},
+		"character_workergeneric_default_interact_spirits_01": {
+			"conditions": {
+				"deity": true,
+				"improvements": {
+					"shrine": [ 1, -1 ]
+				}
+			},
+			"pages": [
+				"character_workergeneric_default_interact_spirits_01_p1"
+			]
+		},
+		"character_workergeneric_default_interact_spirits_02": {
+			"conditions": {
+				"deity": true
+			},
+			"pages": [
+				"character_workergeneric_default_interact_spirits_02_p1"
+			]
+		},
+		"character_workergeneric_default_interact_spirits_03": {
+			"conditions": {
+				"deity": true,
+				"tribe": {
+					"projects": {
+						"greenhouse": 1
+					}
+				}
+			},
+			"pages": [
+				"character_workergeneric_default_interact_spirits_03_p1"
 			]
 		},
 		"character_workerGeneric_default_interact_story_apocalypse_plan_ready_01": {
@@ -4794,6 +4778,42 @@
 			},
 			"pages": [
 				"character_workerGeneric_default_interact_story_escape_build_passage_02_p1"
+			]
+		},
+		"character_workergeneric_default_interact_story_greenhouse_fixed_01": {
+			"conditions": {
+				"player": {
+					"position": {
+						"level": [ -1, 16 ]
+					}
+				},
+				"storyFlags": {
+					"GREENHOUSE_RESTORED": true
+				}
+			},
+			"pages": [
+				"character_workergeneric_default_interact_story_greenhouse_fixed_01_p1"
+			]
+		},
+		"character_workergeneric_default_interact_story_greenhouse_found_01": {
+			"conditions": {
+				"storyFlags": {
+					"GREENHOUSE_FOUND": true,
+					"GREENHOUSE_RESTORED": false
+				}
+			},
+			"pages": [
+				"character_workergeneric_default_interact_story_greenhouse_found_01_p1"
+			]
+		},
+		"character_workerGeneric_default_meet_01": {
+			"pages": [
+				"character_workerGeneric_default_meet_01_p1"
+			]
+		},
+		"character_workerGeneric_default_meet_02": {
+			"pages": [
+				"character_workerGeneric_default_meet_02_p1"
 			]
 		},
 		"character_workerGeneric_hope_interact_camp_worker_hope_bonus_01": {
@@ -5122,6 +5142,19 @@
 				"character_workerTrapper_default_interact_06_p1"
 			]
 		},
+		"character_workerTrapper_default_interact_camp_worker_food_bonus_01": {
+			"conditions": {
+				"camp": {
+					"feature": {
+						"workerFoodFactor": [ 1.01, -1 ]
+					}
+				},
+				"inCamp": true
+			},
+			"pages": [
+				"character_workerTrapper_default_interact_camp_worker_food_bonus_01_p1"
+			]
+		},
 		"character_workerTrapper_default_meet_01": {
 			"pages": [
 				"character_workerTrapper_default_meet_01_p1"
@@ -5148,19 +5181,6 @@
 						}
 					}
 				}
-			]
-		},
-		"character_workerTrapper_default_interact_camp_worker_food_bonus_01": {
-			"conditions": {
-				"camp": {
-					"feature": {
-						"workerFoodFactor": [ 1.01, -1 ]
-					}
-				},
-				"inCamp": true
-			},
-			"pages": [
-				"character_workerTrapper_default_interact_camp_worker_food_bonus_01_p1"
 			]
 		},
 		"character_workerWater_default_interact_01": {
@@ -5244,6 +5264,116 @@
 			},
 			"pages": [
 				"character_workerWater_interact_camp_worker_water_bonus_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_attack_01": {
+			"pages": [
+				"explorer_generic_ability_event_attack_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_cost_collectors_01": {
+			"pages": [
+				"explorer_generic_ability_event_cost_collectors_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_cost_lockpick_01": {
+			"pages": [
+				"explorer_generic_ability_event_cost_lockpick_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_cost_movement_01": {
+			"pages": [
+				"explorer_generic_ability_event_cost_movement_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_cost_scavenge_01": {
+			"pages": [
+				"explorer_generic_ability_event_cost_scavenge_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_cost_scout_01": {
+			"pages": [
+				"explorer_generic_ability_event_cost_scout_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_defence_01": {
+			"pages": [
+				"explorer_generic_ability_event_defence_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_detect_hazards_01": {
+			"pages": [
+				"explorer_generic_ability_event_detect_hazards_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_detect_ingredients_01": {
+			"pages": [
+				"explorer_generic_ability_event_detect_ingredients_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_detect_poi_01": {
+			"pages": [
+				"explorer_generic_ability_event_detect_poi_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_detect_supplies_01": {
+			"pages": [
+				"explorer_generic_ability_event_detect_supplies_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_flee_01": {
+			"pages": [
+				"explorer_generic_ability_event_flee_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_mapping_01": {
+			"pages": [
+				"explorer_generic_ability_event_mapping_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_scavenge_blueprints_01": {
+			"pages": [
+				"explorer_generic_ability_event_scavenge_blueprints_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_scavenge_general_01": {
+			"pages": [
+				"explorer_generic_ability_event_scavenge_general_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_scavenge_handler_01": {
+			"pages": [
+				"explorer_generic_ability_event_scavenge_handler_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_scavenge_ingredients_01": {
+			"pages": [
+				"explorer_generic_ability_event_scavenge_ingredients_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_scavenge_supplies_01": {
+			"pages": [
+				"explorer_generic_ability_event_scavenge_supplies_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_scavenge_valuables_01": {
+			"pages": [
+				"explorer_generic_ability_event_scavenge_valuables_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_stat_evidence_01": {
+			"pages": [
+				"explorer_generic_ability_event_stat_evidence_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_stat_hope_01": {
+			"pages": [
+				"explorer_generic_ability_event_stat_hope_01_p1"
+			]
+		},
+		"explorer_generic_ability_event_stat_rumours_01": {
+			"pages": [
+				"explorer_generic_ability_event_stat_rumours_01_p1"
 			]
 		},
 		"explorer_generic_ability_interact_cost_collectors_in_02": {
@@ -5928,11 +6058,6 @@
 				"explorer_generic_animal_interact_03_p1"
 			]
 		},
-		"explorer_generic_animal_meet_01": {
-			"pages": [
-				"explorer_generic_animal_meet_01_p1"
-			]
-		},
 		"explorer_generic_animal_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -5947,6 +6072,11 @@
 			},
 			"pages": [
 				"explorer_generic_animal_interact_outside_02_p1"
+			]
+		},
+		"explorer_generic_animal_meet_01": {
+			"pages": [
+				"explorer_generic_animal_meet_01_p1"
 			]
 		},
 		"explorer_generic_bat_event_01": {
@@ -5993,11 +6123,6 @@
 				"explorer_generic_bat_interact_04_p1"
 			]
 		},
-		"explorer_generic_bat_meet_01": {
-			"pages": [
-				"explorer_generic_bat_meet_01_p1"
-			]
-		},
 		"explorer_generic_bat_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -6014,336 +6139,19 @@
 				"explorer_generic_bat_interact_outside_02_p1"
 			]
 		},
-		"explorer_generic_dog_event_01": {
+		"explorer_generic_bat_meet_01": {
 			"pages": [
-				"explorer_generic_dog_event_01_p1"
+				"explorer_generic_bat_meet_01_p1"
 			]
 		},
-		"explorer_generic_dog_interact_01": {
-			"conditions": {
-				"inCamp": true
-			},
+		"explorer_generic_default_event_01": {
 			"pages": [
-				"explorer_generic_dog_interact_01_p1"
+				"explorer_generic_default_event_01_p1"
 			]
 		},
-		"explorer_generic_dog_interact_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 1
-				}
-			},
+		"explorer_generic_default_event_02": {
 			"pages": [
-				"explorer_generic_dog_interact_02_p1"
-			]
-		},
-		"explorer_generic_dog_interact_03": {
-			"conditions": {
-				"explorer": {
-					"injured": false,
-					"trust": 2
-				}
-			},
-			"pages": [
-				"explorer_generic_dog_interact_03_p1"
-			]
-		},
-		"explorer_generic_dog_interact_04": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				}
-			},
-			"pages": [
-				"explorer_generic_dog_interact_04_p1"
-			]
-		},
-		"explorer_generic_dog_interact_05": {
-			"conditions": {
-				"explorer": {
-					"trust": 4
-				}
-			},
-			"pages": [
-				"explorer_generic_dog_interact_05_p1"
-			]
-		},
-		"explorer_generic_dog_interact_06": {
-			"conditions": {
-				"explorer": {
-					"trust": 5
-				}
-			},
-			"pages": [
-				"explorer_generic_dog_interact_06_p1"
-			]
-		},
-		"explorer_generic_dog_interact_07": {
-			"conditions": {
-				"explorer": {
-					"trust": 6
-				}
-			},
-			"pages": [
-				"explorer_generic_dog_interact_07_p1"
-			]
-		},
-		"explorer_generic_dog_interact_08": {
-			"conditions": {
-				"inCamp": false,
-				"stamina": [ -1, 300 ]
-			},
-			"pages": [
-				"explorer_generic_dog_interact_08_p1"
-			]
-		},
-		"explorer_generic_dog_meet_01": {
-			"pages": [
-				"explorer_generic_dog_meet_01_p1"
-			]
-		},
-		"explorer_generic_dog_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_dog_interact_outside_01_p1"
-			]
-		},
-		"explorer_generic_dog_interact_outside_02": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_dog_interact_outside_02_p1"
-			]
-		},
-		"explorer_generic_dog_interact_outside_03": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_dog_interact_outside_03_p1"
-			]
-		},
-		"explorer_generic_dog_interact_outside_04": {
-			"conditions": {
-				"inCamp": false,
-				"sunlit": true
-			},
-			"pages": [
-				"explorer_generic_dog_interact_outside_04_p1"
-			]
-		},
-		"explorer_generic_dreamer_interact_sector_type_commercial_01": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorType": "commercial"
-				}
-			},
-			"pages": [
-				"explorer_generic_dreamer_interact_sector_type_commercial_01_p1"
-			]
-		},
-		"explorer_generic_dreamer_interact_sector_type_maintenance_01": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorType": "maintenance"
-				}
-			},
-			"pages": [
-				"explorer_generic_dreamer_interact_sector_type_maintenance_01_p1"
-			]
-		},
-		"explorer_generic_dreamer_interact_sector_type_public_01": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorType": "public"
-				}
-			},
-			"pages": [
-				"explorer_generic_dreamer_interact_sector_type_public_01_p1"
-			]
-		},
-		"explorer_generic_dreamer_interact_sector_type_residential_01": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorType": "residential",
-					"wealth": [ -1, 5 ]
-				}
-			},
-			"pages": [
-				"explorer_generic_dreamer_interact_sector_type_residential_01_p1"
-			]
-		},
-		"explorer_generic_dreamer_interact_sector_type_residential_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"sectorType": "residential",
-					"wealth": [ 5, -1 ]
-				}
-			},
-			"pages": [
-				"explorer_generic_dreamer_interact_sector_type_residential_02_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_common_01": {
-			"conditions": {
-				"inCamp": false,
-				"enemy": {
-					"preference": "common",
-					"source": "encountered"
-				}
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_common_01_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_current_district_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "common",
-					"source": "current_district"
-				},
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_current_district_01_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_current_district_02": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "current_district"
-				},
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_current_district_02_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_current_level_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "current_level"
-				},
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_current_level_01_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_current_level_02": {
-			"conditions": {
-				"enemy": {
-					"preference": "common",
-					"source": "current_level"
-				},
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_current_level_02_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_dangerous_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "encountered"
-				}
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_dangerous_01_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_other_district_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "other_district"
-				},
-				"inCamp": false,
-				"vicinity": "dangerous_district"
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_other_district_01_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_outside_01_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_outside_02": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_outside_02_p1"
-			]
-		},
-		"explorer_generic_fighter_interact_outside_03": {
-			"conditions": {
-				"inCamp": false,
-				"sunlit": true
-			},
-			"pages": [
-				"explorer_generic_fighter_interact_outside_03_p1"
-			]
-		},
-		"explorer_generic_human_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_human_interact_outside_01_p1"
-			]
-		},
-		"explorer_generic_human_interact_outside_02": {
-			"conditions": {
-				"inCamp": false,
-				"player": {
-					"position": {
-						"level": [ -1, 14 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_human_interact_outside_02_p1"
-			]
-		},
-		"explorer_generic_human_interact_outside_03": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_human_interact_outside_03_p1"
-			]
-		},
-		"explorer_generic_human_interact_outside_04": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_human_interact_outside_04_p1"
-			]
-		},
-		"explorer_generic_human_interact_outside_05": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_human_interact_outside_05_p1"
+				"explorer_generic_default_event_02_p1"
 			]
 		},
 		"explorer_generic_default_interact_01": {
@@ -6393,11 +6201,11 @@
 		"explorer_generic_default_interact_directions_home_01": {
 			"conditions": {
 				"inCamp": false,
-				"sector": {
-					"hasCamp": false
-				},
 				"level": {
 					"hasCamp": true
+				},
+				"sector": {
+					"hasCamp": false
 				},
 				"stamina": [ -1, 200 ]
 			},
@@ -6870,478 +6678,6 @@
 				"explorer_generic_default_interact_new_camp_9_01_p1"
 			]
 		},
-		"explorer_generic_default_interact_story_apocalypse_01": {
-			"conditions": {
-				"explorer": {
-					"trust": 2
-				},
-				"storyFlags": {
-					"APOCALYPSE_KNOWN": true
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_story_apocalypse_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_story_apocalypse_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 6
-				},
-				"storyFlags": {
-					"APOCALYPSE_KNOWN": true
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_story_apocalypse_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_cold_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": true
-				},
-				"inCamp": true,
-				"level": {
-					"hazards": {
-						"cold": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_cold_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_cold_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"hazards": {
-						"cold": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_cold_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_debris_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": true
-				},
-				"inCamp": true,
-				"level": {
-					"hazards": {
-						"debris": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_debris_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_debris_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"hazards": {
-						"debris": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_debris_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_flood_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": true
-				},
-				"inCamp": true,
-				"level": {
-					"hazards": {
-						"flooded": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_flood_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_flood_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"hazards": {
-						"flooded": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_flood_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_pollution_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": true
-				},
-				"inCamp": true,
-				"level": {
-					"hazards": {
-						"poison": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_pollution_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_pollution_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"hazards": {
-						"poison": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_pollution_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_radiation_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": true
-				},
-				"inCamp": true,
-				"level": {
-					"hazards": {
-						"radiation": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_radiation_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_radiation_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"hazards": {
-						"radiation": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_radiation_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_territory_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": true
-				},
-				"inCamp": true,
-				"level": {
-					"hazards": {
-						"territory": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_territory_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_hazard_territory_02": {
-			"conditions": {
-				"inCamp": false,
-				"sector": {
-					"hazards": {
-						"territory": [ 1, -1 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_hazard_territory_02_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_unexplored_level_01": {
-			"conditions": {
-				"inCamp": true,
-				"world": {
-					"hasIncompleteLevel": true
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_unexplored_level_01_p1"
-			]
-		},
-		"explorer_generic_default_interact_tip_unexplored_level_02": {
-			"conditions": {
-				"inCamp": true,
-				"world": {
-					"hasIncompleteLevel": true
-				}
-			},
-			"pages": [
-				"explorer_generic_default_interact_tip_unexplored_level_02_p1"
-			]
-		},
-		"explorer_generic_keen_interact_in_party_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": "e"
-				},
-				"inCamp": true
-			},
-			"pages": [
-				"explorer_generic_keen_interact_in_party_01_p1"
-			]
-		},
-		"explorer_generic_keen_interact_not_in_party_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": "e"
-				}
-			},
-			"pages": [
-				"explorer_generic_keen_interact_not_in_party_01_p1"
-			]
-		},
-		"explorer_generic_mercenary_event_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_mercenary_event_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_mercenary_interact_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_mercenary_interact_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_mercenary_interact_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 2
-				}
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_mercenary_interact_02_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_mercenary_interact_03": {
-			"conditions": {
-				"explorer": {
-					"trust": 6
-				}
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_mercenary_interact_03_p1"
-				}
-			],
-			"repeatable": false
-		},
-		"explorer_generic_mercenary_interact_04": {
-			"conditions": {
-				"storyFlags": {
-					"SPIRITS_MAGIC_SEEN": false
-				}
-			},
-			"pages": [
-				"explorer_generic_mercenary_interact_04_p1"
-			]
-		},
-		"explorer_generic_mercenary_interact_05": {
-			"conditions": {
-				"explorer": {
-					"trust": 2
-				}
-			},
-			"pages": [
-				"explorer_generic_mercenary_interact_05_p1"
-			]
-		},
-		"explorer_generic_mercenary_interact_06": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				}
-			},
-			"pages": [
-				"explorer_generic_mercenary_interact_06_p1"
-			]
-		},
-		"explorer_generic_mercenary_interact_07": {
-			"conditions": {
-				"explorer": {
-					"trust": 5
-				}
-			},
-			"pages": [
-				"explorer_generic_mercenary_interact_07_p1"
-			]
-		},
-		"explorer_generic_mercenary_meet_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_mercenary_meet_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_mule_event_01": {
-			"pages": [
-				"explorer_generic_mule_event_01_p1"
-			]
-		},
-		"explorer_generic_mule_interact_01": {
-			"pages": [
-				"explorer_generic_mule_interact_01_p1"
-			]
-		},
-		"explorer_generic_mule_interact_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 1
-				}
-			},
-			"pages": [
-				"explorer_generic_mule_interact_02_p1"
-			]
-		},
-		"explorer_generic_mule_interact_03": {
-			"conditions": {
-				"explorer": {
-					"trust": 5
-				}
-			},
-			"pages": [
-				"explorer_generic_mule_interact_03_p1"
-			]
-		},
-		"explorer_generic_mule_interact_04": {
-			"conditions": {
-				"explorer": {
-					"trust": 8
-				}
-			},
-			"pages": [
-				"explorer_generic_mule_interact_04_p1"
-			]
-		},
-		"explorer_generic_mule_meet_01": {
-			"pages": [
-				"explorer_generic_mule_meet_01_p1"
-			]
-		},
-		"explorer_generic_mule_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_mule_interact_outside_01_p1"
-			]
-		},
-		"explorer_generic_neutral_interact_in_party_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": "e"
-				},
-				"inCamp": true
-			},
-			"pages": [
-				"explorer_generic_neutral_interact_in_party_01_p1"
-			]
-		},
-		"explorer_generic_neutral_interact_not_in_party_01": {
-			"conditions": {
-				"explorer": {
-					"inParty": "e"
-				}
-			},
-			"pages": [
-				"explorer_generic_neutral_interact_not_in_party_01_p1"
-			]
-		},
-		"explorer_generic_olm_event_01": {
-			"pages": [
-				"explorer_generic_olm_event_01_p1"
-			]
-		},
-		"explorer_generic_olm_interact_01": {
-			"conditions": {
-				"inCamp": true
-			},
-			"pages": [
-				"explorer_generic_olm_interact_01_p1"
-			]
-		},
-		"explorer_generic_olm_interact_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 1
-				}
-			},
-			"pages": [
-				"explorer_generic_olm_interact_02_p1"
-			]
-		},
-		"explorer_generic_olm_interact_03": {
-			"conditions": {
-				"explorer": {
-					"trust": 5
-				}
-			},
-			"pages": [
-				"explorer_generic_olm_interact_03_p1"
-			]
-		},
-		"explorer_generic_olm_interact_04": {
-			"conditions": {
-				"explorer": {
-					"trust": 8
-				}
-			},
-			"pages": [
-				"explorer_generic_olm_interact_04_p1"
-			]
-		},
-		"explorer_generic_olm_meet_01": {
-			"pages": [
-				"explorer_generic_olm_meet_01_p1"
-			]
-		},
-		"explorer_generic_olm_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_olm_interact_outside_01_p1"
-			]
-		},
-		"explorer_generic_olm_interact_outside_02": {
-			"conditions": {
-				"inCamp": false,
-				"vicinity": "hazard_flooded"
-			},
-			"pages": [
-				"explorer_generic_olm_interact_outside_02_p1"
-			]
-		},
 		"explorer_generic_default_interact_outside_sector_empty_01": {
 			"conditions": {
 				"sector": {
@@ -7382,258 +6718,15 @@
 				"explorer_generic_default_interact_outside_sector_style_western_01_p1"
 			]
 		},
-		"explorer_generic_raven_event_01": {
-			"pages": [
-				"explorer_generic_raven_event_01_p1"
-			]
-		},
-		"explorer_generic_raven_interact_01": {
-			"pages": [
-				"explorer_generic_raven_interact_01_p1"
-			]
-		},
-		"explorer_generic_raven_interact_02": {
+		"explorer_generic_default_interact_sector_type_empty_01": {
 			"conditions": {
-				"explorer": {
-					"trust": 1
+				"inCamp": false,
+				"sector": {
+					"sectorType": "empty"
 				}
 			},
 			"pages": [
-				"explorer_generic_raven_interact_02_p1"
-			]
-		},
-		"explorer_generic_raven_interact_03": {
-			"conditions": {
-				"explorer": {
-					"trust": 5
-				}
-			},
-			"pages": [
-				"explorer_generic_raven_interact_03_p1"
-			]
-		},
-		"explorer_generic_raven_interact_04": {
-			"conditions": {
-				"explorer": {
-					"trust": 8
-				}
-			},
-			"pages": [
-				"explorer_generic_raven_interact_04_p1"
-			]
-		},
-		"explorer_generic_raven_meet_01": {
-			"pages": [
-				"explorer_generic_raven_meet_01_p1"
-			]
-		},
-		"explorer_generic_scavenger_event_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_scavenger_event_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scavenger_interact_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_scavenger_interact_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scavenger_interact_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 2
-				}
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_scavenger_interact_02_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scavenger_interact_03": {
-			"conditions": {
-				"explorer": {
-					"trust": 6
-				}
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_scavenger_interact_03_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scavenger_interact_04": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				}
-			},
-			"pages": [
-				"explorer_generic_scavenger_interact_04_p1"
-			]
-		},
-		"explorer_generic_scavenger_interact_05": {
-			"conditions": {
-				"explorer": {
-					"trust": 4
-				},
-				"player": {
-					"position": {
-						"level": [ -1, 14 ]
-					}
-				}
-			},
-			"pages": [
-				"explorer_generic_scavenger_interact_05_p1"
-			]
-		},
-		"explorer_generic_scavenger_interact_06": {
-			"conditions": {
-				"explorer": {
-					"trust": 5
-				}
-			},
-			"pages": [
-				"explorer_generic_scavenger_interact_06_p1"
-			]
-		},
-		"explorer_generic_scavenger_meet_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_scavenger_meet_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scavenger_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_scavenger_interact_outside_01_p1"
-			]
-		},
-		"explorer_generic_scout_interact_enemy_common_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "common",
-					"source": "current_district"
-				}
-			},
-			"pages": [
-				"explorer_generic_scout_interact_enemy_common_01_p1"
-			]
-		},
-		"explorer_generic_scout_interact_enemy_dangerous_01": {
-			"conditions": {
-				"enemy": {
-					"preference": "dangerous",
-					"source": "current_district"
-				}
-			},
-			"pages": [
-				"explorer_generic_scout_interact_enemy_dangerous_01_p1"
-			]
-		},
-		"explorer_generic_scout_event_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_scout_event_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scout_interact_01": {
-			"conditions": {
-				"sunlit": false
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_scout_interact_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scout_interact_02": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				},
-				"featureUnlocked": {
-					"ground": false
-				}
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_scout_interact_02_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scout_interact_03": {
-			"conditions": {
-				"explorer": {
-					"trust": 6
-				}
-			},
-			"pages": [
-				{
-					"key": "explorer_generic_scout_interact_03_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scout_interact_04": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				}
-			},
-			"pages": [
-				"explorer_generic_scout_interact_04_p1"
-			]
-		},
-		"explorer_generic_scout_interact_05": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				}
-			},
-			"pages": [
-				"explorer_generic_scout_interact_05_p1"
-			]
-		},
-		"explorer_generic_scout_interact_06": {
-			"conditions": {
-				"explorer": {
-					"trust": 3
-				}
-			},
-			"pages": [
-				"explorer_generic_scout_interact_06_p1"
-			]
-		},
-		"explorer_generic_scout_meet_01": {
-			"pages": [
-				{
-					"key": "explorer_generic_scout_meet_01_p1"
-				}
-			],
-			"repeatable": true
-		},
-		"explorer_generic_scout_interact_outside_01": {
-			"conditions": {
-				"inCamp": false
-			},
-			"pages": [
-				"explorer_generic_scout_interact_outside_01_p1"
+				"explorer_generic_default_interact_sector_type_empty_01_p1"
 			]
 		},
 		"explorer_generic_default_interact_sector_wealth_high_01": {
@@ -7678,6 +6771,32 @@
 			},
 			"pages": [
 				"explorer_generic_default_interact_sector_wear_low_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_story_apocalypse_01": {
+			"conditions": {
+				"explorer": {
+					"trust": 2
+				},
+				"storyFlags": {
+					"APOCALYPSE_KNOWN": true
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_story_apocalypse_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_story_apocalypse_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 6
+				},
+				"storyFlags": {
+					"APOCALYPSE_KNOWN": true
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_story_apocalypse_02_p1"
 			]
 		},
 		"explorer_generic_default_interact_story_apocalypse_evacuation_known": {
@@ -7922,6 +7041,1038 @@
 				"explorer_generic_default_interact_story_searching_for_greenhouse_02_p1"
 			]
 		},
+		"explorer_generic_default_interact_tip_hazard_cold_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": true
+				},
+				"inCamp": true,
+				"level": {
+					"hazards": {
+						"cold": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_cold_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_cold_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"hazards": {
+						"cold": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_cold_02_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_debris_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": true
+				},
+				"inCamp": true,
+				"level": {
+					"hazards": {
+						"debris": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_debris_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_debris_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"hazards": {
+						"debris": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_debris_02_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_flood_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": true
+				},
+				"inCamp": true,
+				"level": {
+					"hazards": {
+						"flooded": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_flood_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_flood_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"hazards": {
+						"flooded": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_flood_02_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_pollution_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": true
+				},
+				"inCamp": true,
+				"level": {
+					"hazards": {
+						"poison": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_pollution_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_pollution_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"hazards": {
+						"poison": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_pollution_02_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_radiation_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": true
+				},
+				"inCamp": true,
+				"level": {
+					"hazards": {
+						"radiation": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_radiation_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_radiation_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"hazards": {
+						"radiation": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_radiation_02_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_territory_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": true
+				},
+				"inCamp": true,
+				"level": {
+					"hazards": {
+						"territory": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_territory_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_hazard_territory_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"hazards": {
+						"territory": [ 1, -1 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_hazard_territory_02_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_unexplored_level_01": {
+			"conditions": {
+				"inCamp": true,
+				"world": {
+					"hasIncompleteLevel": true
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_unexplored_level_01_p1"
+			]
+		},
+		"explorer_generic_default_interact_tip_unexplored_level_02": {
+			"conditions": {
+				"inCamp": true,
+				"world": {
+					"hasIncompleteLevel": true
+				}
+			},
+			"pages": [
+				"explorer_generic_default_interact_tip_unexplored_level_02_p1"
+			]
+		},
+		"explorer_generic_dog_event_01": {
+			"pages": [
+				"explorer_generic_dog_event_01_p1"
+			]
+		},
+		"explorer_generic_dog_interact_01": {
+			"conditions": {
+				"inCamp": true
+			},
+			"pages": [
+				"explorer_generic_dog_interact_01_p1"
+			]
+		},
+		"explorer_generic_dog_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 1
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_02_p1"
+			]
+		},
+		"explorer_generic_dog_interact_03": {
+			"conditions": {
+				"explorer": {
+					"injured": false,
+					"trust": 2
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_03_p1"
+			]
+		},
+		"explorer_generic_dog_interact_04": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_04_p1"
+			]
+		},
+		"explorer_generic_dog_interact_05": {
+			"conditions": {
+				"explorer": {
+					"trust": 4
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_05_p1"
+			]
+		},
+		"explorer_generic_dog_interact_06": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_06_p1"
+			]
+		},
+		"explorer_generic_dog_interact_07": {
+			"conditions": {
+				"explorer": {
+					"trust": 6
+				}
+			},
+			"pages": [
+				"explorer_generic_dog_interact_07_p1"
+			]
+		},
+		"explorer_generic_dog_interact_08": {
+			"conditions": {
+				"inCamp": false,
+				"stamina": [ -1, 300 ]
+			},
+			"pages": [
+				"explorer_generic_dog_interact_08_p1"
+			]
+		},
+		"explorer_generic_dog_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_dog_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_dog_interact_outside_02": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_dog_interact_outside_02_p1"
+			]
+		},
+		"explorer_generic_dog_interact_outside_03": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_dog_interact_outside_03_p1"
+			]
+		},
+		"explorer_generic_dog_interact_outside_04": {
+			"conditions": {
+				"inCamp": false,
+				"sunlit": true
+			},
+			"pages": [
+				"explorer_generic_dog_interact_outside_04_p1"
+			]
+		},
+		"explorer_generic_dog_meet_01": {
+			"pages": [
+				"explorer_generic_dog_meet_01_p1"
+			]
+		},
+		"explorer_generic_dreamer_interact_sector_type_commercial_01": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"sectorType": "commercial"
+				}
+			},
+			"pages": [
+				"explorer_generic_dreamer_interact_sector_type_commercial_01_p1"
+			]
+		},
+		"explorer_generic_dreamer_interact_sector_type_maintenance_01": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"sectorType": "maintenance"
+				}
+			},
+			"pages": [
+				"explorer_generic_dreamer_interact_sector_type_maintenance_01_p1"
+			]
+		},
+		"explorer_generic_dreamer_interact_sector_type_public_01": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"sectorType": "public"
+				}
+			},
+			"pages": [
+				"explorer_generic_dreamer_interact_sector_type_public_01_p1"
+			]
+		},
+		"explorer_generic_dreamer_interact_sector_type_residential_01": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"sectorType": "residential",
+					"wealth": [ -1, 5 ]
+				}
+			},
+			"pages": [
+				"explorer_generic_dreamer_interact_sector_type_residential_01_p1"
+			]
+		},
+		"explorer_generic_dreamer_interact_sector_type_residential_02": {
+			"conditions": {
+				"inCamp": false,
+				"sector": {
+					"sectorType": "residential",
+					"wealth": [ 5, -1 ]
+				}
+			},
+			"pages": [
+				"explorer_generic_dreamer_interact_sector_type_residential_02_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_common_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "common",
+					"source": "encountered"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_common_01_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_current_district_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "common",
+					"source": "current_district"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_current_district_01_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_current_district_02": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "current_district"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_current_district_02_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_current_level_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "current_level"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_current_level_01_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_current_level_02": {
+			"conditions": {
+				"enemy": {
+					"preference": "common",
+					"source": "current_level"
+				},
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_current_level_02_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_dangerous_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "encountered"
+				}
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_dangerous_01_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_other_district_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "other_district"
+				},
+				"inCamp": false,
+				"vicinity": "dangerous_district"
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_other_district_01_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_outside_02": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_outside_02_p1"
+			]
+		},
+		"explorer_generic_fighter_interact_outside_03": {
+			"conditions": {
+				"inCamp": false,
+				"sunlit": true
+			},
+			"pages": [
+				"explorer_generic_fighter_interact_outside_03_p1"
+			]
+		},
+		"explorer_generic_human_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_human_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_human_interact_outside_02": {
+			"conditions": {
+				"inCamp": false,
+				"player": {
+					"position": {
+						"level": [ -1, 14 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_human_interact_outside_02_p1"
+			]
+		},
+		"explorer_generic_human_interact_outside_03": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_human_interact_outside_03_p1"
+			]
+		},
+		"explorer_generic_human_interact_outside_04": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_human_interact_outside_04_p1"
+			]
+		},
+		"explorer_generic_human_interact_outside_05": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_human_interact_outside_05_p1"
+			]
+		},
+		"explorer_generic_keen_interact_in_party_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": "e"
+				},
+				"inCamp": true
+			},
+			"pages": [
+				"explorer_generic_keen_interact_in_party_01_p1"
+			]
+		},
+		"explorer_generic_keen_interact_not_in_party_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": "e"
+				}
+			},
+			"pages": [
+				"explorer_generic_keen_interact_not_in_party_01_p1"
+			]
+		},
+		"explorer_generic_mercenary_event_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_mercenary_event_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_mercenary_interact_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_mercenary_interact_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_mercenary_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 2
+				}
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_mercenary_interact_02_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_mercenary_interact_03": {
+			"conditions": {
+				"explorer": {
+					"trust": 6
+				}
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_mercenary_interact_03_p1"
+				}
+			],
+			"repeatable": false
+		},
+		"explorer_generic_mercenary_interact_04": {
+			"conditions": {
+				"storyFlags": {
+					"SPIRITS_MAGIC_SEEN": false
+				}
+			},
+			"pages": [
+				"explorer_generic_mercenary_interact_04_p1"
+			]
+		},
+		"explorer_generic_mercenary_interact_05": {
+			"conditions": {
+				"explorer": {
+					"trust": 2
+				}
+			},
+			"pages": [
+				"explorer_generic_mercenary_interact_05_p1"
+			]
+		},
+		"explorer_generic_mercenary_interact_06": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				}
+			},
+			"pages": [
+				"explorer_generic_mercenary_interact_06_p1"
+			]
+		},
+		"explorer_generic_mercenary_interact_07": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
+			"pages": [
+				"explorer_generic_mercenary_interact_07_p1"
+			]
+		},
+		"explorer_generic_mercenary_meet_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_mercenary_meet_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_mule_event_01": {
+			"pages": [
+				"explorer_generic_mule_event_01_p1"
+			]
+		},
+		"explorer_generic_mule_interact_01": {
+			"pages": [
+				"explorer_generic_mule_interact_01_p1"
+			]
+		},
+		"explorer_generic_mule_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 1
+				}
+			},
+			"pages": [
+				"explorer_generic_mule_interact_02_p1"
+			]
+		},
+		"explorer_generic_mule_interact_03": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
+			"pages": [
+				"explorer_generic_mule_interact_03_p1"
+			]
+		},
+		"explorer_generic_mule_interact_04": {
+			"conditions": {
+				"explorer": {
+					"trust": 8
+				}
+			},
+			"pages": [
+				"explorer_generic_mule_interact_04_p1"
+			]
+		},
+		"explorer_generic_mule_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_mule_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_mule_meet_01": {
+			"pages": [
+				"explorer_generic_mule_meet_01_p1"
+			]
+		},
+		"explorer_generic_neutral_interact_in_party_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": "e"
+				},
+				"inCamp": true
+			},
+			"pages": [
+				"explorer_generic_neutral_interact_in_party_01_p1"
+			]
+		},
+		"explorer_generic_neutral_interact_not_in_party_01": {
+			"conditions": {
+				"explorer": {
+					"inParty": "e"
+				}
+			},
+			"pages": [
+				"explorer_generic_neutral_interact_not_in_party_01_p1"
+			]
+		},
+		"explorer_generic_olm_event_01": {
+			"pages": [
+				"explorer_generic_olm_event_01_p1"
+			]
+		},
+		"explorer_generic_olm_interact_01": {
+			"conditions": {
+				"inCamp": true
+			},
+			"pages": [
+				"explorer_generic_olm_interact_01_p1"
+			]
+		},
+		"explorer_generic_olm_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 1
+				}
+			},
+			"pages": [
+				"explorer_generic_olm_interact_02_p1"
+			]
+		},
+		"explorer_generic_olm_interact_03": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
+			"pages": [
+				"explorer_generic_olm_interact_03_p1"
+			]
+		},
+		"explorer_generic_olm_interact_04": {
+			"conditions": {
+				"explorer": {
+					"trust": 8
+				}
+			},
+			"pages": [
+				"explorer_generic_olm_interact_04_p1"
+			]
+		},
+		"explorer_generic_olm_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_olm_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_olm_interact_outside_02": {
+			"conditions": {
+				"inCamp": false,
+				"vicinity": "hazard_flooded"
+			},
+			"pages": [
+				"explorer_generic_olm_interact_outside_02_p1"
+			]
+		},
+		"explorer_generic_olm_meet_01": {
+			"pages": [
+				"explorer_generic_olm_meet_01_p1"
+			]
+		},
+		"explorer_generic_raven_event_01": {
+			"pages": [
+				"explorer_generic_raven_event_01_p1"
+			]
+		},
+		"explorer_generic_raven_interact_01": {
+			"pages": [
+				"explorer_generic_raven_interact_01_p1"
+			]
+		},
+		"explorer_generic_raven_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 1
+				}
+			},
+			"pages": [
+				"explorer_generic_raven_interact_02_p1"
+			]
+		},
+		"explorer_generic_raven_interact_03": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
+			"pages": [
+				"explorer_generic_raven_interact_03_p1"
+			]
+		},
+		"explorer_generic_raven_interact_04": {
+			"conditions": {
+				"explorer": {
+					"trust": 8
+				}
+			},
+			"pages": [
+				"explorer_generic_raven_interact_04_p1"
+			]
+		},
+		"explorer_generic_raven_meet_01": {
+			"pages": [
+				"explorer_generic_raven_meet_01_p1"
+			]
+		},
+		"explorer_generic_scavenger_event_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_scavenger_event_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scavenger_interact_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_scavenger_interact_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scavenger_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 2
+				}
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_scavenger_interact_02_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scavenger_interact_03": {
+			"conditions": {
+				"explorer": {
+					"trust": 6
+				}
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_scavenger_interact_03_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scavenger_interact_04": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				}
+			},
+			"pages": [
+				"explorer_generic_scavenger_interact_04_p1"
+			]
+		},
+		"explorer_generic_scavenger_interact_05": {
+			"conditions": {
+				"explorer": {
+					"trust": 4
+				},
+				"player": {
+					"position": {
+						"level": [ -1, 14 ]
+					}
+				}
+			},
+			"pages": [
+				"explorer_generic_scavenger_interact_05_p1"
+			]
+		},
+		"explorer_generic_scavenger_interact_06": {
+			"conditions": {
+				"explorer": {
+					"trust": 5
+				}
+			},
+			"pages": [
+				"explorer_generic_scavenger_interact_06_p1"
+			]
+		},
+		"explorer_generic_scavenger_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_scavenger_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_scavenger_meet_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_scavenger_meet_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scout_event_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_scout_event_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scout_interact_01": {
+			"conditions": {
+				"sunlit": false
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_scout_interact_01_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scout_interact_02": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				},
+				"featureUnlocked": {
+					"ground": false
+				}
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_scout_interact_02_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scout_interact_03": {
+			"conditions": {
+				"explorer": {
+					"trust": 6
+				}
+			},
+			"pages": [
+				{
+					"key": "explorer_generic_scout_interact_03_p1"
+				}
+			],
+			"repeatable": true
+		},
+		"explorer_generic_scout_interact_04": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				}
+			},
+			"pages": [
+				"explorer_generic_scout_interact_04_p1"
+			]
+		},
+		"explorer_generic_scout_interact_05": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				}
+			},
+			"pages": [
+				"explorer_generic_scout_interact_05_p1"
+			]
+		},
+		"explorer_generic_scout_interact_06": {
+			"conditions": {
+				"explorer": {
+					"trust": 3
+				}
+			},
+			"pages": [
+				"explorer_generic_scout_interact_06_p1"
+			]
+		},
+		"explorer_generic_scout_interact_enemy_common_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "common",
+					"source": "current_district"
+				}
+			},
+			"pages": [
+				"explorer_generic_scout_interact_enemy_common_01_p1"
+			]
+		},
+		"explorer_generic_scout_interact_enemy_dangerous_01": {
+			"conditions": {
+				"enemy": {
+					"preference": "dangerous",
+					"source": "current_district"
+				}
+			},
+			"pages": [
+				"explorer_generic_scout_interact_enemy_dangerous_01_p1"
+			]
+		},
+		"explorer_generic_scout_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
+			"pages": [
+				"explorer_generic_scout_interact_outside_01_p1"
+			]
+		},
+		"explorer_generic_scout_meet_01": {
+			"pages": [
+				{
+					"key": "explorer_generic_scout_meet_01_p1"
+				}
+			],
+			"repeatable": true
+		},
 		"explorer_generic_slummer_interact_outside_sector_style_slum_general_01": {
 			"conditions": {
 				"explorer": {
@@ -8144,11 +8295,6 @@
 				"explorer_template_amnesiac_interact_15_p1"
 			]
 		},
-		"explorer_template_amnesiac_meet_01": {
-			"pages": [
-				"explorer_template_amnesiac_meet_01_p1"
-			]
-		},
 		"explorer_template_amnesiac_interact_outside_01": {
 			"conditions": {
 				"explorer": {
@@ -8191,6 +8337,11 @@
 			},
 			"pages": [
 				"explorer_template_amnesiac_interact_story_apocalypse_plan_ready_01_p1"
+			]
+		},
+		"explorer_template_amnesiac_meet_01": {
+			"pages": [
+				"explorer_template_amnesiac_meet_01_p1"
 			]
 		},
 		"explorer_template_architect_event_01": {
@@ -8372,11 +8523,6 @@
 			},
 			"pages": [
 				"explorer_template_architect_interact_17_p1"
-			]
-		},
-		"explorer_template_architect_meet_01": {
-			"pages": [
-				"explorer_template_architect_meet_01_p1"
 			]
 		},
 		"explorer_template_architect_interact_outside_01": {
@@ -8576,6 +8722,11 @@
 				"explorer_template_architect_interact_story_surface_01_p1"
 			]
 		},
+		"explorer_template_architect_meet_01": {
+			"pages": [
+				"explorer_template_architect_meet_01_p1"
+			]
+		},
 		"explorer_template_bard_event_01": {
 			"pages": [
 				"explorer_template_bard_event_01_p1"
@@ -8710,11 +8861,6 @@
 				"explorer_template_bard_interact_luxury_honey_available_01_p1"
 			]
 		},
-		"explorer_template_bard_meet_01": {
-			"pages": [
-				"explorer_template_bard_meet_01_p1"
-			]
-		},
 		"explorer_template_bard_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -8743,6 +8889,11 @@
 			},
 			"pages": [
 				"explorer_template_bard_interact_story_apocalypse_plan_ready_01_p1"
+			]
+		},
+		"explorer_template_bard_meet_01": {
+			"pages": [
+				"explorer_template_bard_meet_01_p1"
 			]
 		},
 		"explorer_template_bureaucrat_event_01": {
@@ -8893,11 +9044,6 @@
 				"explorer_template_bureaucrat_interact_15_p1"
 			]
 		},
-		"explorer_template_bureaucrat_meet_01": {
-			"pages": [
-				"explorer_template_bureaucrat_meet_01_p1"
-			]
-		},
 		"explorer_template_bureaucrat_interact_outside_01": {
 			"pages": [
 				"explorer_template_bureaucrat_interact_outside_01_p1"
@@ -8929,6 +9075,11 @@
 			},
 			"pages": [
 				"explorer_template_bureaucrat_interact_outside_04_p1"
+			]
+		},
+		"explorer_template_bureaucrat_meet_01": {
+			"pages": [
+				"explorer_template_bureaucrat_meet_01_p1"
 			]
 		},
 		"explorer_template_darkdweller_event_01": {
@@ -9095,11 +9246,6 @@
 				"explorer_template_darkdweller_interact_directions_safety_01_p1"
 			]
 		},
-		"explorer_template_darkdweller_meet_01": {
-			"pages": [
-				"explorer_template_darkdweller_meet_01_p1"
-			]
-		},
 		"explorer_template_darkdweller_interact_outside_01": {
 			"conditions": {
 				"explorer": {
@@ -9127,6 +9273,11 @@
 			},
 			"pages": [
 				"explorer_template_darkdweller_interact_story_apocalypse_plan_ready_01_p1"
+			]
+		},
+		"explorer_template_darkdweller_meet_01": {
+			"pages": [
+				"explorer_template_darkdweller_meet_01_p1"
 			]
 		},
 		"explorer_template_guard_event_01": {
@@ -9266,11 +9417,6 @@
 				"explorer_template_guard_interact_luxury_tobacco_available_01_p1"
 			]
 		},
-		"explorer_template_guard_meet_01": {
-			"pages": [
-				"explorer_template_guard_meet_01_p1"
-			]
-		},
 		"explorer_template_guard_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -9308,6 +9454,11 @@
 			},
 			"pages": [
 				"explorer_template_guard_interact_story_rescue_absence_01_p1"
+			]
+		},
+		"explorer_template_guard_meet_01": {
+			"pages": [
+				"explorer_template_guard_meet_01_p1"
 			]
 		},
 		"explorer_template_hacker_event_01": {
@@ -9458,11 +9609,6 @@
 				"explorer_template_hacker_interact_luxury_tea_available_01_p1"
 			]
 		},
-		"explorer_template_hacker_meet_01": {
-			"pages": [
-				"explorer_template_hacker_meet_01_p1"
-			]
-		},
 		"explorer_template_hacker_interact_outside_01": {
 			"conditions": {
 				"explorer": {
@@ -9491,6 +9637,11 @@
 			},
 			"pages": [
 				"explorer_template_hacker_interact_story_apocalypse_plan_ready_01_p1"
+			]
+		},
+		"explorer_template_hacker_meet_01": {
+			"pages": [
+				"explorer_template_hacker_meet_01_p1"
 			]
 		},
 		"explorer_template_lover_event_01": {
@@ -9628,11 +9779,6 @@
 				"explorer_template_lover_interact_15_p1"
 			]
 		},
-		"explorer_template_lover_meet_01": {
-			"pages": [
-				"explorer_template_lover_meet_01_p1"
-			]
-		},
 		"explorer_template_lover_interact_outside_01": {
 			"conditions": {
 				"explorer": {
@@ -9666,6 +9812,11 @@
 			},
 			"pages": [
 				"explorer_template_lover_interact_story_escape_stay_01_p1"
+			]
+		},
+		"explorer_template_lover_meet_01": {
+			"pages": [
+				"explorer_template_lover_meet_01_p1"
 			]
 		},
 		"explorer_template_researcher_event_01": {
@@ -9842,39 +9993,6 @@
 				"explorer_template_researcher_interact_19_p1"
 			]
 		},
-		"explorer_template_researcher_interact_outside_danger": {
-			"conditions": {
-				"district": {
-					"hasHazard": true
-				}
-			},
-			"pages": [
-				"explorer_template_researcher_interact_outside_danger_p1"
-			]
-		},
-		"explorer_template_researcher_interact_outside_nature": {
-			"conditions": {
-				"district": {
-					"hasHazard": false
-				},
-				"sector": {
-					"wear": [ 5, -1 ]
-				}
-			},
-			"pages": [
-				"explorer_template_researcher_interact_outside_nature_p1"
-			]
-		},
-		"explorer_template_researcher_interact_outside_sterile": {
-			"conditions": {
-				"sector": {
-					"wear": [ -1, 2 ]
-				}
-			},
-			"pages": [
-				"explorer_template_researcher_interact_outside_sterile_p1"
-			]
-		},
 		"explorer_template_researcher_interact_luxury_spices_available_01": {
 			"conditions": {
 				"camp": {
@@ -9885,11 +10003,6 @@
 			},
 			"pages": [
 				"explorer_template_researcher_interact_luxury_spices_available_01_p1"
-			]
-		},
-		"explorer_template_researcher_meet_01": {
-			"pages": [
-				"explorer_template_researcher_meet_01_p1"
 			]
 		},
 		"explorer_template_researcher_interact_outside_01": {
@@ -9931,6 +10044,39 @@
 				"explorer_template_researcher_interact_outside_04_p1"
 			]
 		},
+		"explorer_template_researcher_interact_outside_danger": {
+			"conditions": {
+				"district": {
+					"hasHazard": true
+				}
+			},
+			"pages": [
+				"explorer_template_researcher_interact_outside_danger_p1"
+			]
+		},
+		"explorer_template_researcher_interact_outside_nature": {
+			"conditions": {
+				"district": {
+					"hasHazard": false
+				},
+				"sector": {
+					"wear": [ 5, -1 ]
+				}
+			},
+			"pages": [
+				"explorer_template_researcher_interact_outside_nature_p1"
+			]
+		},
+		"explorer_template_researcher_interact_outside_sterile": {
+			"conditions": {
+				"sector": {
+					"wear": [ -1, 2 ]
+				}
+			},
+			"pages": [
+				"explorer_template_researcher_interact_outside_sterile_p1"
+			]
+		},
 		"explorer_template_researcher_interact_story_apocalypse_plan_ready_01": {
 			"conditions": {
 				"storyFlags": {
@@ -9967,6 +10113,11 @@
 			},
 			"pages": [
 				"explorer_template_researcher_interact_story_ground_02_p1"
+			]
+		},
+		"explorer_template_researcher_meet_01": {
+			"pages": [
+				"explorer_template_researcher_meet_01_p1"
 			]
 		},
 		"explorer_template_servo_event_01": {
@@ -10127,11 +10278,6 @@
 				"explorer_template_slummer_interact_12_p1"
 			]
 		},
-		"explorer_template_slummer_meet_01": {
-			"pages": [
-				"explorer_template_slummer_meet_01_p1"
-			]
-		},
 		"explorer_template_slummer_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -10150,6 +10296,11 @@
 			},
 			"pages": [
 				"explorer_template_slummer_interact_outside_02_p1"
+			]
+		},
+		"explorer_template_slummer_meet_01": {
+			"pages": [
+				"explorer_template_slummer_meet_01_p1"
 			]
 		},
 		"explorer_template_surfacer_event_01": {
@@ -10271,11 +10422,6 @@
 				"explorer_template_surfacer_interact_12_p1"
 			]
 		},
-		"explorer_template_surfacer_meet_01": {
-			"pages": [
-				"explorer_template_surfacer_meet_01_p1"
-			]
-		},
 		"explorer_template_surfacer_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -10290,6 +10436,11 @@
 			},
 			"pages": [
 				"explorer_template_surfacer_interact_outside_02_p1"
+			]
+		},
+		"explorer_template_surfacer_meet_01": {
+			"pages": [
+				"explorer_template_surfacer_meet_01_p1"
 			]
 		},
 		"explorer_template_teen_event_01": {
@@ -10435,11 +10586,6 @@
 				"explorer_template_teen_interact_luxury_chocolate_available_01_p1"
 			]
 		},
-		"explorer_template_teen_meet_01": {
-			"pages": [
-				"explorer_template_teen_meet_01_p1"
-			]
-		},
 		"explorer_template_teen_interact_outside_01": {
 			"conditions": {
 				"explorer": {
@@ -10473,6 +10619,11 @@
 			},
 			"pages": [
 				"explorer_template_teen_interact_story_rescue_absence_01_p1"
+			]
+		},
+		"explorer_template_teen_meet_01": {
+			"pages": [
+				"explorer_template_teen_meet_01_p1"
 			]
 		},
 		"explorer_unique_gambler_event_01": {
@@ -10647,18 +10798,13 @@
 		},
 		"explorer_unique_gambler_interact_17": {
 			"conditions": {
-				"inCamp": true,
 				"explorer": {
 					"trust": 4
-				}
+				},
+				"inCamp": true
 			},
 			"pages": [
 				"explorer_unique_gambler_interact_17_p1"
-			]
-		},
-		"explorer_unique_gambler_meet_01": {
-			"pages": [
-				"explorer_unique_gambler_meet_01_p1"
 			]
 		},
 		"explorer_unique_gambler_interact_outside_01": {
@@ -10917,6 +11063,11 @@
 			},
 			"pages": [
 				"explorer_unique_gambler_interact_story_spirits_outro_02_p1"
+			]
+		},
+		"explorer_unique_gambler_meet_01": {
+			"pages": [
+				"explorer_unique_gambler_meet_01_p1"
 			]
 		},
 		"explorer_unique_handler_event_01": {
@@ -11198,11 +11349,6 @@
 				"explorer_unique_handler_interact_enemy_small_animal_02_p1"
 			]
 		},
-		"explorer_unique_handler_meet_01": {
-			"pages": [
-				"explorer_unique_handler_meet_01_p1"
-			]
-		},
 		"explorer_unique_handler_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -11344,6 +11490,11 @@
 			},
 			"pages": [
 				"explorer_unique_handler_interact_upper_levels_02_p1"
+			]
+		},
+		"explorer_unique_handler_meet_01": {
+			"pages": [
+				"explorer_unique_handler_meet_01_p1"
 			]
 		},
 		"explorer_unique_hermit_event_01": {
@@ -11526,11 +11677,6 @@
 				"explorer_unique_hermit_interact_luxury_truffles_available_01_p1"
 			]
 		},
-		"explorer_unique_hermit_meet_01": {
-			"pages": [
-				"explorer_unique_hermit_meet_01_p1"
-			]
-		},
 		"explorer_unique_hermit_interact_outside_01": {
 			"conditions": {
 				"inCamp": false
@@ -11565,6 +11711,11 @@
 			},
 			"pages": [
 				"explorer_unique_hermit_interact_story_fall_exodus_01_p1"
+			]
+		},
+		"explorer_unique_hermit_meet_01": {
+			"pages": [
+				"explorer_unique_hermit_meet_01_p1"
 			]
 		},
 		"explorer_unique_journalist_event_01": {
@@ -11747,6 +11898,18 @@
 				"explorer_unique_journalist_interact_forced_investigate_01_p1"
 			]
 		},
+		"explorer_unique_journalist_interact_luxury_coffee_available_01": {
+			"conditions": {
+				"camp": {
+					"availableLuxuryResources": {
+						"COFFEE": true
+					}
+				}
+			},
+			"pages": [
+				"explorer_unique_journalist_interact_luxury_coffee_available_01_p1"
+			]
+		},
 		"explorer_unique_journalist_interact_new_camp_11_01": {
 			"conditions": {
 				"explorer": {
@@ -11771,23 +11934,6 @@
 			},
 			"pages": [
 				"explorer_unique_journalist_interact_new_camp_5_01_p1"
-			]
-		},
-		"explorer_unique_journalist_interact_luxury_coffee_available_01": {
-			"conditions": {
-				"camp": {
-					"availableLuxuryResources": {
-						"COFFEE": true
-					}
-				}
-			},
-			"pages": [
-				"explorer_unique_journalist_interact_luxury_coffee_available_01_p1"
-			]
-		},
-		"explorer_unique_journalist_meet_01": {
-			"pages": [
-				"explorer_unique_journalist_meet_01_p1"
 			]
 		},
 		"explorer_unique_journalist_interact_outside_01": {
@@ -12031,6 +12177,11 @@
 				"explorer_unique_journalist_interact_tip_unlock_investigate_01_p1"
 			]
 		},
+		"explorer_unique_journalist_meet_01": {
+			"pages": [
+				"explorer_unique_journalist_meet_01_p1"
+			]
+		},
 		"explorer_unique_prospector_event_01": {
 			"pages": [
 				"explorer_unique_prospector_event_01_p1"
@@ -12224,11 +12375,6 @@
 			},
 			"pages": [
 				"explorer_unique_prospector_interact_luxury_olives_available_01_p1"
-			]
-		},
-		"explorer_unique_prospector_meet_01": {
-			"pages": [
-				"explorer_unique_prospector_meet_01_p1"
 			]
 		},
 		"explorer_unique_prospector_interact_outside_01": {
@@ -12443,14 +12589,9 @@
 				"explorer_unique_prospector_interact_story_seen_storehouse_01_p1"
 			]
 		},
-		"locale_investigate_intro_generic_01": {
+		"explorer_unique_prospector_meet_01": {
 			"pages": [
-				"locale_investigate_intro_generic_01_p1"
-			]
-		},
-		"locale_investigate_intro_generic_first_01": {
-			"pages": [
-				"locale_investigate_intro_generic_first_01_p1"
+				"explorer_unique_prospector_meet_01_p1"
 			]
 		},
 		"item_story_expedition_diary": {
@@ -13143,6 +13284,16 @@
 				"locale_generic_warehouse_intro_02_p1"
 			]
 		},
+		"locale_investigate_intro_generic_01": {
+			"pages": [
+				"locale_investigate_intro_generic_01_p1"
+			]
+		},
+		"locale_investigate_intro_generic_first_01": {
+			"pages": [
+				"locale_investigate_intro_generic_first_01_p1"
+			]
+		},
 		"locale_story_compound": {
 			"pages": [
 				{
@@ -13333,13 +13484,6 @@
 					"metaKey": "locale_workshop_rubber_outro_p1_meta"
 				}
 			]
-		},
-		"character_unique_visitor_expedition_01": {
-			"pages": [
-				"character_unique_visitor_expedition_01_p1",
-				"character_unique_visitor_expedition_01_p2"
-			],
-			"storyTag": "expedition_visitors"
 		}
 	},
 	"sources": {
@@ -14432,7 +14576,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_exploration",
 				"bundle_explorer_generic_goal_rescue"
@@ -14553,7 +14697,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_fighter_confident",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_rescue"
@@ -14615,6 +14759,8 @@
 		"explorer_generic_scavenger_01": {
 			"dialogues": {
 				"event": [
+					"explorer_generic_default_event_01",
+					"explorer_generic_default_event_02",
 					"explorer_generic_scavenger_event_01"
 				],
 				"interact": [
@@ -14664,7 +14810,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_exploration",
 				"bundle_explorer_generic_goal_rescue",
@@ -14674,6 +14820,8 @@
 		"explorer_generic_scout_01": {
 			"dialogues": {
 				"event": [
+					"explorer_generic_default_event_01",
+					"explorer_generic_default_event_02",
 					"explorer_generic_scout_event_01"
 				],
 				"interact": [
@@ -14741,7 +14889,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_exploration",
 				"bundle_explorer_generic_goal_rescue",
@@ -14806,7 +14954,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_fighter_confident",
 				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_goal_rescue",
@@ -14880,7 +15028,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_goal_exploration",
@@ -14932,6 +15080,7 @@
 				]
 			},
 			"includes": [
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_dreamer",
 				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_goal_exploration"
@@ -14973,7 +15122,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_expertise_city"
 			]
@@ -15028,7 +15177,10 @@
 				"meet": [
 					"explorer_template_darkdweller_meet_01"
 				]
-			}
+			},
+			"includes": [
+				"bundle_explorer_generic_ability"
+			]
 		},
 		"explorer_template_guard": {
 			"dialogues": {
@@ -15086,7 +15238,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_fighter_confident",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_rescue"
@@ -15146,7 +15298,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_exploration"
 			]
@@ -15210,7 +15362,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_fighter_confident",
 				"bundle_explorer_generic_goal_exploration",
 				"bundle_explorer_generic_goal_rescue",
@@ -15299,7 +15451,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_dreamer",
 				"bundle_explorer_generic_personal"
 			]
@@ -15344,7 +15496,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_goal_exploration",
@@ -15393,7 +15545,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_goal_rescue",
 				"bundle_explorer_generic_goal_exploration",
 				"bundle_explorer_generic_personal"
@@ -15446,7 +15598,10 @@
 				"meet": [
 					"explorer_template_teen_meet_01"
 				]
-			}
+			},
+			"includes": [
+				"bundle_explorer_generic_ability"
+			]
 		},
 		"explorer_unique_gambler": {
 			"dialogues": {
@@ -15527,7 +15682,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_goal_exploration",
 				"bundle_explorer_generic_personal"
 			]
@@ -15608,7 +15763,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact"
+				"bundle_explorer_generic_ability"
 			]
 		},
 		"explorer_unique_hermit": {
@@ -15669,7 +15824,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_expertise_city",
 				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_personal"
@@ -15758,7 +15913,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_expertise_city",
 				"bundle_explorer_generic_goal_camps",
@@ -15848,7 +16003,7 @@
 				]
 			},
 			"includes": [
-				"bundle_explorer_generic_ability_interact",
+				"bundle_explorer_generic_ability",
 				"bundle_explorer_generic_assertive_survival",
 				"bundle_explorer_generic_expertise_city",
 				"bundle_explorer_generic_goal_camps",
