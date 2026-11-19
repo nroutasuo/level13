@@ -221,7 +221,10 @@ define(function () {
 
 			if (!result) return result;
 
-			let regex = /<style='(.*?)'>(.*?)<\/style>/g;
+			let supportedStyles = ["highlight", "nowrap", "meta"];
+
+			let styleNamesPattern = supportedStyles.join("|");
+			let regex = new RegExp("<(" + styleNamesPattern + ")>(.*?)</\\1>", "g");
 			
 			result = result.replace(regex, function(match, styleName, content) {
 				return "<span class='text-style text-style-" + styleName + "'>" + content + "</span>";

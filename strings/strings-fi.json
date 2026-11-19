@@ -87,8 +87,8 @@
             "page_header_outpost": "Outpost",
             "population_header": "Asukkaat: {current} / {max}",
             "population_next_worker_progress_label": "Next worker:",
-            "population_reputation_status_field": "Reputation required: current: {current}, next: {next}",
-            "population_unassigned_workers_field": "Toimettomat asukkaat: {value}",
+            "population_reputation_status_label": "Reputation required: current: {current}, next: {next}",
+            "population_unassigned_workers_label": "Toimettomat asukkaat: {value}",
             "population_worker_leaving_progress_label": "Worker leaving:"
         },
         "common": {
@@ -106,11 +106,11 @@
             "_stat_gained_template": "+ {value} {name}",
             "_stat_no_change_description": "(no change)",
             "_time_ago_months_template": "{value} months ago",
-            "_tooltip_duration_seconds_field": "Duration: {value}s",
+            "_tooltip_duration_seconds_label": "Duration: {value}s",
             "_value_and_label_template": "{label}: {value}",
             "_value_and_max_template": "{value}/{max}",
             "_value_simple_template": "{value}",
-            "item_count_field": "{value}x"
+            "item_count_label": "{value}x"
         },
         "embark": {
             "warning_low_food_description": "There won't be much food left in the camp.",
@@ -131,8 +131,8 @@
             "_sector_status_resources_found_entry": "{name} ({abundance} {value})",
             "_sector_status_resources_found_template": "Resources_found: {list}",
             "_sector_status_scavenged_percent_template": "Scavenged: {value}%",
-            "current_distance_to_camp_field": "Distance to camp: {num}",
-            "current_distance_to_passage_field": "Distance to passage: {num}"
+            "current_distance_to_camp_label": "Distance to camp: {num}",
+            "current_distance_to_passage_label": "Distance to passage: {num}"
         },
         "inventory": {
             "_equipment_header": "Equipment",
@@ -140,7 +140,7 @@
             "_equipment_slot_light_name": "Light",
             "_equipment_slot_lower_name_long": "Lower body",
             "_equipment_slot_lower_name_short": "Lower",
-            "_item_stat_field_template": "{name}: +{value}",
+            "_item_stat_label_template": "{name}: +{value}",
             "_other_items_header": "Other items",
             "_show_obsolete_checkbox_label": "Show obsolete",
             "_tooltip_equipment_label": "equipment"
@@ -198,7 +198,7 @@
             "_hotkey_move_north_label": "Move N",
             "_quick_save_button_label": "Save",
             "_restart_button_label": "Restart",
-            "_version_number_indicator_field": "v. {major}.{minor}.{patch} ({type})",
+            "_version_number_indicator_label": "v. {major}.{minor}.{patch} ({type})",
             "game_paused_message": "Game paused",
             "game_saved_message": "Game saved"
         },
@@ -216,7 +216,7 @@
             "_upgrade_status_researched_name": "Researched",
             "available_upgrades_header": "Available upgrades",
             "blueprints_header": "Blueprints",
-            "reseached_upgrades_field": "Upgrades researched: {num}"
+            "reseached_upgrades_label": "Upgrades researched: {num}"
         }
     }
 }

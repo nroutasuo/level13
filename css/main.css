@@ -231,6 +231,9 @@ span.hl-functionality {
 span.text-style-highlight {
   font-weight: bold;
 }
+span.text-style-nowrap {
+  white-space: nowrap;
+}
 .container-nomargin {
   margin: 0;
 }
