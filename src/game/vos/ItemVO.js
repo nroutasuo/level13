@@ -135,6 +135,7 @@ define(['ash', 'game/vos/ItemBonusVO'], function (Ash, ItemBonusVO) {
 			clone.weight = this.weight;
 
 			clone.tradePrice = this.tradePrice;
+			clone.foundPosition = this.foundPosition;
 			clone.broken = this.broken;
 			clone.wear = this.wear || 0;
 
