@@ -317,12 +317,16 @@ define([
 				this.lastLogMessageByID[id] = now;
 			}
 
+			let delay = options.delay || 0;
 			let position = options.position || this.playerPosNodes.head.position.getPosition();
 			let visibility = options.visibility || LogConstants.MSG_VISIBILITY_DEFAULT;
 			let isDynamicReveal = options.isDynamicReveal || false;
 
 			let logComponent = this.playerPosNodes.head.entity.get(LogMessagesComponent);
-			logComponent.addMessage(id, messageTextVO, position, visibility, isDynamicReveal);
+
+			setTimeout(() => {
+				logComponent.addMessage(id, messageTextVO, position, visibility, isDynamicReveal);
+			}, delay || 1);
 		},
 
 		isLogMessageVisible: function (messageVO) {
