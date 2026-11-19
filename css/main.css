@@ -453,6 +453,7 @@ div.info-callout {
 }
 div.btn-callout {
   width: 100%;
+  min-width: 6em;
   text-align: center;
   top: 37px;
   left: 50%;
