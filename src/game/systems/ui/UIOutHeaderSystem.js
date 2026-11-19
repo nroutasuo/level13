@@ -283,7 +283,7 @@ define([
 		initDynamicBackgroundItems: function () {
 			let isSunlit = !$("body").hasClass("dark");
 			if (isSunlit) {
-				log.w("can't init dynamic background items while sunlit theme is active");
+				log.w("can't init dynamic background items while sunlit theme is active", this);
 				return;
 			}
 
@@ -609,7 +609,7 @@ define([
 				sources = "(no change)";
 			}
 			
-			var content = description + (description && sources ? "<hr/>" : "") + sources;
+			var content = Text.t(description) + (description && sources ? "<hr/>" : "") + sources;
 			
 			if (!hideNumbers) {
 				var totals = "Total: " + Math.round(total * 10000)/10000 + "/s";

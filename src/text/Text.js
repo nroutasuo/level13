@@ -178,6 +178,7 @@ define(function () {
 
 		replaceParameters: function (key, text, options) {
 			let result = text;
+			let sys = this;
 
 			if (!result) return result;
 
@@ -197,7 +198,7 @@ define(function () {
 				} else if (isValidValue(options[wildcard])) {
 					value = options[wildcard];
 				} else {
-					this.logWarning("no parameter value [" + p + "] provided for key [" + key + "]");
+					sys.logWarning("no parameter value [" + p + "] provided for key [" + key + "]");
 					return value;
 				}
 

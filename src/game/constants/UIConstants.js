@@ -212,7 +212,7 @@ define(['ash',
 		updateItemSlot: function (slot, count) {
 			var $slot = this.parseElement(slot);
 			if (!$slot) return;
-			$slot.find(".item-count").text(Text.t("ui.common.item_count_field", count));
+			$slot.find(".item-count").text(Text.t("ui.common.item_count_label", count));
 			GameGlobals.uiFunctions.toggle($slot, count > 0);
 		},
 
@@ -589,7 +589,7 @@ define(['ash',
 			var $li = this.parseElement(li);
 			if (!$li) return;
 			var showAmount = Math.floor(amount);
-			$li.find(".item-count").text(Text.t("ui.common.item_count_field", showAmount));
+			$li.find(".item-count").text(Text.t("ui.common.item_count_label", showAmount));
 			GameGlobals.uiFunctions.toggle($li, showAmount > 0);
 		},
 
@@ -611,7 +611,7 @@ define(['ash',
 			var $li = this.parseElement(li);
 			if (!$li) return;
 			var showAmount = Math.floor(amount);
-			$li.find(".item-count").text(Text.t("ui.common.item_count_field", showAmount));
+			$li.find(".item-count").text(Text.t("ui.common.item_count_label", showAmount));
 			GameGlobals.uiFunctions.toggle($li, showAmount > 0);
 		},
 
@@ -752,7 +752,7 @@ define(['ash',
 		},
 
 		getPerkDisplayName: function (perkVO) {
-			return Text.t(TextConstants.getTextKeyWithFallback("ui.perks." + perkVO.id + "_name", perkVO.name))
+			return Text.t(TextConstants.getTextKeyWithFallback("game.perks." + perkVO.id + "_name", perkVO.name))
 		},
 		
 		getPerkTimerText: function (perk, isResting) {
@@ -795,12 +795,12 @@ define(['ash',
 					return "Higher random encounter chance (" + Math.round(PerkConstants.getCurrentEffect(perk)) + "x)";
 				case PerkConstants.perkTypes.luck:
 					if (perk.effect > 0) {
-						return Text.t("ui.perks.luck_positive_effect_description");
+						return Text.t("game.perks.luck_positive_effect_description");
 					} else { 
-						return Text.t("ui.perks.luck_negative_effect_description");
+						return Text.t("game.perks.luck_negative_effect_description");
 					}
 				default:
-					let validKey = TextConstants.getValidTextKey("ui.perks." + perk.id + "_effect_description")
+					let validKey = TextConstants.getValidTextKey("game.perks." + perk.id + "_effect_description")
 					if (validKey) effect = Text.t(defaultKey); 
 			}
 
@@ -995,7 +995,7 @@ define(['ash',
 					} else if (change < 0 && value > 0) {
 						$indicator.children(".forecast").text(Text.t("ui.common.time_to_resource_empty_template", { time: this.getTimeToNum(value / change) }));
 					} else if (value >= storage) {
-						$indicator.children(".forecast").text(Text.t("ui.common.resource_full_indicator"));
+						$indicator.children(".forecast").text(Text.t("ui.common.resource_full_label"));
 					} else {
 						$indicator.children(".forecast").text("");
 					}
@@ -1133,7 +1133,7 @@ define(['ash',
 				
 				let unlockedActions = GameGlobals.milestoneEffectsHelper.getUnlockedGeneralActions(milestone.index);
 				addGroup("ui.milestones.other_unlocks_title", unlockedActions, (action) => {
-					let actionKey = "ui.milestones.unlocked_action_" + action;
+					let actionKey = "ui.milestones.unlocked_action__description" + action;
 					if (Text.hasKey(actionKey)) return Text.t(actionKey);
 					let baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(action);
 					let actionNameKey = "game.actions." + baseActionID + "_name_long";

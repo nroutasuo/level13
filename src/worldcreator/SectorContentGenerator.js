@@ -464,13 +464,15 @@ define([
 			let sectorType = sectorVO.sectorType;
 			let neighbours = levelVO.getNeighbourList(sectorVO.position.sectorX, sectorVO.position.sectorY);
 
+			let sectorTags = this.getSectorEnvironmentTags(worldVO, levelVO, sectorVO);
+
 			let s = seed - sectorVO.position.sectorX * 2 - sectorVO.position.sectorY * 3;
 			let rand = WorldCreatorRandom.random(s);
 
 			// gang territory
 			if (sectorVO.hazards.territory > 0) {
 				if (neighbours && neighbours.length > 1 && neighbours.every(neighbourVO => neighbourVO.hazards.territory > 0 && neighbourVO.graffiti == null)) {
-					return "story.graffiti.gang_red_hats";
+					return "story.graffiti.gang_red_hats_text_01";
 				}
 			}
 
@@ -479,19 +481,19 @@ define([
 				if (neighbours.length != 2 && sectorVO.wealth < 8 && sectorVO.wear < 8 && rand < 0.25) {
 					if (districtVO.affiliation == SectorConstants.SECTOR_AFFILIATION_MINECORP) {
 						if (sectorType == SectorConstants.SECTOR_TYPE_INDUSTRIAL) {
-							return "story.graffiti.corp_mining";
+							return "story.graffiti.corp_mining_text_01";
 						}
 					}
 
 					if (districtVO.affiliation == SectorConstants.SECTOR_AFFILIATION_HANSA) {
 						if (sectorType == SectorConstants.SECTOR_TYPE_COMMERCIAL) {
-							return "story.graffiti.gang_hansa";
+							return "story.graffiti.gang_hansa_text_01";
 						}
 					}
 
 					if (districtVO.affiliation == SectorConstants.SECTOR_AFFILIATION_DONBALISM) {
 						if (sectorType == SectorConstants.SECTOR_TYPE_RESIDENTIAL) {
-							return "story.graffiti.faction_donbalism";
+							return "story.graffiti.faction_donbalism_text_01";
 						}
 					}
 				}
@@ -501,19 +503,19 @@ define([
 			// pre-fall religions and politics
 			if (levelVO.level > 14 && sectorVO.wear < 6 && rand < 0.1) {
 				if (sectorVO.wealth < 5 && sectorType == SectorConstants.SECTOR_TYPE_PUBLIC) {
-					return WorldCreatorRandom.randomBool(s, 0.5) ? "story.graffiti.anti_government_01" : "story.graffiti.anti_government_02";
+					return WorldCreatorRandom.randomBool(s, 0.5) ? "story.graffiti.anti_government_text_01" : "story.graffiti.anti_government_text_02";
 				}
 				
 				if (sectorType == SectorConstants.SECTOR_TYPE_COMMERCIAL) {
-					return "story.graffiti.faction_ugurism";
+					return "story.graffiti.faction_ugurism_text_01";
 				}
 			}
 
 			// post-fall cults
 			if (sectorVO.activity < 8 && sectorVO.wear > 1) {
-				if (neighbours.length == 1 && rand < 0.5) return "story.graffiti.faction_machine_cult_warning_air";
-				if (sectorType == SectorConstants.SECTOR_TYPE_MAINTENANCE && rand < 0.1) return "story.graffiti.faction_machine_cult_territory";
-				if ((sectorVO.sunlit > 0 || sectorVO.wear > 8) && rand < 0.1) return "story.graffiti.faction_nature_cult_territory";
+				if (neighbours.length == 1 && (rand < 0.25 || sectorTags.indexOf("toxic") >= 0)) return "story.graffiti.faction_machine_cult_warning_air_text_01";
+				if (sectorType == SectorConstants.SECTOR_TYPE_MAINTENANCE && rand < 0.1) return "story.graffiti.faction_machine_cult_territory_text_01";
+				if ((sectorVO.sunlit > 0 || sectorVO.wear > 8) && rand < 0.1) return "story.graffiti.faction_nature_cult_territory_text_01";
 			}
 
 			return null;

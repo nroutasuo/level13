@@ -419,7 +419,7 @@ define([
 			if (!explorerVO) return null;
 			let storyID = GameGlobals.storyHelper.getExplorerQuestStory(explorerVO);
 			if (!storyID) return null;
-			return "story.stories." + storyID + "_quest_description";
+			return "ui.story." + storyID + "_quest_description";
 		},
 		
 		onCampEventStarted: function () {

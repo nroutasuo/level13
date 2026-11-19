@@ -3069,21 +3069,21 @@ define([
 			
 			let improvementName = this.getImprovementNameForAction(action);
 			let id = ImprovementConstants.getImprovementID(improvementName);
+
 			let majorLevelCurrent = ImprovementConstants.getMajorLevel(id, currentLevel);
 			let majorLevelNext = ImprovementConstants.getMajorLevel(id, currentLevel + 1);
-			var isNextLevelMajor = majorLevelNext > majorLevelCurrent;
+			let isNextLevelMajor = majorLevelNext > majorLevelCurrent;
+
+			let defaultKey = "game.actions." + action + "_description";
+			let defaultMajorKey = "game.actions." + action + "_major_description";
+			let fallbackKey = "game.actions.improve_in_generic_description";
+
+			let key = isNextLevelMajor ? 
+				TextConstants.getTextKeyWithFallback(defaultMajorKey, defaultKey, fallbackKey) :
+				TextConstants.getTextKeyWithFallback(defaultKey, fallbackKey);
 			
-			switch (action) {
-				case "improve_in_campfire":
-				case "improve_in_market":
-					return isNextLevelMajor ? "Increase rumour generation and rumours per visit" : "Increase rumour generation";
-				case "improve_in_shrine":
-					return isNextLevelMajor ? "Increase reputation bonus and meditation success chance" : "Increase reputation bonus";
-				case "improve_in_inn":
-					return isNextLevelMajor ? "Increase rumour generation and attract more visitors" : "Increase rumour generation";
-			}
-			
-			return "Improve " + improvementName;
+			let improvementDisplayName = this.getImprovementNameForAction(action);
+			return Text.t(key, improvementDisplayName);
 		},
 
 		getActionDisplayNameLong: function (action) {

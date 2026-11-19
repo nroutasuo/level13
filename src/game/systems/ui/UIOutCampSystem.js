@@ -248,7 +248,7 @@
 			let reqRepCur = CampConstants.getRequiredReputation(Math.floor(campComponent.population));
 			let reqRepNext = CampConstants.getRequiredReputation(Math.floor(campComponent.population) + 1);
 			let isReputationBlocking = reqRepNext < reputation;
-			GameGlobals.uiFunctions.setText(this.elements.populationReputationRequirementLabel, "ui.camp.population_reputation_status_field", { current: reqRepCur, next: reqRepNext });
+			GameGlobals.uiFunctions.setText(this.elements.populationReputationRequirementLabel, "ui.camp.population_reputation_status_label", { current: reqRepCur, next: reqRepNext });
 
 			// population header
 			GameGlobals.uiFunctions.slideToggleIf(this.elements.populationHeader, null, maxPopulation > 0 || campComponent.population > 0, 200, 200);
@@ -257,15 +257,15 @@
 			// unassigned workers
 			let freePopulation = campComponent.getFreePopulation();
 			GameGlobals.uiFunctions.toggle(this.elements.unassignedWorkersBubble, freePopulation > 0);
-			GameGlobals.uiFunctions.setText(this.elements.populationUnassignedLabel, "ui.camp.population_unassigned_workers_field", { value: freePopulation });
+			GameGlobals.uiFunctions.setText(this.elements.populationUnassignedLabel, "ui.camp.population_unassigned_workers_label", { value: freePopulation });
 			GameGlobals.uiFunctions.toggle(this.elements.populationDisabledLabel, disabledPopulation > 0);
-			GameGlobals.uiFunctions.setText(this.elements.populationDisabledLabel, "ui.camp.population_disabled_workers_field", { value: disabledPopulation });
+			GameGlobals.uiFunctions.setText(this.elements.populationDisabledLabel, "ui.camp.population_disabled_workers_label", { value: disabledPopulation });
 
 			// auto-assigned workers
 			let autoAssignedWorkers = campComponent.getAutoAssignedWorkers();
 			let autoAssignedWorkersNames = autoAssignedWorkers.map(workerType => CampConstants.getWorkerDisplayName(workerType));
 			let autoAssignedWorkersText = TextConstants.getListText(autoAssignedWorkersNames, 3);
-			GameGlobals.uiFunctions.setText(this.elements.populationAutoassignedLabel, "ui.camp.population_auto_assigned_workers_field", { value: autoAssignedWorkersText });
+			GameGlobals.uiFunctions.setText(this.elements.populationAutoassignedLabel, "ui.camp.population_auto_assigned_workers_label", { value: autoAssignedWorkersText });
 			GameGlobals.uiFunctions.toggle(this.elements.populationAutoAssignToggle, GameGlobals.gameState.unlockedFeatures.workerAutoAssignment);
 		},
 

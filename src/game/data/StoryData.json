@@ -43,7 +43,7 @@
                         }
                     },
                     "onStart": {
-                        "log": "story.stories.apocalypse_known_message",
+                        "log": "story.messages.apocalypse_known_message",
                         "dialogue": {
                             "owner": "explorer",
                             "storyTag": "apocalypse_quest_start"
@@ -60,7 +60,7 @@
                         }
                     },
                     "onStart": {
-                        "log": "story.stories.apocalypse_solution_known_message"
+                        "log": "story.messages.apocalypse_solution_known_message"
                     },
                     "startFromAny": true,
                     "startTrigger": "story_flag_changed"
@@ -75,7 +75,7 @@
                         }
                     },
                     "onStart": {
-                        "log": "story.stories.apocalypse_tech_ready_message",
+                        "log": "story.messages.apocalypse_tech_ready_message",
                         "storyFlags": {
                             "APOCALYPSE_TECH_READY": true
                         }
@@ -97,13 +97,13 @@
                     "completeTrigger": "action_any",
                     "id": "before_vision",
                     "onStart": {
-                        "log": "story.stories.escape_start_message"
+                        "log": "story.messages.escape_start_message"
                     }
                 },
                 {
                     "id": "got_up",
                     "onStart": {
-                        "log": "story.stories.escape_get_up_message"
+                        "log": "story.messages.escape_get_up_message"
                     }
                 },
                 {
@@ -113,7 +113,7 @@
                         "vision": [ 30, -1 ]
                     },
                     "onStart": {
-                        "popup": "story.stories.escape_determination_start_message",
+                        "popup": "story.messages.escape_determination_start_message",
                         "storyFlags": {
                             "ESCAPE_SEARCHING_FOR_EXIT": true
                         }
@@ -123,7 +123,7 @@
                     "completeTrigger": "action_leave_camp",
                     "id": "in_camp",
                     "onStart": {
-                        "log": "story.stories.escape_camp_start_message"
+                        "log": "story.messages.escape_camp_start_message"
                     },
                     "startFromAny": true,
                     "startTrigger": "action_enter_camp"
@@ -131,13 +131,13 @@
                 {
                     "id": "first_exploration",
                     "onStart": {
-                        "log": "story.stories.escape_exploring_start_message"
+                        "log": "story.messages.escape_exploring_start_message"
                     }
                 },
                 {
                     "id": "healed",
                     "onStart": {
-                        "popup": "story.stories.escape_healed_start_message"
+                        "popup": "story.messages.escape_healed_start_message"
                     },
                     "startConditions": {
                         "perkEffects": {
@@ -152,15 +152,15 @@
                 {
                     "id": "passage_search",
                     "onStart": {
-                        "log": "story.stories.escape_passage_search_start_message"
+                        "log": "story.messages.escape_passage_search_start_message"
                     },
                     "startTrigger": "action_leave_camp"
                 },
                 {
                     "id": "passage_found",
                     "onStart": {
-                        "log": "story.stories.escape_passage_found_message_2",
-                        "popup": "story.stories.escape_passage_found_message"
+                        "log": "story.messages.escape_passage_found_message_outro",
+                        "popup": "story.messages.escape_passage_found_message_main"
                     },
                     "startConditions": {
                         "sector": {
@@ -173,7 +173,7 @@
                 {
                     "id": "passage_repaired",
                     "onStart": {
-                        "log": "story.stories.escape_passage_repaired_message"
+                        "log": "story.messages.escape_passage_repaired_message"
                     },
                     "startConditions": {
                         "action": "build_out_passage_down_stairs"
@@ -186,7 +186,7 @@
                     "onStart": {
                         "log": {
                             "delay": 800,
-                            "textKey": "story.stories.escape_passage_used_message",
+                            "textKey": "story.messages.escape_passage_used_message",
                             "visibility": "MGS_VISIBILITY_LEVEL"
                         }
                     },
@@ -236,7 +236,7 @@
                         "deity": true
                     },
                     "onStart": {
-                        "log": "story.stories.escape_going_up_message"
+                        "log": "story.messages.escape_going_up_message"
                     },
                     "startTrigger": "change_position"
                 },
@@ -264,7 +264,7 @@
                     "completeTrigger": "action_any",
                     "id": "on_surface",
                     "onComplete": {
-                        "log": "story.stories.escape_launch_message"
+                        "log": "story.messages.escape_launch_message"
                     },
                     "onStart": {
                         "storyFlags": {
@@ -357,7 +357,7 @@
                 {
                     "id": "seen_preparations",
                     "onStart": {
-                        "log": "story.stories.fall_found_preparations_message",
+                        "log": "story.messages.fall_found_preparations_message",
                         "storyFlags": {
                             "FALL_SEEN_STOREHOUSE": true
                         }
@@ -371,7 +371,7 @@
                 {
                     "id": "FALL_SEEN_SPACEFACTORY",
                     "onStart": {
-                        "log": "story.stories.fall_found_spaceFactory_message",
+                        "log": "story.messages.fall_found_spaceFactory_message",
                         "storyFlags": {
                             "FALL_SEEN_SPACEFACTORY": true
                         }
@@ -436,7 +436,7 @@
                             "owner": "explorer",
                             "storyTag": "find_greenhouse"
                         },
-                        "log": "story.stories.greenhouse_disease_started_message",
+                        "log": "story.messages.greenhouse_disease_started_message",
                         "storyFlags": {
                             "GREENHOUSE_DISEASE_SEEN": true,
                             "GREENHOUSE_PENDING_DISEASE": false
@@ -621,7 +621,7 @@
                 {
                     "id": "prospector_gone",
                     "onStart": {
-                        "log": "story.stories.rescue_explorer_left_message"
+                        "log": "story.messages.rescue_explorer_left_message"
                     }
                 },
                 {
@@ -641,7 +641,7 @@
                     "completeTrigger": "locale_scouted",
                     "id": "search",
                     "onComplete": {
-                        "log": "story.stories.rescue_completed_message",
+                        "log": "story.messages.rescue_completed_message",
                         "storyFlags": {
                             "RESCUE_EXPLORER_LEFT": false
                         }
@@ -769,7 +769,7 @@
                         "characterEncounter": {
                             "id": "trafficker_intro",
                             "characterType": "trafficker",
-                            "dialogueID": "character_trafficker_unique_story_intro",
+                            "dialogueID": "character_trafficker_story_meet_intro",
                             "levels": [ 13, 12, 11, 10 ]
                         }
                     },
@@ -790,7 +790,7 @@
                         "characterEncounter": {
                             "id": "trafficker_outro",
                             "characterType": "trafficker",
-                            "dialogueID": "character_trafficker_unique_story_betrayal",
+                            "dialogueID": "character_trafficker_story_meet_betrayal",
                             "levels": [ 9 ]
                         }
                     },
@@ -812,7 +812,7 @@
                 {
                     "id": "camp_open",
                     "onStart": {
-                        "log": "story.stories.tribe_not_alone_message",
+                        "log": "story.messages.tribe_not_alone_message",
                         "unlockFeature": "housing"
                     },
                     "startConditions": {
@@ -838,7 +838,7 @@
                     "id": "first_worker",
                     "onStart": {
                         "log": {
-                            "textKey": "story.stories.tribe_first_worker_message",
+                            "textKey": "story.messages.tribe_first_worker_message",
                             "visibility": "MSG_VISIBILITY_CAMP"
                         }
                     },
@@ -854,7 +854,7 @@
                 {
                     "id": "camp_growing",
                     "onStart": {
-                        "log": "story.stories.tribe_growing_message"
+                        "log": "story.messages.tribe_growing_message"
                     },
                     "startConditions": {
                         "action": "unlock_milestone"
@@ -867,7 +867,7 @@
                         "numCamps": 2
                     },
                     "onStart": {
-                        "popup": "story.stories.tribe_two_camps_start_message"
+                        "popup": "story.messages.tribe_two_camps_start_message"
                     },
                     "startFromAny": true,
                     "startTrigger": "action_build"
@@ -883,7 +883,7 @@
                 {
                     "id": "crisis",
                     "onStart": {
-                        "log": "story.stories.tribe_crisis_message"
+                        "log": "story.messages.tribe_crisis_message"
                     },
                     "startConditions": {
                         "storyFlags": {
@@ -914,7 +914,7 @@
                     "completeTrigger": "immediate",
                     "id": "accepted_staying",
                     "onStart": {
-                        "log": "story.stories.tribe_accepted_staying_message"
+                        "log": "story.messages.tribe_accepted_staying_message"
                     },
                     "startConditions": {
                         "inCamp": false,

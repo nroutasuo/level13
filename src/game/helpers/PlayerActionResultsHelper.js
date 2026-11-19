@@ -1161,15 +1161,15 @@ define([
 					div += UIConstants.getExplorerDivSimple(explorerVO, false, false, true);
 					div += "<br/>";
 					if (isAnimal) {
-						div += Text.t("ui.action.reward_found_animal", { explorerName: "<span class='hl-functionality'>" + Text.addArticle(explorerVO.name) + "</span>" }) + " ";
+						div += Text.t("ui.action.result_found_animal_message", { explorerName: "<span class='hl-functionality'>" + Text.addArticle(explorerVO.name) + "</span>" }) + " ";
 					} else {
-						div += Text.t("ui.action.reward_met_explorer", { explorerType: "<span class='hl-functionality'>" + Text.addArticle(explorerTypeName) + "</span>", explorerName: explorerVO.name }) + " ";
+						div += Text.t("ui.action.result_met_explorer_message", { explorerType: "<span class='hl-functionality'>" + Text.addArticle(explorerTypeName) + "</span>", explorerName: explorerVO.name }) + " ";
 					}
 					
 					if (willJoin) {
-						div += Text.t("ui.action.reward_explorer_joined", { pronoun: Text.capitalize(pronoun) });
+						div += Text.t("ui.action.result_explorer_joined_message", { pronoun: Text.capitalize(pronoun) });
 					} else if (explorerCamp) {
-						div += Text.t("ui.action.reward_explorer_meeting", { pronoun: Text.capitalize(pronoun), campName: explorerCamp.camp.getName(), level: explorerCamp.position.level });
+						div += Text.t("ui.action.result_explorer_meeting_message", { pronoun: Text.capitalize(pronoun), campName: explorerCamp.camp.getName(), level: explorerCamp.position.level });
 					}
 					div += "</div>";
 				}
@@ -1178,19 +1178,19 @@ define([
 			let gainedhtml = "";
 			gainedhtml += "<ul class='resultlist resultlist-positive'>";
 			if (resultVO.gainedEvidence) {
-				gainedhtml += "<li>" + Text.t("ui.action.reward_gained_evidence", { value: resultVO.gainedEvidence }) + "</li>";
+				gainedhtml += "<li>" + Text.t("ui.action.result_gained_evidence_message", { value: resultVO.gainedEvidence }) + "</li>";
 			}
 			if (resultVO.gainedRumours) {
-				gainedhtml += "<li>" + Text.t("ui.action.reward_gained_rumours", { value: resultVO.gainedRumours }) + "</li>";
+				gainedhtml += "<li>" + Text.t("ui.action.result_gained_rumours_message", { value: resultVO.gainedRumours }) + "</li>";
 			}
 			if (resultVO.gainedHope) {
-				gainedhtml += "<li>" + Text.t("ui.action.reward_gained_hope", { value: resultVO.gainedHope }) + "</li>";
+				gainedhtml += "<li>" + Text.t("ui.action.result_gained_hope_message", { value: resultVO.gainedHope }) + "</li>";
 			}
 			if (resultVO.gainedInsight) {
-				gainedhtml += "<li>" + Text.t("ui.action.reward_gained_insight", { value: resultVO.gainedInsight }) + "</li>";
+				gainedhtml += "<li>" + Text.t("ui.action.result_gained_insight_message", { value: resultVO.gainedInsight }) + "</li>";
 			}
 			if (resultVO.gainedPopulation) {
-				gainedhtml += "<li>" + Text.t("ui.action.reward_gained_population", { value: resultVO.gainedPopulation }) + "</li>";
+				gainedhtml += "<li>" + Text.t("ui.action.result_gained_population_message", { value: resultVO.gainedPopulation }) + "</li>";
 			}
 			if (resultVO.gainedBlueprintPiece) {
 				gainedhtml += UIConstants.getBlueprintPieceLI(resultVO.gainedBlueprintPiece);
@@ -1198,11 +1198,11 @@ define([
 			if (resultVO.gainedItemUpgrades) {
 				for (let i = 0; i < resultVO.gainedItemUpgrades.length; i++) {
 					let itemID = resultVO.gainedItemUpgrades[i];
-					gainedhtml += "<li>" + Text.t("ui.action.reward_upgraded_item", { itemName: ItemConstants.getItemDisplayNameFromID(itemID) }) + "</li>";
+					gainedhtml += "<li>" + Text.t("ui.action.result_upgraded_item_message", { itemName: ItemConstants.getItemDisplayNameFromID(itemID) }) + "</li>";
 				}
 			}
 			if (resultVO.gainedCurrency) {
-				gainedhtml += "<li>" + Text.t("ui.action.reward_gained_currency", { value: resultVO.gainedCurrency }) + "</li>";
+				gainedhtml += "<li>" + Text.t("ui.action.result_gained_currency_message", { value: resultVO.gainedCurrency }) + "</li>";
 			}
 
 			gainedhtml += "</ul>";
@@ -1221,7 +1221,7 @@ define([
 				resultVO.lostPerks.length > 0;
 
 			if (hasLostInventoryStuff) {
-				var lostMsg = resultVO.lostItems.length > 1 ? Text.t("ui.action.reward_lost_items_multiple") : resultVO.lostItems.length > 0 ? Text.t("ui.action.reward_lost_items_single") : ""
+				var lostMsg = resultVO.lostItems.length > 1 ? Text.t("ui.action.result_lost_items_multiple_message") : resultVO.lostItems.length > 0 ? Text.t("ui.action.result_lost_items_single_message") : ""
 				var losthtml = "<div id='resultlist-loststuff' class='infobox'>";
 				var losthtml = "<div class='warning'>" + lostMsg + "</span>";
 				losthtml += "<div id='resultlist-loststuff-lost' class='infobox inventorybox inventorybox-negative'>";
@@ -1233,9 +1233,9 @@ define([
 			
 			if (resultVO.brokenItems.length > 0) {
 				if (resultVO.brokenItems.length == 1) {
-					div += "<p class='warning'>" + Text.t("ui.action.reward_broke_item", { itemName: ItemConstants.getItemDisplayName(resultVO.brokenItems[0]) }) + "</p>";
+					div += "<p class='warning'>" + Text.t("ui.action.result_broke_item_message", { itemName: ItemConstants.getItemDisplayName(resultVO.brokenItems[0]) }) + "</p>";
 				} else {
-					div += "<p class='warning'>" + Text.t("ui.action.reward_broke_items") + "</p>";
+					div += "<p class='warning'>" + Text.t("ui.action.result_broke_items_message") + "</p>";
 				}
 			}
 
@@ -1275,7 +1275,7 @@ define([
 			hasGainedStuff = hasGainedStuff || resultVO.gainedResources.getTotal() > 0 || resultVO.gainedItems.length > 0 || resultVO.gainedExplorers.length > 0;
 			
 			if (!hasGainedStuff && !hasLostSomething && !showInventoryManagement) {
-				if (isFight) div += "<p class='p-meta'>" + Text.t("ui.action.reward_nothing_left_behind") + "</p>"
+				if (isFight) div += "<p class='p-meta'>" + Text.t("ui.action.result_nothing_left_behind_message") + "</p>"
 				else if (resultVO.action === "despair") div += "";
 				else if (resultVO.action === "clear_workshop") div += "";
 				else if (resultVO.action === "clear_waste_r") div += "";
@@ -1286,7 +1286,7 @@ define([
 			
 			if (resultVO.lostExplorers && resultVO.lostExplorers.length > 0) {
 				for (let i = 0; i < resultVO.lostExplorers.length; i++) {
-					div += "<p class='warning'>" + Text.t("ui.action.reward_explorer_left", { explorerName: "<span class='hl-functionality'>" + resultVO.lostExplorers[i].name + "</span>" }) + "</p>";
+					div += "<p class='warning'>" + Text.t("ui.action.result_explorer_left_message", { explorerName: "<span class='hl-functionality'>" + resultVO.lostExplorers[i].name + "</span>" }) + "</p>";
 				}
 			}
 
@@ -1294,7 +1294,7 @@ define([
 				for (let i = 0; i < resultVO.gainedExplorerInjuries.length; i++) {
 					let explorerID = resultVO.gainedExplorerInjuries[i];
 					let explorerVO = GameGlobals.playerHelper.getExplorerByID(explorerID);
-					div += "<p class='warning'>" + Text.t("ui.action.reward_explorer_injured", { explorerName: explorerVO.name }) + "</p>";
+					div += "<p class='warning'>" + Text.t("ui.action.result_explorer_injured_message", { explorerName: explorerVO.name }) + "</p>";
 				}
 			}
 
@@ -1303,7 +1303,7 @@ define([
 					let explorerID = resultVO.lostExplorerInjuries[i];
 					let explorerVO = GameGlobals.playerHelper.getExplorerByID(explorerID);
 					if (explorerVO) {
-						div += "<p>" + Text.t("ui.action.reward_explorer_healed", { explorerName: explorerVO.name }) + "</p>";
+						div += "<p>" + Text.t("ui.action.result_explorer_healed_message", { explorerName: explorerVO.name }) + "</p>";
 					}
 				}
 			}
@@ -1331,17 +1331,17 @@ define([
 			if (resultVO.lostPerks.length > 0) {
 				let lostNegativePerks = resultVO.lostPerks.filter(p => p && PerkConstants.isNegative(p));
 				if (lostNegativePerks.length > 0) {
-					div += "<p>" + Text.t("ui.action.reward_lost_perks_negative", { perks: TextConstants.getListText(lostNegativePerks.map(perkVO => perkVO.name)) }) + "</p>";
+					div += "<p>" + Text.t("ui.action.result_lost_perks_negative_message", { perks: TextConstants.getListText(lostNegativePerks.map(perkVO => perkVO.name)) }) + "</p>";
 				}
 
 				let lostPositivePerks = resultVO.lostPerks.filter(p => p && !PerkConstants.isNegative(p));
 				if (lostPositivePerks.length > 0) {
-					div += "<p class='warning'>" + Text.t("ui.action.reward_lost_perks_positive", { perks: TextConstants.getListText(lostPositivePerks.map(perkVO => perkVO.name)) }) + "</p>";
+					div += "<p class='warning'>" + Text.t("ui.action.result_lost_perks_positive_message", { perks: TextConstants.getListText(lostPositivePerks.map(perkVO => perkVO.name)) }) + "</p>";
 				}
 			}
 
 			if (resultVO.lostCurrency > 0) {
-				div += "<p class='warning'>" + Text.t("ui.action.reward_lost_currency", { value: resultVO.lostCurrency }) + "</p>";
+				div += "<p class='warning'>" + Text.t("ui.action.result_lost_currency_message", { value: resultVO.lostCurrency }) + "</p>";
 			}
 
 			div += "</div>";
@@ -1392,11 +1392,11 @@ define([
 				let totalItems = resultVO.gainedItemsFromExplorers.length;
 				if (totalResources > 0 && totalItems == 0) {
 					if (resultVO.gainedResourcesFromExplorers.isOnlySupplies()) {
-						displayFinds = Text.t("ui.action.explorer_bonus_finds_supplies");
+						displayFinds = Text.t("ui.action.result_explorer_bonus_supplies_message");
 					} else if (resultVO.gainedResourcesFromExplorers.isOneResource()) {
-						displayFinds = Text.t("ui.action.explorer_bonus_finds_resource", { resourceName: resultVO.gainedResourcesFromExplorers.getNames()[0] });
+						displayFinds = Text.t("ui.action.result_explorer_bonus_resource_message", { resourceName: resultVO.gainedResourcesFromExplorers.getNames()[0] });
 					} else {
-						displayFinds = Text.t("ui.action.explorer_bonus_finds_resources");
+						displayFinds = Text.t("ui.action.result_explorer_bonus_resources_message");
 					}
 				} else if (totalItems == 1 && totalResources == 0) {
 					let itemName = ItemConstants.getItemDisplayName(resultVO.gainedItemsFromExplorers[0]);
@@ -1411,12 +1411,12 @@ define([
 						if (uniqueTypes.indexOf(item.type) < 0) uniqueTypes.push(item.type);
 					}
 					if (uniqueNames.length == 1) {
-						displayFinds = Text.t("ui.action.explorer_bonus_finds_items_count", { count: totalItems, itemName: Text.pluralify(uniqueNames[0]) });
+						displayFinds = Text.t("ui.action.result_explorer_bonus_items_count_message", { count: totalItems, itemName: Text.pluralify(uniqueNames[0]) });
 					} else {
-						displayFinds = Text.t("ui.action.explorer_bonus_finds_items");
+						displayFinds = Text.t("ui.action.result_explorer_bonus_items_message");
 					}
 				} else {
-					displayFinds = Text.t("ui.action.explorer_bonus_finds_mixed");
+					displayFinds = Text.t("ui.action.result_explorer_bonus_mixed_message");
 				}
 				
 				div += "<div>";
@@ -1428,7 +1428,7 @@ define([
 				let explorer = explorersComponent.getExplorerInPartyByType(ExplorerConstants.explorerType.SCAVENGER);
 
 				let displayName = explorer ? "<span class='hl-functionality'>" + explorer.name + "</span>" : Text.t("ui.exploration.explorer_bonus_default_name");
-				let displayFinds = Text.t("ui.exploration.explorer_bonus_finds_blueprint");
+				let displayFinds = Text.t("ui.exploration.result_explorer_bonus_blueprint_message");
 
 				if (resultVO.gainedBlueprintPiece && Math.random() < 0.75) {
 					div += "<div>";
@@ -1537,7 +1537,7 @@ define([
 				for (let i = 0; i < resultVO.gainedExplorerInjuries.length; i++) {
 					let explorerID = resultVO.gainedExplorerInjuries[i];
 					let explorerVO = GameGlobals.playerHelper.getExplorerByID(explorerID);
-					messages.push({ id: LogConstants.getUniqueID(), text: { textKey: "ui.action.reward_explorer_injured", textParams: { explorerName: explorerVO.name } }, addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: { textKey: "ui.action.result_explorer_injured_message", textParams: { explorerName: explorerVO.name } }, addToPopup: true, addToLog: true });
 				}
 			}
 
@@ -1545,7 +1545,7 @@ define([
 				for (let i = 0; i < resultVO.lostExplorerInjuries.length; i++) {
 					let explorerID = resultVO.lostExplorerInjuries[i];
 					let explorerVO = GameGlobals.playerHelper.getExplorerByID(explorerID);
-					messages.push({ id: LogConstants.getUniqueID(), text: { textKey: "ui.action.reward_explorer_healed", textParams: { explorerName: explorerVO.name } }, addToPopup: true, addToLog: true });
+					messages.push({ id: LogConstants.getUniqueID(), text: { textKey: "ui.action.result_explorer_healed_message", textParams: { explorerName: explorerVO.name } }, addToPopup: true, addToLog: true });
 				}
 			}
 

@@ -657,7 +657,7 @@ define([
 					if (isLocaleScouted && localeVO.type == localeTypes.tradingpartner) {
 						let campOrdinal = GameGlobals.worldState.getCampOrdinal(position.level);
 						let partner = TradeConstants.getTradePartner(campOrdinal);
-						if (partner) result.push(Text.t("ui.map.sector_detail_poi_trading_partner", partner.name));
+						if (partner) result.push(Text.t("ui.map.sector_detail_poi_trading_partner_label", partner.name));
 					} else if (LocaleConstants.canBeScoutedAgain(localeVO.type)) {
 						result.push(TextConstants.getLocaleName(localeVO, sectorFeatures));
 					}

@@ -842,23 +842,23 @@ define(['ash',
 				} else if (locale.type == localeTypes.greenhouse) {
 					recordFoundObject(PRIORITY_BOTH, null, localeName);
 				} else {
-					recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_locale_addedum", localeName);
+					recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_locale_addendum", localeName);
 				}
 			}
 			
 			if (featuresComponent.waymarks.length > 0) {
 				for (let i = 0; i < featuresComponent.waymarks.length; i++) {
-					recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_waymark_addedum");
+					recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_waymark_addendum");
 				}
 			}
 
 			if (featuresComponent.heapResource) {
 				let heapDisplayName = TextConstants.getHeapDisplayName(featuresComponent.heapResource, featuresComponent);
-				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_heap_addedum", heapDisplayName);
+				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_heap_addendum", heapDisplayName);
 			}
 
 			if (sectorStatus.currentCharacters.length > 0) {
-				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_npc_addedum");
+				recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_npc_addendum");
 			}
 			
 			let successCallback = function () {
@@ -1007,7 +1007,7 @@ define(['ash',
 
 			let localeName = TextConstants.getLocaleName(localeVO, sectorFeaturesComponent);
 
-			let introDialogueID = isFirst ? "investigate_locale_intro_generic_first_01" : "investigate_locale_intro_generic_01";
+			let introDialogueID = isFirst ? "locale_investigate_intro_generic_first_01" : "locale_investigate_intro_generic_01";
 
 			let rewardTextKey = isCompletion ? 
 				"ui.exploration.action_rewards_message_investigate_locale_complete_generic_01" : 
@@ -1081,7 +1081,7 @@ define(['ash',
 					{ type: "dialogue", dialogueID: "locale_story_grove" },
 					{ type: "custom", f: groveSuccessCallback },
 					{ type: "custom", f: successCallback },
-					{ type: "log", textKey: "story.stories.greenhouse_grove_scouted_message" }
+					{ type: "log", textKey: "story.messages.greenhouse_grove_scouted_message" }
 				];
 			}
 
@@ -1090,7 +1090,7 @@ define(['ash',
 					return[
 						{ type: "dialogue", dialogueID: "locale_story_greenhouse" },
 						{ type: "custom", f: successCallback },
-						{ type: "log", textKey: "story.stories.greenhouse_greenhouse_found_message" }
+						{ type: "log", textKey: "story.messages.greenhouse_greenhouse_found_message" }
 					];
 				} else {
 					return [

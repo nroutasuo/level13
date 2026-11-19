@@ -68,7 +68,7 @@ define([
 			this.updateBubble();
 			GameGlobals.uiFunctions.toggle("#world-blueprints", $("#blueprints-list tr").length > 0);
 			GameGlobals.uiFunctions.toggle("#world-upgrades-count", this.lastUpdateUpgradeCount > 0);
-			$("#world-upgrades-count").text(Text.t("ui.upgrades.reseached_upgrades_field", { num: this.lastUpdateUpgradeCount }));
+			$("#world-upgrades-count").text(Text.t("ui.upgrades.reseached_upgrades_label", { num: this.lastUpdateUpgradeCount }));
 		},
 
 		updateBubble: function () {

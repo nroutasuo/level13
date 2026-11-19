@@ -642,7 +642,7 @@ define([
 			let description = "";
 
 			if (isScouted && GameGlobals.gameState.unlockedFeatures.scavenge) {
-				description += Text.t("ui.exploration.sector_status_scavenged_percent_field", UIConstants.roundValue(Math.floor(statusComponent.getScavengedPercent())));
+				description += Text.t("ui.exploration.sector_status_scavenged_percent_label", UIConstants.roundValue(Math.floor(statusComponent.getScavengedPercent())));
 				description += "<br />";
 			}
 			
@@ -662,7 +662,7 @@ define([
 			} else {
 				resourcesFoundValueText = Text.t("ui.common.value_unknown");
 			}
-			description += Text.t("ui.exploration.sector_status_resources_found_field", resourcesFoundValueText);
+			description += Text.t("ui.exploration.sector_status_resources_found_label", resourcesFoundValueText);
 			description += "<br />";
 			
 			if (featuresComponent.itemsScavengeable.length > 0) {
@@ -670,7 +670,7 @@ define([
 				let knownItems = GameGlobals.sectorHelper.getLocationKnownItems();
 				let showIngredients = GameGlobals.sectorHelper.hasSectorVisibleIngredients();
 				if (showIngredients) {
-					description += Text.t("ui.exploration.sector_status_items_found_field", TextConstants.getScaItemString(discoveredItems, knownItems, featuresComponent.itemsScavengeable));
+					description += Text.t("ui.exploration.sector_status_items_found_label", TextConstants.getScaItemString(discoveredItems, knownItems, featuresComponent.itemsScavengeable));
 					description += "<br />";
 				}
 			}
@@ -1095,11 +1095,11 @@ define([
 			GameGlobals.uiFunctions.toggle($("#out-distance-indicator"), showDistanceIndicator);
 			if (showDistanceIndicator) {
 				if (hasCampOnLevel) {
-					$("#out-distance-indicator").text(Text.t("ui.exploration.current_distance_to_camp_field", pathToCampLen));
+					$("#out-distance-indicator").text(Text.t("ui.exploration.current_distance_to_camp_label", pathToCampLen));
 				} else {
 					let pathToPassage = GameGlobals.playerHelper.getPathToPassage();
 					let pathToPassageLen = pathToPassage ? pathToPassage.length : "?";
-					$("#out-distance-indicator").text(Text.t("ui.exploration.current_distance_to_passage_field", pathToPassageLen));
+					$("#out-distance-indicator").text(Text.t("ui.exploration.current_distance_to_passage_label", pathToPassageLen));
 				}
 			}
 		},

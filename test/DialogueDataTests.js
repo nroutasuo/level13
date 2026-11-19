@@ -68,7 +68,7 @@ define([
 
 		QUnit.test("every dialogue is referenced by a source", function (assert) {
 			let referencedDialogueIDs = {};
-			let codeReferencedDialoguePrefixes = [ "locale_", "item_", "investigate_locale_intro_" ];
+			let codeReferencedDialoguePrefixes = [ "locale_", "item_" ];
 
 			for (let sourceID in DialogueConstants.dialogueSources) {
 				let source = DialogueConstants.dialogueSources[sourceID];
@@ -102,6 +102,28 @@ define([
 				for (let i = 0; i < textKeys.length; i++) {
 					let entry = textKeys[i];
 					assert.ok(defaultTexts[entry.key] !== undefined, entry.description + " references existing text key " + entry.key);
+				}
+			}
+		});
+
+		QUnit.test("every text key referenced by dialogue data has interaction context in name", function (assert) {
+			let contexts = [ "interact", "meet", "event", "response", "fortune" ];
+			let exemptKeys = [ "ui.party.explorer_injured_in_party_hint" ];
+
+			for (let dialogueID in DialogueConstants.dialogues) {
+				let textKeys = getDialogueTextKeys(dialogueID, DialogueConstants.dialogues[dialogueID]);
+
+				for (let i = 0; i < textKeys.length; i++) {
+					let entry = textKeys[i];
+					if (exemptKeys.indexOf(entry.key) >= 0) continue;
+					let isValid = false;
+					for (let j = 0; j < contexts.length; j++) {
+						if (entry.key.indexOf("_" + contexts[j] + "_") >= 0) {
+							isValid = true;
+							break;
+						}
+					}
+					assert.ok(isValid, "key name missing interaction context: " + entry.key);
 				}
 			}
 		});

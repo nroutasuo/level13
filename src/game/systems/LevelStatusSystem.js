@@ -242,7 +242,7 @@ define([
 			let levelStats = GameGlobals.levelHelper.getLevelStats(level);
 			if (levelStats.percentClearedSectors < 1) return;
 
-			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.level_fully_explored_message");
+			GameGlobals.playerHelper.addLogMessage(LogConstants.getUniqueID(), "ui.log.level_fully_explored_message", { delay: 3000 });
 		},
 		
 		onPlayerLocationChanged: function () {
