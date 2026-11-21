@@ -51,6 +51,7 @@ define([
 				.then(worldVO => {
 					this.worldVO = worldVO;
 					GameGlobals.worldState.worldSeed = worldVO.seed;
+					GameGlobals.worldState.revealedLevels = levels;
 				})
 				.then(() => this.generateLevels(levels, worldTemplateVO))
 				.then(() => this.saveWorld(worldTemplateVO))
