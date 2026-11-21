@@ -3971,7 +3971,7 @@
 			"conditions": {
 				"camp": {
 					"feature": {
-						"signatureDisaster": true
+						"disaster": true
 					}
 				},
 				"inCamp": true

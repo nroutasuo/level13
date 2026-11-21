@@ -152,7 +152,7 @@ define(['ash',
                 }
 
                 if (dialogueVO.conditions.camp?.availableLuxuryResources) {
-                    for (let key in dialogueVO.conditions.availableLuxuryResources) {
+                    for (let key in dialogueVO.conditions.camp.availableLuxuryResources) {
                         result.luxuryResource = TribeConstants.getLuxuryDisplayName(key);
                         break;
                     }
@@ -184,7 +184,7 @@ define(['ash',
                     result.hazard = TextConstants.getHazrdDisplayNameNoun(GameGlobals.levelHelper.getDistrictHazard());
                 }
 
-                if (dialogueVO.conditions.camp?.feature?.signatureDisaster) {
+                if (dialogueVO.conditions.camp?.feature?.disaster) {
                     let playerPosition = GameGlobals.playerHelper.getPosition();
                     let campOrdinal = GameGlobals.worldState.getCampOrdinal(playerPosition.level);
                     let features = GameGlobals.campHelper.getCampUniqueFeaturesSummary(campOrdinal);
