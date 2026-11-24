@@ -8,7 +8,8 @@ define([
 	'worldcreator/WorldValidator',
 	'worldcreator/WorldTemplateVO',
 	'game/helpers/ItemsHelper',
-], function (TestUtils, WorldCreator, UpgradeConstants, WorldConstants, WorldCreatorDebug, WorldCreatorRandom, WorldValidator, WorldTemplateVO, ItemsHelper) {
+	'game/GameGlobals',
+], function (TestUtils, WorldCreator, UpgradeConstants, WorldConstants, WorldCreatorDebug, WorldCreatorRandom, WorldValidator, WorldTemplateVO, ItemsHelper, GameGlobals) {
 
 	let worldSeeds = [ 24, 7534, WorldCreatorRandom.getNewSeed(), WorldCreatorRandom.getNewSeed() ];
 
@@ -23,6 +24,7 @@ define([
 	QUnit.module("world/determinism", function (hooks) {
 
 		let mockItemsHelper = TestUtils.getMockItemsHelper();
+		let itemsHelper = new ItemsHelper();
 
 		let assertWorldVOsEqual = function (assert, worldVO1, worldVO2) {
 			// breaks down world comparison into smaller pieces just to make diffs easier to look
@@ -55,6 +57,7 @@ define([
 			// compare worlds
 			worldVO1.levels = [];
 			worldVO2.levels = [];
+
 			assert.propEqual(worldVO1, worldVO2, "world");
 		}
 
@@ -77,6 +80,7 @@ define([
 		QUnit.test.each("two empty worlds from same seed are equal", worldSeeds, async function (assert, seed) {
 			let worldVO1 = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
 			let worldVO2 = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
+
 			assert.propEqual(worldVO1, worldVO2);
 		});
 
@@ -84,7 +88,12 @@ define([
 			let worldVO1 = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
 			let worldVO1Template = new WorldTemplateVO(worldVO1);
 			let worldVO2 = await WorldCreator.createWorld(seed, worldVO1Template, defaultProgressionConfig);
-			assert.propEqual(worldVO1, worldVO2);
+
+			TestUtils.propEqualDecomposed(assert, worldVO1, worldVO2, [ "features" ]);
+
+			//let diff = ObjectUtils.diff(worldVO1, worldVO2);
+			//log.i("diff:")
+			//log.i(diff);
 		});
 
 		QUnit.test.each("two worlds with levels are equal", worldSeeds, async function (assert, seed) {
@@ -113,6 +122,20 @@ define([
 			await WorldCreator.generateLevels(seed, worldVO2, null, levels2, mockItemsHelper, defaultProgressionConfig);
 
 			assertWorldVOsEqual(assert, worldVO1, worldVO2);
+		});
+
+		QUnit.test.each("world generation does not require GameState", worldSeeds, async function (assert, seed) {
+			let originalGameState = GameGlobals.gameState;
+
+			try {
+				GameGlobals.gameState = null;
+				let worldVO = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
+				let levels = getAllLevels(worldVO);
+				await WorldCreator.generateLevels(seed, worldVO, null, levels, itemsHelper, defaultProgressionConfig);
+				assert.ok(levels.every(level => worldVO.levels[level].version === WorldConstants.version), "all levels generated without GameState");
+			} finally {
+				GameGlobals.gameState = originalGameState;
+			}
 		});
 
 		QUnit.test.each("two worlds equal when levels generated in different order", worldSeeds, async function (assert, seed) {
@@ -180,6 +203,9 @@ define([
 				let validationResult = WorldValidator.validateLevel(worldVO, null, worldVO.levels[level]);
 				assert.true(validationResult.isValid, "level " + level + ": " + WorldValidator.getSummary(validationResult));
 			}
+			
+			let validationResult2 = WorldValidator.validateLevelsAll(worldVO, null, levels);
+			assert.true(validationResult2.isValid, "combined: " + WorldValidator.getSummary(validationResult2));
 		});
 		
 		QUnit.test.each("world template vo is valid", worldSeeds, async function (assert, seed) {
