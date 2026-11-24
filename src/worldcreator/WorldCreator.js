@@ -57,7 +57,8 @@ define([
 
 		generateLevels: function (seed, worldVO, worldTemplateVO, levels, itemsHelper, progressionConfig) {
 			return new Promise(function(resolve, reject) {
-				worldTemplateVO = worldTemplateVO || { levels: [] };
+				let emptyWorldTemplateVO = { levels: [] };
+				worldTemplateVO = worldTemplateVO || emptyWorldTemplateVO;
 				
 				let enemyCreator = new EnemyCreator(progressionConfig);
 				enemyCreator.createEnemies();

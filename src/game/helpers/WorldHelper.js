@@ -284,13 +284,17 @@ define([
 			}
 
 			// - sectors
-			for (let s = 0; s < levelVO.sectors.length; s++) {
-				let sectorVO = levelVO.sectors[s];
-				let sectorTemplateVO = levelTemplateVO.sectors[s];
-				let resultSectorTemplateVO = resultLevelTemplateVO.sectors[s];
+			if (levelVO.sectors.length !== levelTemplateVO.sectors.length) {
+				result.push({ level: level, type: this.CHANGE_TYPE_GENERIC, detail: "level sector count changed" });
+			} else {
+				for (let s = 0; s < levelVO.sectors.length; s++) {
+					let sectorVO = levelVO.sectors[s];
+					let sectorTemplateVO = levelTemplateVO.sectors[s];
+					let resultSectorTemplateVO = resultLevelTemplateVO.sectors[s];
 
-				let sectorChanges = this.checkSectorChanges(sectorVO, sectorTemplateVO, resultSectorTemplateVO);
-				if (sectorChanges.length > 0) result = result.concat(sectorChanges);
+					let sectorChanges = this.checkSectorChanges(sectorVO, sectorTemplateVO, resultSectorTemplateVO);
+					if (sectorChanges.length > 0) result = result.concat(sectorChanges);
+				}
 			}
 
 			return result;

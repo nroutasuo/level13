@@ -335,7 +335,7 @@ define([
 			if (validationResult.isValid) {
 				log.i("WorldValidator." + validationResult.check + ": " + validationResult.target + " (seed " + validationResult.seed + ") is VALID", "world");
 			} else {
-				let issues = validationResult.issues;
+				let issues = (validationResult.issues || []).filter(issue => issue);
 				let issuesBySeverity = {};
 				let severities = [ WorldValidator.SEVERITY_CRITICAL, WorldValidator.SEVERITY_MAJOR, WorldValidator.SEVERITY_COMPABILITY, WorldValidator.SEVERITY_CONTINUITY ];
 				for (let i = 0; i < severities.length; i++) {
@@ -825,7 +825,7 @@ define([
 			let sunlitCount = sunlitSectors.length;
 			let sunlitPercentage = sunlitCount / levelVO.sectors.length;
 
-			let firstSunlitCampOrdinal = 3;
+			let firstSunlitCampOrdinal = 2;
 
 			let minSunlitPercentage = 0;
 			if (levelVO.campOrdinal == firstSunlitCampOrdinal && levelVO.isCampable) minSunlitPercentage = 0.02;
