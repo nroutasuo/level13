@@ -15,6 +15,7 @@ define([
 		addToEngine: function (engine) {
 			GlobalSignals.add(this, GlobalSignals.pageSetUpSignal, this.onPageSetup);
 			GlobalSignals.add(this, GlobalSignals.settingsChangedSignal, this.onSettingsChanged);
+			GlobalSignals.add(this, GlobalSignals.textsLoadedSignal, this.updateTexts);
 		},
 
 		removeFromEngine: function (engine) {
@@ -22,26 +23,10 @@ define([
 		},
 
 		refreshLanguage: function () {
-			GameGlobals.textLoader.loadTexts()
-				.then(() => this.updateTexts());
+			GameGlobals.textLoader.loadTexts().then(() => this.updateTexts());
 		},
 
 		updateTexts: function () {
-			$.each($(".text-key"), function () {
-				let key = $(this).data("text-key");
-				if (!key) {
-					log.w("html element with class .text-key has no text key defined");
-					return;
-				}
-				let element = $(this);
-				let text = Text.t(key);
-				let buttonLabel = element.is("button.action") ? element.find(".btn-label") : $();
-				if (buttonLabel.length > 0) {
-					buttonLabel.text(text);
-				} else {
-					element.text(text);
-				}
-			});
 			GameGlobals.uiFunctions.updateTexts();
 		},
 

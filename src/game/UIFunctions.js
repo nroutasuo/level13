@@ -1308,6 +1308,22 @@ define(['ash',
 			},
 
 			updateTexts: function () {
+				$.each($(".text-key"), function () {
+					let key = $(this).data("text-key");
+					if (!key) {
+						log.w("html element with class .text-key has no text key defined");
+						return;
+					}
+					let element = $(this);
+					let text = Text.t(key);
+					let buttonLabel = element.is("button.action") ? element.find(".btn-label") : $();
+					if (buttonLabel.length > 0) {
+						buttonLabel.text(text);
+					} else {
+						element.text(text);
+					}
+				});
+				
 				for (let selector in this.texts) {
 					let saved = this.texts[selector];
 					let $elem = $(selector);

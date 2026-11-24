@@ -117,10 +117,11 @@ define(['ash',], function (Ash) {
 		// system events
 		slowUpdateSignal: new Ash.Signals.Signal(),
 		visualUpdateSignal: new Ash.Signals.Signal(),
-		triggerSignal: new Ash.Signals.Signal(),
-		settingsChangedSignal: new Ash.Signals.Signal(),
 		changelogLoadedSignal: new Ash.Signals.Signal(),
 		errorLoggedSignal: new Ash.Signals.Signal(),
+		settingsChangedSignal: new Ash.Signals.Signal(),
+		textsLoadedSignal: new Ash.Signals.Signal(),
+		triggerSignal: new Ash.Signals.Signal(),
 
 		add: function (system, signal, listener, priority) {
 			priority = priority || GlobalSignals.PRIORITY_DEFAULT;

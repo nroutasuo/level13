@@ -188,6 +188,8 @@ define([
 				if (GameConstants.isMobileOverlayShown) {
 					log.w("START mobile overlay shown, game setup delayed");
 
+					GameGlobals.uiFunctions.updateTexts();
+
 					let wait = function () {
 						ExceptionHandler.wrapTimeout(() => {
 							if (GameConstants.isMobileOverlayShown) {
