@@ -138,6 +138,34 @@ define([
 			}
 		});
 
+		QUnit.test.each("world generation does not use Math.random", worldSeeds, async function (assert, seed) {
+			let originalRandom = Math.random;
+			let generationError = null;
+			let allLevelsGenerated = false;
+
+			Math.random = function () {
+				throw new Error("Math.random called during world generation");
+			};
+
+			try {
+				let worldVO = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
+				let levels = getAllLevels(worldVO);
+				await WorldCreator.generateLevels(seed, worldVO, null, levels, itemsHelper, defaultProgressionConfig);
+				allLevelsGenerated = levels.every(level => worldVO.levels[level].version === WorldConstants.version);
+			} catch (error) {
+				generationError = error;
+			} finally {
+				Math.random = originalRandom;
+			}
+
+			if (generationError) {
+				assert.notOk(generationError, generationError.stack);
+				return;
+			}
+
+			assert.ok(allLevelsGenerated, "all levels generated without Math.random");
+		});
+
 		QUnit.test.each("two worlds equal when levels generated in different order", worldSeeds, async function (assert, seed) {
 			let worldVO1 = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
 			let levels1 = [];

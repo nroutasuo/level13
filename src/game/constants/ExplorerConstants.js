@@ -166,12 +166,13 @@ define(['ash',
 		},
 		
 		getTypicalFighter: function (campOrdinal, step) {
+			campOrdinal = campOrdinal || 1;
 			if (this.typicalFighterCache[campOrdinal]) return this.typicalFighterCache[campOrdinal];
 			
 			let source = ExplorerConstants.explorerSource.SYSTEM;
 			let abilityType = ExplorerConstants.abilityType.ATTACK;
-			let options = { forcedAbilityType: abilityType, forcedAbilityLevelRandomFactor: 0.5 }
-			let result = ExplorerConstants.getNewRandomExplorer(source, campOrdinal, campOrdinal, options);
+			let abilityLevel = this.getAverageAbilityLevelByCampOrdinal(abilityType, campOrdinal);
+			let result = new ExplorerVO("typical_fighter_" + campOrdinal, null, abilityType, abilityLevel, null, null, null, source, null);
 
 			this.typicalFighterCache[campOrdinal] = result;
 			return result;
@@ -180,7 +181,6 @@ define(['ash',
 		// options:
 		// - forcedExplorerType: specify explorer type (otherwise random)
 		// - forcedAbilityType: specify explorer ability type (otherwise random)
-		// - forcedAbilityLevelRandomFactor: replace random variation in ability level for camp ordinal with specified factor
 		// - excludedDialogueSources: list of dialogue sources (ids) not to use (already in use)
 		// - explorerStats: stats about current player explorers, used to skew results towards types the player doesn't have
 		getNewRandomExplorer: function (source, campOrdinal, appearLevel, options) {
@@ -197,7 +197,7 @@ define(['ash',
 			let id = template.id + "_" + (10 + Math.floor(Math.random() * 100000));
 
 			let abilityType = forcedAbilityType || template.abilityType || this.getAbilityTypeFromTemplate(source, template, campOrdinal, forcedExplorerType, options.explorerStats);
-			let abilityLevel = this.getRandomAbilityLevelByCampOrdinal(abilityType, campOrdinal, options.forcedAbilityLevelRandomFactor);
+			let abilityLevel = this.getRandomAbilityLevelByCampOrdinal(abilityType, campOrdinal);
 
 			let gender = null;
 			let name = null;
@@ -355,13 +355,11 @@ define(['ash',
 			let variation = campOrdinal >= 3 ? 1 : 0.5;
 			let minAbilityLevel = MathUtils.map(campOrdinal - variation, minCampOrdinal - 1, maxCampOrdinal + 1, 1, 100);
 			let maxAbilityLevel = MathUtils.map(campOrdinal + variation, minCampOrdinal - 1, maxCampOrdinal + 1, 1, 100);
-			let abilityLevel = MathUtils.randomIntBetween(minAbilityLevel, maxAbilityLevel);
-			
 			if (forcedAbilityLevelRandomFactor) {
-				abilityLevel = MathUtils.intBetween(forcedAbilityLevelRandomFactor, minAbilityLevel, maxAbilityLevel);
+				return MathUtils.intBetween(forcedAbilityLevelRandomFactor, minAbilityLevel, maxAbilityLevel);
 			}
 			
-			return abilityLevel;
+			return MathUtils.randomIntBetween(minAbilityLevel, maxAbilityLevel);
 		},
 
 		getAverageAbilityLevelByCampOrdinal: function (abilityType, campOrdinal) {

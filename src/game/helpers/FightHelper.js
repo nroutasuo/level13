@@ -98,7 +98,7 @@ define([
 				log.e("couldn't start scripted fight because enemy does not exist: " + enemyID, this);
 			}
 
-			this.initFightSequence("fight", 1, null, null, null, enemy.clone());
+			this.initFightSequence("fight", 1, null, null, null, enemy.cloneWithRandomIV());
 		},
 
 		getRandomEncounterProbability: function (action, sectorEntity) {
@@ -288,7 +288,7 @@ define([
 			if (possibleEnemies.length == 0) return null;
 
 			let index = Math.floor(Math.random() * possibleEnemies.length);
-			return possibleEnemies[index].clone();
+			return possibleEnemies[index].cloneWithRandomIV();
 		},
 
 		save: function () {

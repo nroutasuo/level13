@@ -11,6 +11,11 @@ define([], function () {
 			output.appendChild(document.createTextNode(s));
 		},
 
+		getMockEngine: function () {
+			let engine = {};
+			return engine;
+		},
+
 		getMockItemsHelper: function () {
 			let result = {};
 			result.isAvailable = () => false;
@@ -22,6 +27,7 @@ define([], function () {
 			result.getNewEquipment = (campOrdinal) => [];
 			result.getRequiredEquipment = (campOrdinal) => [];
 			result.getUsableIngredient = (availableIngredients, rand) => null;
+			result.getUsableIngredientForCamp = (availableIngredients, campOrdinal, rand) => null;
 			return result;
 		},
 

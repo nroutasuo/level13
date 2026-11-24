@@ -34,31 +34,32 @@ function (Ash, MathUtils, PathFinding, WorldCreatorLogger, PositionConstants, Po
 		},
 		
 		getRandomSectorsSmall: function (seed, worldVO, levelVO, numSectors, options) {
-			var maxDuplicates = options.numDuplicates || 1;
+			let maxDuplicates = options.numDuplicates || 1;
 			let result = [];
-			var selectedSectors = {}; // id -> times selected
-			var checkedSectors = {}; // id -> times checked
+			let selectedSectors = {}; // sector id -> times selected
+			let checkedSectors = {}; // sector id -> times checked
 			
-			var rejectedByReason = {};
+			let rejectedByReason = {};
 			
-			var addRejection = function (sectorVO, reason) {
+			let addRejection = function (sectorVO, reason) {
 				if (!rejectedByReason[reason]) {
 					rejectedByReason[reason] = 0;
 				}
 				rejectedByReason[reason]++;
 			};
 			
-			var checkDuplicates = function (sectorVO) {
+			let checkDuplicates = function (sectorVO) {
 				if (maxDuplicates === 0) return true;
 				if (!sectorVO) return false;
-				if (selectedSectors[sectorVO.id] && selectedSectors[sectorVO.id] >= maxDuplicates) {
+				var sectorID = sectorVO.getID();
+				if (selectedSectors[sectorID] && selectedSectors[sectorID] >= maxDuplicates) {
 					addRejection(sectorVO, "duplicate");
 					return false;
 				}
 				return true;
 			};
 			
-			var checkExclusion = function (sectorVO) {
+			let checkExclusion = function (sectorVO) {
 				let reason = WorldCreatorRandom.getSectorInvalidReason(worldVO, sectorVO, options);
 				if (reason) {
 					addRejection(sectorVO, reason);
@@ -68,15 +69,16 @@ function (Ash, MathUtils, PathFinding, WorldCreatorLogger, PositionConstants, Po
 			};
 			
 			for (let i = 0; i < numSectors; i++) {
-				var sector;
-				var additionalRandom = 0;
+				let sector;
+				let additionalRandom = 0;
 				do {
 					var s1 = seed + (i + 1) * 369 + additionalRandom * 55;
 					sector = this.randomSector(s1, worldVO, levelVO, options.pathConstraints);
 
 					if (sector != null) {
-						if (!checkedSectors[sector.id]) checkedSectors[sector.id] = 0;
-						checkedSectors[sector.id]++;
+						let sectorID = sector.getID();
+						if (!checkedSectors[sectorID]) checkedSectors[sectorID] = 0;
+						checkedSectors[sectorID]++;
 					}
 					
 					additionalRandom++;
@@ -91,8 +93,9 @@ function (Ash, MathUtils, PathFinding, WorldCreatorLogger, PositionConstants, Po
 				} while (!checkDuplicates(sector) || !checkExclusion(sector));
 				
 				result.push(sector);
-				if (!selectedSectors[sector.id]) selectedSectors[sector.id] = 0;
-				selectedSectors[sector.id]++;
+				let sectorID = sector.getID();
+				if (!selectedSectors[sectorID]) selectedSectors[sectorID] = 0;
+				selectedSectors[sectorID]++;
 			}
 
 			return result;

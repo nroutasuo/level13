@@ -4,7 +4,6 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 	let SectorVO = Ash.Class.extend({
 	
 		constructor: function (position) {
-			this.id = Math.floor(Math.random() * 100000);
 			this.position = position;
 			this.level = position.level;
 
@@ -54,7 +53,6 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 		},
 		
 		resetInternalData: function () {
-			this.id = 0;
 			delete this.campPosScore;
 		},
 
@@ -64,6 +62,10 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 			delete this.pathID;
 			this.requiredFeatures = {};
 			this.requiredResources = new ResourcesVO();
+		},
+
+		getID: function () {
+			return this.position.getCustomSaveObjectWithoutCamp();
 		},
 		
 		isOnCriticalPath: function (type) {

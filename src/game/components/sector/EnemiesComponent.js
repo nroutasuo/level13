@@ -18,9 +18,9 @@ define(['ash'], function (Ash) {
 			} else {
 				if (!this.nextEnemy) {
 					var index = Math.floor(Math.random() * this.possibleEnemies.length);
-					this.nextEnemy = this.possibleEnemies[index].clone();
+					this.nextEnemy = this.possibleEnemies[index].cloneWithRandomIV();
 				} else {
-					this.nextEnemy = this.nextEnemy.clone();
+					this.nextEnemy = this.nextEnemy.cloneWithRandomIV();
 				}
 			}
 			return this.nextEnemy;

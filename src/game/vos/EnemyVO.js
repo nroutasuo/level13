@@ -26,9 +26,9 @@ define(['ash'], function (Ash) {
 		curseProbability: 0,
 		
 		// stat IVs (0-100)
-		attIV: 0,
-		defIV: 0,
-		speedIV: 0,
+		attIV: 50,
+		defIV: 50,
+		speedIV: 50,
 		
 		hp: 100,
 		shield: 0,
@@ -57,10 +57,6 @@ define(['ash'], function (Ash) {
 			this.causedInjuryTypes = causedInjuryTypes || null;
 			this.curseProbability = 0;
 			
-			this.attIV = Math.round(Math.random() * 100);
-			this.defIV = Math.round(Math.random() * 100);
-			this.speedIV = Math.round(Math.random() * 100);
-
 			this.tags = [];
 			
 			this.enemyID = this.name.replace(/ /g, "-") + "-" + this.att + "-" + this.def;
@@ -107,21 +103,28 @@ define(['ash'], function (Ash) {
 			return this.name;
 		},
 		
-		clone: function () {
+		cloneWithRandomIV: function () {
+			return this.cloneWithIVs(
+				Math.round(Math.random() * 100),
+				Math.round(Math.random() * 100),
+				Math.round(Math.random() * 100)
+			);
+		},
+
+		cloneWithIV: function (iv) {
+			return this.cloneWithIVs(iv, iv, iv);
+		},
+
+		cloneWithIVs: function (attIV, defIV, speedIV) {
 			let clone = new EnemyVO(this.id, this.name, this.environment, this.nouns, this.groupN, this.activeV, this.defeatedV, this.size, this.att, this.def, this.maxHP, this.maxShield, this.speed, this.rarity, this.droppedResources, this.droppedIngredients, this.causedInjuryTypes);
 			clone.enemyClass = this.enemyClass;
 			clone.curseProbability = this.curseProbability;
 			clone.isUnique = this.isUnique;
 			clone.tags = this.tags || [];
+			clone.attIV = attIV;
+			clone.defIV = defIV;
+			clone.speedIV = speedIV;
 			return clone;
-		},
-		
-		cloneWithIV: function (iv) {
-			let result = this.clone();
-			result.attIV = iv;
-			result.defIV = iv;
-			result.speedIV = iv;
-			return result;
 		}
 		
 	});

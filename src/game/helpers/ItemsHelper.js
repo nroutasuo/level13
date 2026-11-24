@@ -299,11 +299,14 @@ define([
 		},
 		
 		getUsableIngredient: function (availableIngredients, rand) {
-			rand = rand || Math.random();
+			let campOrdinal = Math.max(1, GameGlobals.gameState.numCamps);
+			return this.getUsableIngredientForCamp(availableIngredients, campOrdinal, rand);
+		},
+
+		getUsableIngredientForCamp: function (availableIngredients, campOrdinal, rand) {
+			rand = rand == null ? Math.random() : rand;
 			
 			var usableIngredients = [];
-			var campCount = GameGlobals.gameState.numCamps;
-			var campOrdinal = Math.max(1, campCount);
 			var itemList = ItemConstants.itemDefinitions.ingredient;
 			for (let i in itemList) {
 				var definition = itemList[i];
@@ -316,7 +319,8 @@ define([
 			}
 			if (usableIngredients.length == 0) {
 				log.w("no usable ingredients found", this);
-				return this.getUsableIngredient();
+				if (availableIngredients) return this.getUsableIngredientForCamp(null, campOrdinal);
+				return null;
 			}
 
 			let i = Math.floor(usableIngredients.length * rand);
