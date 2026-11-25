@@ -1348,7 +1348,6 @@
 			let level = this.playerLocationNodes.head.position.level;
 			if (GameGlobals.gameState.uiStatus.seenCamps.indexOf(level) >= 0) return;
 
-			let sector =  this.playerLocationNodes.head.entity;
 			let improvements = this.playerLocationNodes.head.entity.get(SectorImprovementsComponent);
 			if (improvements.getCount(improvementNames.house) > 0) return;
 			if (improvements.getCount(improvementNames.campfire) > 0) return;
@@ -1417,10 +1416,10 @@
 			}
 		},
 
-		onCampEntered: function () {			
+		onCampEntered: function () {
 			setTimeout(() => {
 				this.showNewCampPopup();
-			}, 100);
+			}, 50);
 		},
 
 		onCampEventStarted: function () {
