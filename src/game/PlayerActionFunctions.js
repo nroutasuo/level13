@@ -3139,7 +3139,11 @@ define(['ash',
 					}
 					
 					if (revealedSomething) {
-						GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_MAP_PIECE, Text.t("game.actions.use_consumable_map_message_default"));
+						if (foundPosition.level === playerPos.level) {
+							GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_MAP_PIECE, Text.t("game.actions.use_consumable_map_message_default"));
+						} else {
+							GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_MAP_PIECE, Text.t("game.actions.use_consumable_map_message_differentlevel", foundPosition.level));
+						}
 					} else {
 						GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_MAP_PIECE, Text.t("game.actions.use_consumable_map_message_empty"));
 					}
