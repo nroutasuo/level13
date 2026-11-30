@@ -1244,32 +1244,37 @@ define(['ash',
 
 			var interval = Math.floor(seconds / 31536000);
 			if (interval > 1) {
-				return interval + " years";
+				return Text.t("ui.common.time_years_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 2592000);
 			if (interval > 1) {
-				return interval + " months";
+				return Text.t("ui.common.time_months_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 86400);
 			if (interval > 1) {
-				return interval + " days";
+				return Text.t("ui.common.time_days_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 3600);
 			if (interval > 1) {
-				return interval + " hours";
+				return Text.t("ui.common.time_hours_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 60);
 			if (interval > 1) {
-				return interval + " minutes";
+				return Text.t("ui.common.time_minutes_value", { value: interval });
 			}
 			if (interval === 1) {
-				return interval + " minute";
+				return Text.t("ui.common.time_one_minute_value");
 			}
 			if (seconds < 10) {
-				return "a few seconds";
+				return Text.t("ui.common.time_few_seconds_value");
 			}
 
-			return "less than a minute";
+			return Text.t("ui.common.time_less_than_minute_value");
+		},
+
+		// e.g. "5 minutes ago"
+		getTimeAgoText: function (date) {
+			return Text.t("ui.common.time_ago_template", { time: this.getTimeSinceText(date) });
 		},
 
 		getInGameDate: function (gameTime) {

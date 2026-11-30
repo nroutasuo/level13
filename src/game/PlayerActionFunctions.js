@@ -1056,7 +1056,7 @@ define(['ash',
 				sequenceSteps.push({ id: "result", type: "custom", f: options.successCallback });
 			
 			if (options.outroLogKey) 
-				sequenceSteps.push({ id: "log", type: "log", textKey: options.outroLogKey, textParams: { name: localeNameShort } });
+				sequenceSteps.push({ id: "log", type: "log", textKey: options.outroLogKey, textParams: { name: localeNameShort, nameWithArticle: Text.addArticle(localeName) } });
 
 			return sequenceSteps;
 		},
@@ -1244,7 +1244,7 @@ define(['ash',
 		},
 
 		getLocaleLogKey: function (localeVO, localeName, isScouted) {
-			let result = "Scouted " +  Text.addArticle(localeName);
+			let result = "ui.log.scouted_locale_message";
 
 			if (localeVO.type == localeTypes.shortcut) {
 				if (isScouted) {
@@ -2637,7 +2637,7 @@ define(['ash',
 				GlobalSignals.improvementBuiltSignal.dispatch();
 				sys.save();
 				
-				let msg = "Dismantled " + Text.addArticle(displayName);
+				let msg = { textKey: "ui.log.dismantle_building_message", textParams: { building: Text.addArticle(displayName) } };
 				GameGlobals.playerHelper.addLogMessage("MSG_ID_DISMANTLE_" + improvementName, msg, { position: sector.get(PositionComponent).getPositionInCamp() });
 			});
 		},
@@ -2981,7 +2981,7 @@ define(['ash',
 					let suppliesCacheRewards = GameGlobals.playerActionResultsHelper.getUseItemRewards(itemId);
 					let suppliesResultMsg = GameGlobals.playerActionResultsHelper.getRewardsMessageText(suppliesCacheRewards);
 					GameGlobals.playerActionResultsHelper.collectRewards(true, suppliesCacheRewards);
-					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_SUPPLIES_CACHE, "Used " + Text.addArticle(itemName) + ". " + suppliesResultMsg);
+					GameGlobals.playerHelper.addLogMessage(LogConstants.MSG_ID_USE_SUPPLIES_CACHE, Text.t("ui.log.use_item_message", { item: Text.addArticle(itemName) }) + " " + suppliesResultMsg);
 					break;
 
 				case "cache_robots":

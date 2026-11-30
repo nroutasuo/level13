@@ -32,7 +32,7 @@
 		<div class="grid hidden-by-popups" id="grid-main">
 			<div class="unit four-fifths" id="unit-main" style="display: none">
 				
-				<h1 class="hide-from-visual-layout">Header</h1>
+				<h1 class="hide-from-visual-layout text-key" data-text-key="ui.main.section_header_header">Header</h1>
 				<div id="mobile-header" class="hidden-when-down" role="banner">
 					<div id="mobile-header-tribe">
 						<div id="statsbar-tribe-stats-mobile" class="statsbar-tribe-stats mobile-header-section"></div>
@@ -107,7 +107,7 @@
 				</div>
 
 				<div id="header-side" class="hidden-when-down" role="banner">
-					<h3 class="hide-from-visual-layout">Status</h3>
+					<h3 class="hide-from-visual-layout text-key" data-text-key="ui.camp.status_subheader">Status</h3>
 					<div id="header-self-bar" class="lvl13-box-2">
 						<ul class="itemlist player-perks-list" id="player-perks-list-regular"></ul>
 						<ul class="itemlist player-statuses-list" id="player-statuses-list-regular"></ul>
@@ -127,18 +127,18 @@
 				</div>
 				
 				<div class="grid" id="grid-main-header" class="vision-container hidden-when-down" role="banner">
-					<h3 class="hide-from-visual-layout">Stats</h3>
+					<h3 class="hide-from-visual-layout text-key" data-text-key="ui.meta.player_stats_button_label">Stats</h3>
 					<div class="unit whole lvl13-box-1 header-row" id="header-tribe-container">
 						<div id="statsbar-self" class="statsbar">
 							<div id="statsbar-tribe-stats-regular" class="statsbar-tribe-stats"></div>
 							<span id="statsbar-deity-regular" class="statsbar statsbar-deity">
-								Deity: <span id="deity-name-regular" class="deity-name">Name</span>
+								<span class="text-key" data-text-key="ui.tribe.deity_label">Deity:</span> <span id="deity-name-regular" class="deity-name">Name</span>
 							</span>
 						</div>
 					</div>
 					
 					<div class="unit whole lvl13-box-1 header-row" id="header-camp-container">
-						<h3 class="hide-from-visual-layout">Inventory</h3>
+						<h3 class="hide-from-visual-layout text-key" data-text-key="ui.main.section_inventory_header">Inventory</h3>
 						
 						<div class="header-section" id="main-header-bag">
 							<div id="header-bag-storage-regular" class="header-bag-storage stat-indicator">
@@ -224,7 +224,7 @@
 							<select id="select-header-mapmode" class="context tab-options"></select>
 							<select id="select-header-level" class="context tab-options"></select>
 							<div id="select-map-level-bubble" class="bubble context tab-options">!</div>
-							<button id="btn-download-map" class="btn-meta context tab-options">download</button>
+							<button id="btn-download-map" class="btn-meta context tab-options text-key" data-text-key="ui.map.download_map_button_label">download</button>
 						</div>
 						<h2 class="noninteractive">&nbsp;</h2>
 						</div>
@@ -261,7 +261,7 @@
 									</div>
 									<div id="in-population-autoassigned" class="info-callout-target" description="Roles that any unassigned workers will be assigned to (when you are not in this camp). If multiple selected, roles with fewest workers get assigned first.">Auto-assigned</div>
 									<div class="info-callout-target">
-										<div style="display: none" id="in-population-robots">Robots: <span class="stats-value-container"><span class="value">0</span><span id="robots-change-indicator" class="change-indicator"></span></span></div>
+										<div style="display: none" id="in-population-robots"><span class="text-key" data-text-key="ui.camp.population_robots_label">Robots:</span> <span class="stats-value-container"><span class="value">0</span><span id="robots-change-indicator" class="change-indicator"></span></span></div>
 									</div>
 								</div>
 								<table class="fullwidth" id="in-assign-workers">
@@ -364,7 +364,7 @@
 							</div>
 							</p>
 							<div class="actionbox">
-							<h3 class="hide-from-visual-layout">Embark</h3>
+							<h3 class="hide-from-visual-layout text-key" data-text-key="ui.embark.embark_actions_header">Embark</h3>
 							<button class="action text-key" id="in-action-leave" action="leave_camp" data-text-key="ui.embark.leave_camp_button_label"></button>
 							<span class="warning hidden-by-default" id="embark-warning"></span>
 							</div>
@@ -410,16 +410,16 @@
 								<h3 class="text-key" data-text-key="ui.exploration.scavenge_actions_header"></h3>
 							</div>
 							<div id="out-actions" class="actionbox">
-								<button class="action action-location tabbutton" data-tab="switch-out" id="out-action-sca" action="scavenge">Scavenge</button>
-								<button class="action action-location" id="out-action-scout" action="scout">Scout</button>
-								<button class="action action-location" id="out-action-examine" action="examine">Examine</button>
-								<button class="action action-location btn-x-wide" id="out-action-scavenge-heap" action="scavenge_heap">Scavenge heap</button>
-								<button class="action action-location" id="out-action-clear-workshop" action="clear_workshop">Scout workshop</button>
-								<button class="action action-location" id="out-action-use-spring" action="use_spring">Refill water</button>
-								<button class="action action-location" id="out-action-get-up" action="get_up"><span>Get up</span></button>
-								<button class="action action-location btn-icon" id="out-action-nap" action="nap"><span>Rest</span></button>
-								<button class="action action-location" id="out-action-wait" action="wait"><span>Wait</span></button>
-								<button class="action action-location" id="out-action-despair" action="despair">Despair</button>
+								<button data-text-key="game.actions.scavenge_name" class="action action-location tabbutton text-key" data-tab="switch-out" id="out-action-sca" action="scavenge">Scavenge</button>
+								<button data-text-key="game.actions.scout_name" class="action action-location text-key" id="out-action-scout" action="scout">Scout</button>
+								<button data-text-key="game.actions.examine_name" class="action action-location text-key" id="out-action-examine" action="examine">Examine</button>
+								<button data-text-key="ui.action.button_scavenge_heap_label" class="action action-location btn-x-wide text-key" id="out-action-scavenge-heap" action="scavenge_heap">Scavenge heap</button>
+								<button data-text-key="ui.action.button_clear_workshop_label" class="action action-location text-key" id="out-action-clear-workshop" action="clear_workshop">Scout workshop</button>
+								<button data-text-key="ui.action.button_use_spring_label" class="action action-location text-key" id="out-action-use-spring" action="use_spring">Refill water</button>
+								<button data-text-key="ui.action.button_get_up_label" class="action action-location text-key" id="out-action-get-up" action="get_up"><span>Get up</span></button>
+								<button data-text-key="game.actions.nap_name" class="action action-location btn-icon text-key" id="out-action-nap" action="nap"><span>Rest</span></button>
+								<button data-text-key="ui.action.button_wait_label" class="action action-location text-key" id="out-action-wait" action="wait"><span>Wait</span></button>
+								<button data-text-key="ui.action.button_despair_label" class="action action-location text-key" id="out-action-despair" action="despair">Despair</button>
 								<span id="container-out-actions-movement-related">
 								</span>
 							</div>
@@ -449,10 +449,10 @@
 									<td><button class="action action-use action-location btn-compact" action="use_out_collector_food_one" id="out-action-use-trap_one">1</button></td>
 									<td class="list-storage vision-text"></td>
 								</tr><tr id="out-improvements-beacon">
-									<td><button class="action action-build action-location" action="build_out_beacon" id="out-action-build-beacon">Beacon</button></td>
+									<td><button data-text-key="ui.action.button_build_beacon_label" class="action action-build action-location text-key" action="build_out_beacon" id="out-action-build-beacon">Beacon</button></td>
 									<td><button class='action action-dismantle btn-glyph-big' id="out-action-dismantle-beacon" action='dismantle_out_beacon'>×</button></td>
 								</tr><tr id="out-improvements-camp">
-									<td><button class="action action-build action-location" action="build_out_camp" >Camp</button></td>
+									<td><button data-text-key="ui.action.button_build_camp_label" class="action action-build action-location text-key" action="build_out_camp" >Camp</button></td>
 								</tr>
 								</table>
 							</div>
@@ -486,19 +486,19 @@
 							<div class="select-container" id="bag-autoequip-container">
 								<span class="label text-key" data-text-key="ui.inventory.equip_best_label">Equip best:</span>
 								<select id="select-bag-autoequip-type"></select>
-								<button id="btn-bag-autoequip" class="action btn-mini" action="auto_equip">Equip</button>
+								<button data-text-key="ui.action.button_auto_equip_label" id="btn-bag-autoequip" class="action btn-mini text-key" action="auto_equip">Equip</button>
 							</div>
 							<div class="subheader" id="header-bag-items">
 								<h3 class="text-key" data-text-key="ui.inventory.other_items_header">Other items</h3>
 							</div>
 							<div class="infobox">
 								<ul id="bag-items" style="padding:0px; margin: 0px"></ul>
-								<p id="bag-items-empty" class="p-meta">Nothing here</p>
+								<p id="bag-items-empty" class="p-meta text-key" data-text-key="ui.inventory.bag_items_empty_message">Nothing here</p>
 							</div>
 						</div>
 						<div class="unit one-quarter">
 							<div id="self-bag-actions" class="actionbox">
-								<button id="btn-self-manage-inventory">Manage inventory</button>
+								<button id="btn-self-manage-inventory" class="text-key" data-text-key="ui.inventory.manage_inventory_button_label">Manage inventory</button>
 							</div>
 							<div class="subheader" id="header-self-use-items">
 								<h3 class="text-key" data-text-key="ui.inventory.use_item_header"></h3>
@@ -527,22 +527,22 @@
 					<div class="grid tabcontainer" id="container-tab-two-explorers" data-tab="switch-explorers" style="display:none;">
 						<div class="unit whole">							
 							<div id="tab-explorers-section-selected" class="unit-section">
-								<div class="subheader" id="header-party"><h3>Exploration party</h3></div>
+								<div class="subheader" id="header-party"><h3 class="text-key" data-text-key="ui.party.exploration_party_header">Exploration party</h3></div>
 								<div class="infobox" id="container-party-slots">
 								</div>
 							</div>
 							
 							<div id="tab-explorers-section-unselected" class="unit-section">
-								<div class="subheader" id="header-explorers"><h3>Other explorers</h3></div>
+								<div class="subheader" id="header-explorers"><h3 class="text-key" data-text-key="ui.party.other_explorers_header">Other explorers</h3></div>
 								<div class="infobox">
 									<ul id="list-explorers" class="itemlist"></ul>
-									<p id="explorers-empty" class="p-meta">Nothing here.</p>
+									<p id="explorers-empty" class="p-meta text-key" data-text-key="ui.party.other_explorers_empty_message">Nothing here.</p>
 								</div>
 							</div>
 							
 							<div id="tab-explorers-section-recruits" class="unit-section">
-								<div class="subheader" id="header-recruits"><h3>Recruits</h3></div>
-								<p id="recruits-empty-message">No recruits here at the moment.</p>
+								<div class="subheader" id="header-recruits"><h3 class="text-key" data-text-key="ui.party.recruits_header">Recruits</h3></div>
+								<p id="recruits-empty-message" class="text-key" data-text-key="ui.party.recruits_empty_message">No recruits here at the moment.</p>
 								<div id="recruits-container" class="actionbox">
 									<table></table>
 								</div>
@@ -594,7 +594,7 @@
 									<h3><span id="mainmap-sector-details-name">Sector</span> <span id="mainmap-sector-details-pos"/></h3>
 									<table class="spacious fullwidth">
 										<tr><td class="textwidth text-key" data-text-key="ui.map.sector_detail_district_label"></td><td><span id="mainmap-sector-details-district"></span></td></tr>
-										<tr><td class="textwidth text-key" data-text-key="ui.map.sector_detail_distance_label"></td><td><span id="mainmap-sector-details-distance"></span> <button id="btn-mainmap-sector-path" class="btn-meta">(directions)</button></td></tr>
+										<tr><td class="textwidth text-key" data-text-key="ui.map.sector_detail_distance_label"></td><td><span id="mainmap-sector-details-distance"></span> <button id="btn-mainmap-sector-path" class="btn-meta text-key" data-text-key="ui.map.sector_path_button_label">(directions)</button></td></tr>
 										<tr><td class="textwidth text-key" data-text-key="ui.map.sector_detail_poi_label"></td><td><span id="mainmap-sector-details-poi"></span></td></tr>
 										<tr><td class="textwidth text-key" data-text-key="ui.map.sector_detail_scavenging_label"></td><td><span id="mainmap-sector-details-res-sca"></span></td></tr>
 										<tr><td class="textwidth text-key" data-text-key="ui.map.sector_detail_collectors_label"></td><td><span id="mainmap-sector-details-res-col"></span></td></tr>
@@ -614,18 +614,18 @@
 					
 					<div class="grid tabcontainer" id="container-tab-trade" data-tab="switch-trade" style="display:none">
 						<div class="unit whole">
-							<div class="subheader"><h3>Incoming caravans</h3></div>
-							<p id="trade-caravans-incoming-empty-message">No traders here at the moment.</p>
+							<div class="subheader"><h3 class="text-key" data-text-key="ui.tribe.trade_incoming_caravans_header">Incoming caravans</h3></div>
+							<p id="trade-caravans-incoming-empty-message" class="text-key" data-text-key="ui.tribe.trade_incoming_caravans_empty_message">No traders here at the moment.</p>
 							<div id="trade-caravans-incoming-container" class="actionbox">
 								<table class="fullwidth"></table>
 							</div>
 
-							<div class="subheader"><h3>Outgoing caravans</h3></div>
-							<p id="trade-caravans-outgoing-empty-message">No outgoing caravans at the moment.</p>
+							<div class="subheader"><h3 class="text-key" data-text-key="ui.tribe.trade_outgoing_caravans_header">Outgoing caravans</h3></div>
+							<p id="trade-caravans-outgoing-empty-message" class="text-key" data-text-key="ui.tribe.trade_outgoing_caravans_empty_message">No outgoing caravans at the moment.</p>
 							<ul id="trade-caravans-outgoing-list"></ul>
 
-							<div class="subheader"><h3>Trade partners</h3></div>
-							<p id="trade-caravans-partners-empty-message">No trade partners discovered yet.</p>
+							<div class="subheader"><h3 class="text-key" data-text-key="ui.tribe.trade_partners_header">Trade partners</h3></div>
+							<p id="trade-caravans-partners-empty-message" class="text-key" data-text-key="ui.tribe.trade_partners_empty_message">No trade partners discovered yet.</p>
 							<div id="trade-caravans-outgoing-container" class="actionbox">
 								<table></table>
 							</div>
@@ -636,16 +636,16 @@
 					<div class="grid tabcontainer" id="container-tab-two-projects" data-tab="switch-projects" style="display:none">
 						<div class="unit whole">
 							<div class="actionbox" id="container-in-improvements-colony">
-								<div class="subheader"><h3>Colony projects</h3></div>
+								<div class="subheader"><h3 class="text-key" data-text-key="ui.projects.colony_projects_header">Colony projects</h3></div>
 								<div id="in-improvements-colony" class="actionbox">
 									<table class="fullwidth"></table>
 								</div>
 								<p id="in-improvements-colony-empty-message" class="text-key" data-text-key="ui.projects.no_available_colony_projects_description"></p>
-								<div class="subheader" id="header-in-improvements-colony-built"><h3>Built colony projects</h3></div>
+								<div class="subheader" id="header-in-improvements-colony-built"><h3 class="text-key" data-text-key="ui.projects.built_colony_projects_header">Built colony projects</h3></div>
 								<div id="in-improvements-colony-built" class="actionbox">
 									<table class="fullwidth"></table>
 								</div>
-								<button id="in-action-launch" class="action" action="launch">Launch</button>
+								<button data-text-key="ui.action.button_launch_label" id="in-action-launch" class="action text-key" action="launch">Launch</button>
 							</div>
 							<div class="infobox">
 								<div class="subheader"><h3 id="header-in-improvements-level" class="text-key" data-text-key="ui.projects.available_projects_header"></h3></div>
@@ -655,7 +655,7 @@
 								<p id="in-improvements-level-empty-message" class="text-key" data-text-key="ui.projects.no_available_projects_description"></p>
 							</div>
 							<div id="container-in-improvements-level-hidden">
-								<button id="in-improvements-reset-hidden" class='btn-meta btn-meta-float'>reset</button>
+								<button id="in-improvements-reset-hidden" class='btn-meta btn-meta-float text-key' data-text-key="ui.projects.reset_hidden_projects_button_label">reset</button>
 								<div class="subheader"><h3 id="header-in-improvements-level-hidden" class="text-key" data-text-key="ui.projects.hidden_projects_header"></h3></div>
 								<p id="in-improvements-hidden-message">There are no building projects available.</p>
 							</div>
@@ -715,13 +715,13 @@
 								<div class="subheader"><h3 class="text-key" data-text-key="ui.tribe.overview_header"></h3></div>
 								<table id="camp-overview" class="fullwidth dense">
 									<tr id="camp-overview-header" class="lvl13-box-1 header-mini hide-in-small-layout">
-										<th class="th-text" colspan="3">camp</th>
-										<th class="th-number" colspan="2">pop</th>
-										<th class="th-number hide-in-small-layout">rep</th>
-										<th class="th-number hide-in-small-layout">raid</th>
-										<th class="th-number hide-in-small-layout">disease</th>
-										<th class="th-number hide-in-small-layout">storage</th>
-										<th class="th-text" colspan="2">production</th>
+										<th class="th-text text-key" colspan="3" data-text-key="ui.tribe.overview_column_camp_label">camp</th>
+										<th class="th-number text-key" colspan="2" data-text-key="ui.tribe.overview_column_population_label">pop</th>
+										<th class="th-number hide-in-small-layout text-key" data-text-key="ui.tribe.overview_column_reputation_label">rep</th>
+										<th class="th-number hide-in-small-layout text-key" data-text-key="ui.tribe.overview_column_raid_label">raid</th>
+										<th class="th-number hide-in-small-layout text-key" data-text-key="ui.tribe.overview_column_disease_label">disease</th>
+										<th class="th-number hide-in-small-layout text-key" data-text-key="ui.tribe.overview_column_storage_label">storage</th>
+										<th class="th-text text-key" colspan="2" data-text-key="ui.tribe.overview_column_production_label">production</th>
 										<th class="th-number"></th>
 										<th class="th-number"></th>
 									</tr>
@@ -733,12 +733,12 @@
 					<div class="grid tabcontainer" id="container-tab-two-milestones" data-tab="switch-milestones" style="display:none">
 						<div class="unit whole">
 							<div class="milestone-container" id="milestone-container-current">
-								<h3>Current: <span id='milestone-current-name' class="hl-functionality"></span></h3>
+								<h3><span class="text-key" data-text-key="ui.milestones.current_milestone_label">Current:</span> <span id='milestone-current-name' class="hl-functionality"></span></h3>
 								<p id="milestone-current-description"></p>
 								<div id="milestone-current-unlocks"></div>
 							</div>
 							<div class="milestone-container" id="milestone-container-next">
-								<h3>Next: <span id='milestone-next-name' class="hl-functionality"></span></h3>
+								<h3><span class="text-key" data-text-key="ui.milestones.next_milestone_label">Next:</span> <span id='milestone-next-name' class="hl-functionality"></span></h3>
 								<p id="milestone-next-description"></p>
 								<div id="milestone-next-unlocks"></div>
 								<div id="milestone-population-bar" class="progress-wrap progress fullwidth">
@@ -759,12 +759,12 @@
 			</div><!-- excluding log -->
 			
 			<div id="log-container" class="unit one-fifth div-horizontal-space-filler hidden-by-popups">
-				<h1 class="hide-from-visual-layout hide-while-loading" id="header-log-main">Log</h2>
-				<h2 class="hide-from-visual-layout hide-while-loading" id="header-log-latest">Latest</h3>
+				<h1 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-main" data-text-key="ui.main.section_log_header">Log</h2>
+				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-latest" data-text-key="ui.main.section_log_latest_header">Latest</h3>
 				<div id="log-latest" class="hide-from-visual-layout">
 					<ul role="log"></ul>
 				</div>
-				<h2 class="hide-from-visual-layout hide-while-loading" id="header-log-all">All</h3>
+				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-all" data-text-key="ui.main.section_log_all_header">All</h3>
 				<div id="log" class="limit-height">
 					<ul></ul>
 				</div>
@@ -850,12 +850,12 @@
 			<div class="buttonbox" id="fight-buttons-infightactions"></div>
 			<div id="fight-popup-results"></div>
 			<div class="buttonbox" id="fight-buttons-main">
-				<button id="out-action-fight-cancel" class="action action-manual-trigger" action="flee">Flee</button>
-				<button id="out-action-fight-confirm" class="action" action="fight">Fight</button>
-				<button id="out-action-fight-close">Leave</button>
-				<button id="out-action-fight-continue">Continue</button>
+				<button data-text-key="ui.action.button_flee_label" id="out-action-fight-cancel" class="action action-manual-trigger text-key" action="flee">Flee</button>
+				<button data-text-key="ui.action.button_fight_label" id="out-action-fight-confirm" class="action text-key" action="fight">Fight</button>
+				<button id="out-action-fight-close" class="text-key" data-text-key="ui.fight.leave_button_label">Leave</button>
+				<button id="out-action-fight-continue" class="text-key" data-text-key="ui.common.continue_button_label">Continue</button>
 				<button id="out-action-fight-takeselected" class="action inventory-selection-ok" action="accept_inventory">Continue</button>
-				<button id="out-action-fight-takeall" class='action inventory-selection-takeall' action='take_all'>Take all</button>
+				<button data-text-key="ui.common.take_all_button_label" id="out-action-fight-takeall" class='action inventory-selection-takeall text-key' action='take_all'>Take all</button>
 			</div>
 		</div>
 		
@@ -864,33 +864,33 @@
 			<p id="incoming-caravan-popup-markup"></p>
 			<div class="inventorybox" style="display:flex">
 				<div id="inventorylist-incoming-caravan-camp-inventory" class="inventorydivision" style="width: 170px">
-					<p class="inventorybox-header">Camp inventory</p>
+					<p class="inventorybox-header text-key" data-text-key="ui.tribe.trade_camp_inventory_header">Camp inventory</p>
 					<ul></ul>
-					<p class="msg-empty">(empty)</p>
+					<p class="msg-empty text-key" data-text-key="ui.tribe.trade_inventory_empty_message">(empty)</p>
 				</div>
 				<div id="inventorylist-incoming-caravan-camp-offer" class="inventorydivision inventorydivision-with-footer highlightbox" style="width: 130px">
-					<p class="inventorybox-header">Camp offer</p>
+					<p class="inventorybox-header text-key" data-text-key="ui.tribe.trade_camp_offer_header">Camp offer</p>
 					<ul></ul>
-					<p class="msg-empty">(empty)</p>
+					<p class="msg-empty text-key" data-text-key="ui.tribe.trade_inventory_empty_message">(empty)</p>
 					<p class="value inventorybox-footer">0</span>
 				</div>
 				<div id="inventorylist-incoming-caravan-trader-offer" class="inventorydivision inventorydivision-with-footer highlightbox" style="width: 130px">
-					<p class="inventorybox-header">Trader offer</p>
+					<p class="inventorybox-header text-key" data-text-key="ui.tribe.trade_trader_offer_header">Trader offer</p>
 					<ul></ul>
-					<p class="msg-empty">(empty)</p>
+					<p class="msg-empty text-key" data-text-key="ui.tribe.trade_inventory_empty_message">(empty)</p>
 					<p class="value inventorybox-footer">0</span>
 				</div>
 				<div id="inventorylist-incoming-caravan-trader-inventory" class="inventorydivision" style="width: 170px">
-					<p class="inventorybox-header">Trader inventory</p>
+					<p class="inventorybox-header text-key" data-text-key="ui.tribe.trade_trader_inventory_header">Trader inventory</p>
 					<ul></ul>
-					<p class="msg-empty">(empty)</p>
+					<p class="msg-empty text-key" data-text-key="ui.tribe.trade_inventory_empty_message">(empty)</p>
 				</div>
 			</div>
 			<div id="incoming-caravan-popup-multiplier"></div>
 			<div class="buttonbox" id="incoming-caravan-buttons-main">
-				<button id="incoming-caravan-popup-cancel">Cancel</button>
-				<button id="incoming-caravan-popup-reset">Reset</button>
-				<button id="incoming-caravan-popup-confirm" class="action" action="trade_with_caravan">Trade</button>
+				<button id="incoming-caravan-popup-cancel" class="text-key" data-text-key="ui.common.cancel_button_label">Cancel</button>
+				<button id="incoming-caravan-popup-reset" class="text-key" data-text-key="ui.tribe.trade_reset_button_label">Reset</button>
+				<button data-text-key="ui.action.button_trade_label" id="incoming-caravan-popup-confirm" class="action text-key" action="trade_with_caravan">Trade</button>
 			</div>
 		</div>
 		
@@ -903,21 +903,21 @@
 				</div>
 				<div id="save-list-options" class="columns-child columns-child-small">
 					<div id="save-list-options-empty">
-						<p id="save-list-options-empty-text" class="dimmed">Select a save slot from the list</p>
+						<p id="save-list-options-empty-text" class="dimmed text-key" data-text-key="ui.meta.save_slot_none_selected_message">Select a save slot from the list</p>
 					</div>
 					<div id="save-list-options-selected">
 						<p id="save-list-options-info">Info</p>
-						<button id="btn-save-list-options-save">Save</button>
-						<button id="btn-save-list-options-load">Load</button>
-						<button id="btn-save-list-options-export">Export</button>
+						<button id="btn-save-list-options-save" class="text-key" data-text-key="ui.meta.quick_save_button_label">Save</button>
+						<button id="btn-save-list-options-load" class="text-key" data-text-key="ui.meta.save_load_button_label">Load</button>
+						<button id="btn-save-list-options-export" class="text-key" data-text-key="ui.meta.save_export_button_label">Export</button>
 					</div>
 					<div id="save-list-options-export">
-						<p>Export</p>
+						<p class="text-key" data-text-key="ui.meta.save_export_header">Export</p>
 						<textarea id="textarea-export-save" rows="5"></textarea>
 						<p id="save-export-info" class="debug-info"></p>
-						<button id="btn-copy-export">Copy</button>
-						<button id="btn-download-export">Download</button>
-						<button id="btn-back-from-export">Back</button>
+						<button id="btn-copy-export" class="text-key" data-text-key="ui.meta.save_export_copy_button_label">Copy</button>
+						<button id="btn-download-export" class="text-key" data-text-key="ui.meta.save_export_download_button_label">Download</button>
+						<button id="btn-back-from-export" class="text-key" data-text-key="ui.meta.save_export_back_button_label">Back</button>
 					</div>
 				</div>
 			</div>
@@ -926,48 +926,49 @@
 				<textarea id="textarea-import-save" rows="5" cols="60"></textarea>
 				<div>
 				<p id="import-save-msg"></p>
-				<button id="paste-import">Paste</button>
-				<button id="load-import">Load</button>
+				<button id="paste-import" class="text-key" data-text-key="ui.meta.save_import_paste_button_label">Paste</button>
+				<button id="load-import" class="text-key" data-text-key="ui.meta.save_load_button_label">Load</button>
 				</div>
 			</div>
 
 			<div class="buttonbox">
-				<button id="open-import">Import</button>
-				<button id="open-save-list">Back to list</button>
-				<button id="close-manage-save-popup" class="button-popup-default">Close</button>
+				<button id="open-import" class="text-key" data-text-key="ui.meta.save_import_button_label">Import</button>
+				<button id="open-save-list" class="text-key" data-text-key="ui.meta.save_back_to_list_button_label">Back to list</button>
+				<button id="close-manage-save-popup" class="button-popup-default text-key" data-text-key="ui.common.close_button_label">Close</button>
 			</div>
 		</div>
 
 		<div id="game-stats-popup" role="dialog" class="popup fill-on-mobiles hidden-by-default popup-ingame" style="display: none" aria-labelledby="game-stats-popup-header" aria-modal="true">
-			<h3 id="game-stats-popup-header">Game Stats</h3>
+			<h3 id="game-stats-popup-header" class="text-key" data-text-key="ui.meta.game_stats_popup_header">Game Stats</h3>
 			<div id="game-stats-container" class="scrollable-container"></div>
 			<div class="buttonbox">
-				<button id="game-stats-popup-close" class="button-popup-default">Close</button>
+				<button id="game-stats-popup-close" class="button-popup-default text-key" data-text-key="ui.common.close_button_label">Close</button>
 			</div>
 		</div>
 
 		<div id="settings-popup" role="dialog" class="popup fill-on-mobiles hidden-by-default popup-ingame" style="display: none" aria-labelledby="settings-popup-header" aria-modal="true">
-			<h3 id="settings-popup-header">Settings</h3>
-			<span class="settings-entry">
-				<input type="checkbox" class="checkbox" id="settings-checkbox-sfx-enabled" /><p class="checkbox-label">Enable sounds</p>
-			</span>
-			<span class="settings-entry">
-				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-enabled" /><p class="checkbox-label">Enable hotkeys</p>
-			</span>
-			<span class="settings-entry">
-				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-numpad" /><p class="checkbox-label">Use Numpad for movement</p>
-			</span>
-			<div id="hotkeys-list" class="scrollable-container"></div>
-			<div id="language-selection" class="hidden-by-default">
+			<h3 id="settings-popup-header" class="text-key" data-text-key="ui.meta.settings_popup_header">Settings</h3>
+			<div id="language-selection" class="settings-entry">
+				<label for="language-dropdown" class="text-key" data-text-key="ui.meta.settings_language_label">Language</label>
 				<select id="language-dropdown"></select>
 			</div>
+			<span class="settings-entry">
+				<input type="checkbox" class="checkbox" id="settings-checkbox-sfx-enabled" /><label for="settings-checkbox-sfx-enabled" class="checkbox-label text-key" data-text-key="ui.meta.settings_sfx_enabled_label">Enable sounds</label>
+			</span>
+			<span class="settings-entry">
+				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-enabled" /><label for="settings-checkbox-hotkeys-enabled" class="checkbox-label text-key" data-text-key="ui.meta.settings_hotkeys_enabled_label">Enable hotkeys</label>
+			</span>
+			<span class="settings-entry">
+				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-numpad" /><label for="settings-checkbox-hotkeys-numpad" class="checkbox-label text-key" data-text-key="ui.meta.settings_hotkeys_numpad_label">Use Numpad for movement</label>
+			</span>
+			<div id="hotkeys-list" class="scrollable-container"></div>
 			<div class="buttonbox">
-				<button id="settings-popup-close" class="button-popup-default">Close</button>
+				<button id="settings-popup-close" class="button-popup-default text-key" data-text-key="ui.common.close_button_label">Close</button>
 			</div>
 		</div>
 
 		<div id="dialogue-popup" role="dialog" class="popup fill-on-mobiles hidden-by-default popup-ingame" style="display: none" aria-labelledby="dialogue-popup-header" aria-modal="true">
-			<h2 id="dialogue-popup-header" class="hide-from-visual-layout">Dialogue</h2>
+			<h2 id="dialogue-popup-header" class="hide-from-visual-layout text-key" data-text-key="ui.main.section_dialogue_header">Dialogue</h2>
 
 			<div class="dialogue-module" id="dialogue-module-title"><h3></h3></div>
 			
@@ -1010,7 +1011,7 @@
 	</div>
 	
 	<div class="loading-content">
-		<p class="hide-from-visual-layout">Loading</p>
+		<p class="hide-from-visual-layout text-key" data-text-key="ui.main.loading_message">Loading</p>
 		<div class="loading-spinner">
 			<div class="loading-dot loading-dot1"></div>
 			<div class="loading-dot loading-dot2"></div>

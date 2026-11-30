@@ -286,7 +286,7 @@ define([
 			if (showExamine) {
 				let spotID = examineSpots[0];
 				let spotDef = StoryConstants.getSectorExampineSpot(spotID);
-				$("#out-action-examine").find(".btn-label").text("examine " + Text.t(spotDef.shortNameKey));
+				$("#out-action-examine").find(".btn-label").text(Text.t("ui.exploration.examine_spot_action_label", { name: Text.t(spotDef.shortNameKey) }));
 			}
 
 			// workshop
@@ -294,7 +294,7 @@ define([
 			GameGlobals.uiFunctions.toggle(this.elements.btnClearWorkshop, showWorkshop);
 			if (showWorkshop) {
 				let workshopName = TextConstants.getWorkshopName(workshopComponent.resource);
-				this.elements.btnClearWorkshop.find(".btn-label").text("scout " + workshopName);
+				this.elements.btnClearWorkshop.find(".btn-label").text(Text.t("ui.exploration.clear_workshop_action_label", { name: workshopName }));
 			}
 
 			// resource heap
@@ -302,7 +302,7 @@ define([
 			GameGlobals.uiFunctions.toggle(this.elements.btnScavengeHeap, showHeap);
 			if (showHeap) {
 				let heapName = TextConstants.getHeapDisplayName(featuresComponent.heapResource, featuresComponent);
-				this.elements.btnScavengeHeap.find(".btn-label").text("scavenge " + heapName);
+				this.elements.btnScavengeHeap.find(".btn-label").text(Text.t("ui.exploration.scavenge_heap_action_label", { name: heapName }));
 			}
 
 			GameGlobals.uiFunctions.slideToggleIf("#out-locales", null, this.getVisibleLocales().length > 0, 200, 0);
@@ -407,8 +407,8 @@ define([
 			let vial = GameGlobals.playerHelper.getItemByBaseID("consumable_corrosive");
 			if (vial) actions.push("use_item_" + vial.id);
 			
-			let title = "Toll gate";
-			let msg = "Some gangsters are lounging about a makeshift barricade. They want you to pay for passage.";
+			let title = Text.t("ui.exploration.toll_gate_popup_title");
+			let msg = Text.t("ui.exploration.toll_gate_popup_message");
 			GameGlobals.uiFunctions.showActionPopup(actions, title, msg);
 		},
 
@@ -432,10 +432,10 @@ define([
 			
 			if (isScouted) {
 				if (sectorStatus.graffiti) {
-					description += "There is a graffiti here: " + sectorStatus.graffiti;
+					description += Text.t("ui.exploration.sector_graffiti_description", { text: sectorStatus.graffiti });
 					description += "</p><p>";
 				} else if (featuresComponent.graffiti) {
-					description += "There is a graffiti here: " + Text.t(featuresComponent.graffiti);
+					description += Text.t("ui.exploration.sector_graffiti_description", { text: Text.t(featuresComponent.graffiti) });
 					description += "</p><p>";
 				}
 			}
@@ -454,19 +454,19 @@ define([
 
 			// light / darkness description
 			if (featuresComponent.sunlit >= 1) {
-				if (hasVision) desc += "The area is swathed in relentless <span class='hl-functionality'>daylight</span>. ";
-				else desc += "The area is swathed in blinding <span class='hl-functionality'>sunlight</span>. ";
+				if (hasVision) desc += Text.t("ui.exploration.sector_light_daylight_description") + " ";
+				else desc += Text.t("ui.exploration.sector_light_sunlight_description") + " ";
 			} else if (featuresComponent.sunlit > 0) {
-				desc += "The area is illuminated by <span class='hl-functionality'>indirect sunlight</span> from a nearby sector. ";
+				desc += Text.t("ui.exploration.sector_light_indirect_sunlight_description") + " ";
 			} else {
 				if (sectorStatus.glowStickSeconds > -5) {
 					if (sectorStatus.glowStickSeconds < 5)
-						desc += "The glowstick fades out.";
+						desc += Text.t("ui.exploration.sector_light_glowstick_fading_description") + " ";
 					else
-						desc += "A glowstick casts a sickly <span class='hl-functionality'>light</span>.";
+						desc += Text.t("ui.exploration.sector_light_glowstick_description") + " ";
 				} else {
 					if (hasVision) desc += "";
-					else desc += "There is no <span class='hl-functionality'>light</span>. ";
+					else desc += Text.t("ui.exploration.sector_light_none_description") + " ";
 				}
 			}
 
@@ -487,7 +487,7 @@ define([
 					if (locale.type == localeTypes.tradingpartner) {
 						var partner = TradeConstants.getTradePartner(campOrdinal);
 						if (partner) {
-							desc += "<span class='hl-functionality'>" + partner.name + "</span> is located here. ";
+							desc += Text.t("ui.exploration.sector_locale_trading_partner_description", { name: partner.name }) + " ";
 						}
 					}
 				}
@@ -500,18 +500,18 @@ define([
 			switch (featureType) {
 				case WorldConstants.FEATURE_HOLE_COLLAPSE_EDGE:
 					let directionToCollapse = GameGlobals.levelHelper.getDirectionToFeature(sector, WorldConstants.FEATURE_HOLE_COLLAPSE);
-					return "The area to the " + directionToCollapse + " has collapsed.";
+					return Text.t("ui.exploration.sector_world_feature_collapse_edge_description", { direction: PositionConstants.getDirectionDisplayName(directionToCollapse) });
 				case WorldConstants.FEATURE_HOLE_WELL_EDGE:
 					let directionToWell = GameGlobals.levelHelper.getDirectionToFeature(sector, WorldConstants.FEATURE_HOLE_WELL);
-					return "The area is lit by a nearby sunwell.";
+					return Text.t("ui.exploration.sector_world_feature_well_edge_description");
 				case WorldConstants.FEATURE_HOLE_MOUNTAIN_EDGE:
 					let directionToMountain = GameGlobals.levelHelper.getDirectionToFeature(sector, WorldConstants.FEATURE_HOLE_MOUNTAIN);
-					return "A mountain interrupts the City to the " + PositionConstants.getDirectionName(directionToMountain);
+					return Text.t("ui.exploration.sector_world_feature_mountain_edge_description", { direction: PositionConstants.getDirectionDisplayName(directionToMountain) }) + " ";
 				case WorldConstants.FEATURE_STRUCTURE_PILLAR:
-					return "The area is dominated by a massive concrete pillar, one of the great spines of the City. ";
+					return Text.t("ui.exploration.sector_world_feature_pillar_description") + " ";
 				case WorldConstants.FEATURE_TRAIN_TRACKS_NEW:
 				case WorldConstants.FEATURE_TRAIN_TRACKS_OLD:
-					return "The area is crossed by train tracks."
+					return Text.t("ui.exploration.sector_world_feature_train_tracks_description");
 				default:
 					return "";
 			}
@@ -530,7 +530,8 @@ define([
 			var description = "";
 
 			if (isScouted && featuresComponent.hasSpring) {
-				description += "There is a <span class='hl-functionality'>" + TextConstants.getSpringName(featuresComponent) + "</span> here. ";
+				let springName = TextConstants.getSpringName(featuresComponent);
+				description += Text.t("ui.exploration.sector_features_spring_description", { name: springName, article: Text.getArticle(springName) }) + " ";
 			}
 
 			if (isScouted) {
@@ -538,15 +539,15 @@ define([
 				let canTrap = featuresComponent.resourcesCollectable.food > 0;
 				
 				if (canBucket && canTrap) {
-					description += "Both <span class='hl-functionality'>water</span> and <span class='hl-functionality'>food</span> can be collected here. ";
+					description += Text.t("ui.exploration.sector_features_collect_water_and_food_description") + " ";
 				} else if (canBucket) {
 					if (featuresComponent.sunlit) {
-						description += "It looks like <span class='hl-functionality'>rainwater</span> could be collected here. ";
+						description += Text.t("ui.exploration.sector_features_collect_rainwater_description") + " ";
 					} else {
-						description += "There is a bit of <span class='hl-functionality'>water</span> leaking here that could be collected. ";
+						description += Text.t("ui.exploration.sector_features_collect_water_leak_description") + " ";
 					}
 				} else if (canTrap) {
-					description += "It might be worthwhile to install <span class='hl-functionality'>traps</span> here. ";
+					description += Text.t("ui.exploration.sector_features_collect_food_description") + " ";
 				}
 
 				if (featuresComponent.heapResource) {
@@ -556,9 +557,9 @@ define([
 						"</span>";
 					let resourceDisplayName = TextConstants.getResourceDisplayName(featuresComponent.heapResource);
 					if (sectorStatus.getHeapScavengedPercent() >= 100) {
-						description += "There is " + heapDisplayName + ", but it has been picked clean. ";
+						description += Text.t("ui.exploration.sector_features_heap_scavenged_description", { heap: heapDisplayName }) + " ";
 					} else {
-						description += "There is " + heapDisplayName + ", which can be scavenged for " + resourceDisplayName + ". ";
+						description += Text.t("ui.exploration.sector_features_heap_default_description", { heap: heapDisplayName, resource: resourceDisplayName }) + " ";
 					}
 				}
 			}
@@ -578,28 +579,30 @@ define([
 					let spotID = featuresComponent.examineSpots[i];
 					let spotDef = StoryConstants.getSectorExampineSpot(spotID);
 					if (!spotDef) continue;
-					description += "There is a " + Text.t(spotDef.nameKey) + " here. ";
+					let spotName = Text.t(spotDef.nameKey);
+					description += Text.t("ui.exploration.sector_features_examine_spot_description", { name: spotName, article: Text.getArticle(spotName) }) + " ";
 				}
 			}
 
 			if (isScouted && workshopComponent && workshopComponent.isClearable) {
 				var workshopName = TextConstants.getWorkshopName(workshopComponent.resource);
 				var workshopControl = sectorControlComponent.hasControlOfLocale(LocaleConstants.LOCALE_ID_WORKSHOP);
-				var workshopStatus = workshopControl ? "cleared for use" : "not cleared";
-				description += "There is <span class='hl-functionality'>" + Text.addArticle(workshopName) + "</span> here (" + workshopStatus + "). ";
+				var workshopStatus = workshopControl ? Text.t("ui.exploration.sector_features_workshop_status_cleared") : Text.t("ui.exploration.sector_features_workshop_status_not_cleared");
+				let workshopDisplayName = "<span class='hl-functionality'>" + Text.addArticle(workshopName) + "</span>";
+				description += Text.t("ui.exploration.sector_features_workshop_description", { workshop: workshopDisplayName, status: workshopStatus }) + " ";
 			}
 
 			if (isScouted && improvements.getCount(improvementNames.greenhouse) > 0) {
-				description += "There is a <span class='hl-functionality'>greenhouse</span> here. ";
+				description += Text.t("ui.exploration.sector_features_greenhouse_description") + " ";
 			}
 			
 			let luxuryResource = GameGlobals.sectorHelper.getLuxuryResourceOnSector(this.playerLocationNodes.head.entity, true);
 			if (isScouted && luxuryResource) {
-				description += "There is a source of <span class='hl-functionality'>" + TribeConstants.getLuxuryDisplayName(luxuryResource) + "</span> here. ";
+				description += Text.t("ui.exploration.sector_features_luxury_resource_description", { name: TribeConstants.getLuxuryDisplayName(luxuryResource) }) + " ";
 			}
 			
 			if (isScouted && GameGlobals.levelHelper.isFirstScoutedSectorWithFeatureOnLevel(this.playerLocationNodes.head.entity, "hasTradeConnectorSpot")) {
-				description += "There is space here for a bigger building project. ";
+				description += Text.t("ui.exploration.sector_features_trade_connector_description") + " ";
 			}
 
 			return description;
@@ -630,7 +633,7 @@ define([
 			// Camp
 			if (isScouted && hasVision && !hasCampHere && !hasCampOnLevel) {
 				if (featuresComponent.canHaveCamp() && !hasEnemies && !passagesComponent.passageUp && !passagesComponent.passageDown)
-					description += "This would be a good place for a <span class='hl-functionality'>camp</span>. ";
+					description += Text.t("ui.exploration.sector_status_camp_suggestion_description") + " ";
 			}
 
 			return description;
@@ -700,7 +703,7 @@ define([
 			// Blockers n/s/w/e
 			for (let i in PositionConstants.getLevelDirections()) {
 				var direction = PositionConstants.getLevelDirections()[i];
-				var directionName = PositionConstants.getDirectionName(direction);
+				var directionName = PositionConstants.getDirectionDisplayName(direction);
 				var blocker = passagesComponent.getBlocker(direction);
 
 				if (blocker) {
@@ -714,32 +717,42 @@ define([
 							case MovementConstants.BLOCKER_TYPE_DEBRIS:
 							case MovementConstants.BLOCKER_TYPE_WASTE_TOXIC:
 							case MovementConstants.BLOCKER_TYPE_WASTE_RADIOACTIVE:
-								description += "Passage to the " + directionName + " is blocked by <span class='hl-functionality'>" + blockerName + "</span>. ";
+								description += Text.t("ui.exploration.sector_movement_blocked_description", { direction: directionName, blocker: blockerName }) + " ";
 								break;
 							default:
-								description += "Passage to the " + directionName + " is blocked by a <span class='hl-functionality'>" + blockerName + "</span>. ";
+								description += Text.t("ui.exploration.sector_movement_blocked_with_article_description", { direction: directionName, blocker: blockerName, article: Text.getArticle(blockerName) }) + " ";
 								break;
 						}
 					} else {
 						if (blocker.type == MovementConstants.BLOCKER_TYPE_DEBRIS) {
-							description += "Debris to the " + directionName + " has been cleared away. ";
+							description += Text.t("ui.exploration.sector_movement_debris_cleared_description", { direction: directionName }) + " ";
 						} else if (blocker.type == MovementConstants.BLOCKER_TYPE_EXPLOSIVES) {
-							description += "Old explosives to the " + directionName + " have been cleared away. ";
+							description += Text.t("ui.exploration.sector_movement_explosives_cleared_description", { direction: directionName }) + " ";
 						} else if (blocker.type == MovementConstants.BLOCKER_TYPE_GANG) {
 							let gang = GameGlobals.levelHelper.getGang(position, direction);
 							if (gang) {
-								description += "A " + blockerName + " to the " + directionName + " has been " + TextConstants.getUnblockedVerb(blocker.type) + ". ";
+								description += this.getBlockerClearedDescription(blockerName, directionName, TextConstants.getUnblockedVerb(blocker.type)) + " ";
 							} else {
 								log.w("gang blocker but no gang component at " + position, this);
 							}
 						} else {
-							description += "A " + blockerName + " to the " + directionName + " has been " + TextConstants.getUnblockedVerb(blocker.type, isDisabled) + ". ";
+							description += this.getBlockerClearedDescription(blockerName, directionName, TextConstants.getUnblockedVerb(blocker.type, isDisabled)) + " ";
 						}
 					}
 				}
 			}
 
 			return description;
+		},
+
+		getBlockerClearedDescription: function (blockerName, directionName, unblockedVerb) {
+			let params = {
+				blocker: blockerName,
+				article: Text.capitalize(Text.getArticle(blockerName)),
+				direction: directionName,
+				verb: unblockedVerb,
+			};
+			return Text.t("ui.exploration.sector_movement_blocker_cleared_description", params);
 		},
 
 		getDangerDescription: function (isScouted, featuresComponent, hasCampOnLevel) {
@@ -755,7 +768,8 @@ define([
 
 			if (hasEnemies) {
 				if (isScouted) {
-					enemyDesc = "This area is " + TextConstants.getEnemyText(enemiesComponent.possibleEnemies, sectorControlComponent).toLowerCase() + ". ";
+					let enemyText = TextConstants.getEnemyText(enemiesComponent.possibleEnemies, sectorControlComponent).toLowerCase();
+					enemyDesc = Text.t("ui.exploration.sector_danger_enemies_description", { enemies: enemyText }) + " ";
 				}
 			} else if (isScouted) {
 				enemyDesc += Text.t("ui.exploration.sector_status_no_enemies_description");
@@ -769,27 +783,27 @@ define([
 					switch (levelComponent.notCampableReason) {
 						case LevelConstants.UNCAMPABLE_LEVEL_TYPE_RADIATION:
 							if (inhabited && featuresComponent.wear < 6)
-								notCampableDesc = "Many entrances have big yellow warning signs on them, with the text 'KEEP OUT' and a <span class='hl-functionality'>radiation</span> sign. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_radiation_signs_description") + " ";
 							else if (inhabited && featuresComponent.buildingDensity > 5)
-								notCampableDesc = "Walls are covered in graffiti warning about <span class='hl-functionality'>radiation</span>. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_radiation_graffiti_description") + " ";
 							else
-								notCampableDesc = "There is an eerie air as if the place has been <span class='hl-functionality'>abandoned</span> in a hurry. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_radiation_abandoned_description") + " ";
 							break;
 
 						case LevelConstants.UNCAMPABLE_LEVEL_TYPE_POLLUTION:
 							if (inhabited && featuresComponent.wear < 6)
-								notCampableDesc = "Many entrances have big red warning signs on them with a <span class='hl-functionality'>skull sign</span> and the text 'KEEP OUT'. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_pollution_signs_description") + " ";
 							else if (inhabited && featuresComponent.buildingDensity > 5)
-								notCampableDesc = "Walls are covered in graffiti warning about some kind of <span class='hl-functionality'>pollution</span>. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_pollution_graffiti_description") + " ";
 							else
-								notCampableDesc = "A <span class='hl-functionality'>noxious smell</span> hangs in the air. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_pollution_smell_description") + " ";
 							break;
 
 						case LevelConstants.UNCAMPABLE_LEVEL_TYPE_SUPERSTITION:
 							if (inhabited)
-								notCampableDesc = "There aren't any signs of recent human <span class='hl-functionality'>habitation</span>. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_superstition_inhabited_description") + " ";
 							else
-								notCampableDesc = "An unnerving <span class='hl-functionality'>silence</span> blankets the streets. ";
+								notCampableDesc = Text.t("ui.exploration.sector_danger_superstition_silence_description") + " ";
 							break;
 					}
 				}
@@ -800,23 +814,23 @@ define([
 			var hazardDesc = "";
 			if (hasHazards) {
 				if (hazards.radiation > 0) {
-					hazardDesc += "This place is <span class='hl-functionality'>radioactive</span> (" + hazards.radiation + "). ";
+					hazardDesc += Text.t("ui.exploration.sector_hazard_radiation_description", { value: hazards.radiation }) + " ";
 				}
 				if (hazards.poison > 0) {
-					hazardDesc += "This place is dangerously <span class='hl-functionality'>polluted</span> (" + hazards.poison + "). ";
+					hazardDesc += Text.t("ui.exploration.sector_hazard_poison_description", { value: hazards.poison }) + " ";
 				}
 				if (hazards.cold > 0) {
-					let coldAdjective = hazards.cold < 20 ? "quite" : hazards.cold < 50 ? "very" : "extremely";
-					hazardDesc += "It's " + coldAdjective + " <span class='hl-functionality'>cold</span> here (" + hazards.cold + "). ";
+					let coldKey = hazards.cold < 20 ? "ui.exploration.sector_hazard_cold_low_description" : hazards.cold < 50 ? "ui.exploration.sector_hazard_cold_medium_description" : "ui.exploration.sector_hazard_cold_high_description";
+					hazardDesc += Text.t(coldKey, { value: hazards.cold }) + " ";
 				}
 				if (hazards.flooded > 0) {
-					hazardDesc += "This place is <span class='hl-functionality'>flooded</span>. ";
+					hazardDesc += Text.t("ui.exploration.sector_hazard_flooded_description") + " ";
 				}
 				if (hazards.debris > 0) {
-					hazardDesc += "It difficult to move around here due to the amount of <span class='hl-functionality'>debris</span>.";
+					hazardDesc += Text.t("ui.exploration.sector_hazard_debris_description") + " ";
 				}
 				if (hazards.territory > 0) {
-					hazardDesc += "This sector is <span class='hl-functionality'>gang territory</span>.";
+					hazardDesc += Text.t("ui.exploration.sector_hazard_territory_description") + " ";
 				}
 			}
 
@@ -921,7 +935,7 @@ define([
 		createLocaleListItem: function () {
 			let li = {};
 			let button = "<button class='action multiline btn-main'></button>";
-			let investigateButton = "<button class='action multiline btn-secondary'>Investigate</button>";
+			let investigateButton = "<button class='action multiline btn-secondary'>" + Text.t("game.actions.investigate_locale_name") + "</button>";
 			let info = "<span class='p-meta'></span";
 			li.$root = $("<tr><td>" + button + investigateButton + "</td><td>" + info + "</td></tr>");
 			li.$button = li.$root.find("button.btn-main");
@@ -955,21 +969,21 @@ define([
 				if (showInvestigate) {
 					let investigatedPercent = data.investigatedPercent;
 					if (investigatedPercent >= 100) {
-						info += "Fully investigated";
+						info += Text.t("ui.exploration.locale_fully_investigated_label");
 					} else {
-						info += UIConstants.roundValue(investigatedPercent) + "% investigated";
+						info += Text.t("ui.exploration.locale_investigated_percent_label", { value: UIConstants.roundValue(investigatedPercent) });
 					}
 				} else if (locale.type == localeTypes.tradingpartner) {
 					let partner = TradeConstants.getTradePartner(data.campOrdinal);
 					if (partner) {
-						info += "Already scouted (" + partner.name + ")";
+						info += Text.t("ui.exploration.locale_already_scouted_with_name_label", { name: partner.name });
 					} else {
-						info += "Already scouted";
+						info += Text.t("ui.action.disabled_reason_locale_already_scouted");
 					}
 				} else if (locale.luxuryResource != null) {
-					info += "Already scouted (" + TribeConstants.getLuxuryDisplayName(locale.luxuryResource) + ")";
+					info += Text.t("ui.exploration.locale_already_scouted_with_name_label", { name: TribeConstants.getLuxuryDisplayName(locale.luxuryResource) });
 				} else {
-					info += "Already scouted";
+					info += Text.t("ui.action.disabled_reason_locale_already_scouted");
 				}
 			}
 
@@ -1029,17 +1043,17 @@ define([
 				if (blocker.type === MovementConstants.BLOCKER_TYPE_GAP) return;
 				if (movementOptionsComponent.canMoveToDirection(direction)) return;
 
-				let directionName = PositionConstants.getDirectionName(direction, true);
+				let directionName = PositionConstants.getDirectionDisplayName(direction, true);
 
 				if (blocker.type === MovementConstants.BLOCKER_TYPE_TOLL_GATE) {
-					let button = $("<button>approach toll gate (" + directionName + ")</button>");
+					let button = $("<button>" + Text.t("ui.exploration.approach_toll_gate_action_label", { direction: directionName }) + "</button>");
 					button.data("direction", direction);
 					button.click(ExceptionHandler.wrapClick((e) => sys.onApproachTollGateButtonClicked(e)));
 					$("#container-out-actions-movement-related").append(button);
 				} else {
 					let action = blocker.actionBaseID + "_" + direction;
 					let gangComponent = GameGlobals.levelHelper.getGangComponent(position, direction);
-					let description = TextConstants.getMovementBlockerAction(blocker, enemiesComponent, gangComponent) + " (" + directionName + ")";
+					let description = TextConstants.getMovementBlockerAction(blocker, enemiesComponent, gangComponent) + " " + Text.t("ui.common.value_detail_postfix", { value: directionName });
 					let button = "<button class='action' action='" + action + "'>" + description + "</button>";
 					$("#container-out-actions-movement-related").append(button);
 				}

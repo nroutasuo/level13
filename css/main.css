@@ -1269,6 +1269,12 @@ ul.tabs li span {
 .settings-entry {
   display: block;
 }
+#language-selection {
+  margin-bottom: 0.5em;
+}
+#language-selection label {
+  margin-right: 0.5em;
+}
 .hotkey-list-item {
   display: flex;
   gap: 5px;

@@ -8,7 +8,8 @@ define(['ash', 'text/Text', 'game/GameGlobals', 'game/GlobalSignals', 'game/cons
             textSources: {
                 default: { language: "default", source: "/strings/strings.json", name: "Default" },
                 EN_GB: { language: "EN_GB", source: "/strings/strings.json", name: "English" },
-                FI_FI: { language: "FI_FI", source: "/strings/strings-fi.json", name: "suomi" },
+                ES_ES: { language: "ES_ES", source: "/strings/strings-es.json", name: "Español" },
+                FI_FI: { language: "FI_FI", source: "/strings/strings-fi.json", name: "suomi", isDebugOnly: true },
             },
     
             isSupportedLanguage: function (language) {

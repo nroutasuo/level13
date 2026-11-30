@@ -417,11 +417,11 @@ define(['ash', 'text/Text', 'game/constants/TextConstants', 'game/constants/Item
 			var itemDetails = "";
 			switch (itemVO.id) {
 				case ItemConstants.itemDefinitions.light[0].id:
-					itemDetails = " Light will make scavenging safer.";
+					itemDetails = " " + Text.t("ui.log.craft_item_light_hint");
 					break;
 			}
 			let itemName = ItemConstants.getItemDisplayName(itemVO);
-			return "Made " + Text.addArticle(itemName).toLowerCase() + "." + itemDetails;
+			return Text.t("ui.log.craft_item_message", { item: Text.addArticle(itemName).toLowerCase() }) + itemDetails;
 		},
 
 	}

@@ -185,7 +185,7 @@ function (Ash, Text, UIList, MathUtils, GameGlobals, GlobalSignals, LogConstants
 			li.$root.attr("data-hasBeenShown", data.hasBeenShown);
 			li.$root.attr("data-markedAsSeen", data.markedAsSeen);
 			li.$spanMsg.text(message);
-			li.$spanTime.text(UIConstants.getTimeSinceText(timestamp) + " ago");
+			li.$spanTime.text(UIConstants.getTimeAgoText(timestamp));
 			li.$spanLevel.toggle(hasPosition);
 			if (hasPosition) li.$spanLevel.text(Text.compose(positionTextVO));
 		},

@@ -1119,7 +1119,7 @@
 				textFragments.push(this.getDamagedBuildingDescriptionTextVO(sector, eventVO.damagedBuilding));
 			}
 
-			textFragments.push({ rawText: " (" + UIConstants.getTimeSinceText(campComponent.lastRaid.timestamp) + " ago)" });
+			textFragments.push({ rawText: " (" + UIConstants.getTimeAgoText(campComponent.lastRaid.timestamp) + ")" });
 			
 			let textVO = { textFragments: textFragments, delimiter: "ui.common.sentence_separator" };
 			return Text.compose(textVO);
@@ -1145,7 +1145,7 @@
 				textFragments.push({ textKey: "ui.camp.last_event_disabled_workers_message", textParams: { num: eventVO.workersDisabled } });
 			}
 
-			textFragments.push({ rawText: " (" + UIConstants.getTimeSinceText(eventVO.timestamp) + " ago)" });
+			textFragments.push({ rawText: " (" + UIConstants.getTimeAgoText(eventVO.timestamp) + ")" });
 			
 			let textVO = { textFragments: textFragments, delimiter: "ui.common.sentence_separator" };
 			return Text.compose(textVO);

@@ -1734,7 +1734,7 @@ define(['ash',
 			},
 
 			showInfoPopup: function (title, msg, buttonLabel, resultVO, callback, isMeta, isDismissable) {
-				if (!buttonLabel) buttonLabel = "Continue";
+				if (!buttonLabel) buttonLabel = Text.t("ui.common.continue_button_label");
 				let options = {
 					isMeta: isMeta,
 					isDismissable: isDismissable,
@@ -1745,7 +1745,7 @@ define(['ash',
 			showResultPopup: function (title, msg, resultVO, callback, options) {
 				options = options || {};
 				options.isDismissable = !resultVO || resultVO.isVisuallyEmpty();
-				this.popupManager.showPopup(title, msg, "Continue", false, resultVO, callback, null, options);
+				this.popupManager.showPopup(title, msg, Text.t("ui.common.continue_button_label"), false, resultVO, callback, null, options);
 			},
 
 			showActionPopup: function (action, title, msg) {
@@ -1760,7 +1760,7 @@ define(['ash',
 
 				title = title || actionName;
 				
-				this.popupManager.showPopup(title, msg, null, "Cancel", null, null, null, options);
+				this.popupManager.showPopup(title, msg, null, Text.t("ui.common.cancel_button_label"), null, null, null, options);
 			},
 
 			showConfirmation: function (msg, callback, isMeta) {
@@ -1778,7 +1778,7 @@ define(['ash',
 					isDismissable: false,
 				};
 				
-				this.popupManager.showPopup("Confirmation", msg, "Confirm", "Cancel", null, okCallback, cancelCallback, options);
+				this.popupManager.showPopup(Text.t("ui.common.confirmation_popup_title"), msg, Text.t("ui.common.confirm_button_label"), Text.t("ui.common.cancel_button_label"), null, okCallback, cancelCallback, options);
 			},
 
 			showQuestionPopup: function (title, msg, buttonLabel, cancelButtonLabel, callbackOK, callbackNo, isMeta) {
@@ -1811,14 +1811,14 @@ define(['ash',
 						return false;
 					}
 				};
-				let cancelButtonLabel = allowCancel ? "Cancel" : null;
+				let cancelButtonLabel = allowCancel ? Text.t("ui.common.cancel_button_label") : null;
 				let options = {
 					isMeta: false,
 					isDismissable: false,
 					isCloseable: false,
 				};
 				
-				this.popupManager.showPopup(title, msg, "Confirm", cancelButtonLabel, null, okCallback, null, options);
+				this.popupManager.showPopup(title, msg, Text.t("ui.common.confirm_button_label"), cancelButtonLabel, null, okCallback, null, options);
 
 				var uiFunctions = this;
 				var maxChar = 40;
