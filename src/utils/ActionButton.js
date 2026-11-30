@@ -12,6 +12,8 @@ define([
 
         context: "ActionButton",
 
+        numCallouts: 0,
+
         isButton: function (elem) {
             let $btn = $(elem);
             return $btn.parent().hasClass("container-btn-action");
@@ -65,7 +67,9 @@ define([
         createHotkeyIndicator: function ($btn, action) {
             let hotkey = GameGlobals.uiFunctions.getActionHotkey(action);
             if (hotkey) {
-                $btn.append("<div class='hotkey-hint hide-in-small-layout'>" + hotkey.displayKeyShort + "</div>");
+                // the visual hint would otherwise become part of the button's name ("Scavenge N"); expose it as a shortcut instead
+                $btn.append("<div class='hotkey-hint hide-in-small-layout' aria-hidden='true'>" + hotkey.displayKeyShort + "</div>");
+                $btn.attr("aria-keyshortcuts", GameGlobals.uiFunctions.getHotkeyAriaKeyShortcuts(hotkey));
             }
         },
 
@@ -92,8 +96,12 @@ define([
             let calloutClasses = "btn-callout";
             if (!content.hasContent) calloutClasses += " btn-callout-empty"
             
+            // the callout (description, costs, risks, disabled reason) is only shown on hover / focus - link it as the button's description
+            let calloutID = "btn-callout-" + (++this.numCallouts);
             $container.wrap('<div class="callout-container"></div>');
-            $container.after('<div class="' + calloutClasses + '"><div class="callout-arrow-up"></div><div class="btn-callout-content">' + content.content + '</div></div>');
+            $container.after('<div class="' + calloutClasses + '"><div class="callout-arrow-up"></div><div class="btn-callout-content" id="' + calloutID + '">' + content.content + '</div></div>');
+            let calloutContent = $container.siblings(".btn-callout").children(".btn-callout-content")[0];
+            if (content.hasContent && calloutContent) $btn.attr("aria-description", UIConstants.getVisibleText(calloutContent));
         },
 			
         getCalloutContent: function (action) {

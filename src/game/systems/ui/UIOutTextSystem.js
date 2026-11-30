@@ -42,6 +42,10 @@ define([
 					$(this).text(Text.t(key));
 				}
 			});
+			$.each($("[data-text-key-aria-label]"), function () {
+				let key = $(this).attr("data-text-key-aria-label");
+				$(this).attr("aria-label", Text.t(key));
+			});
 			GameGlobals.uiFunctions.updateTexts();
 		},
 
