@@ -344,13 +344,13 @@ define([
 			
 			rowHTML += "<td class='camp-overview-stats nowrap hide-in-small-layout'>";
 			rowHTML += "<span class='camp-overview-stats-evidence hide-in-small-layout info-callout-target info-callout-target-small'>";
-			rowHTML += "<span class='icon'><img src='img/stat-evidence.png' alt='evidence'/></span><span class='change-indicator'></span> ";
+			rowHTML += "<span class='icon'><img src='img/stat-evidence.png' alt='" + Text.t("game.stats.evidence_name") + "'/></span><span class='change-indicator'></span> ";
 			rowHTML += "</span> ";
 			rowHTML += "<span class='camp-overview-stats-rumours hide-in-small-layout info-callout-target info-callout-target-small'>";
-			rowHTML += "<span class='icon'><img src='img/stat-rumours.png' alt='rumours'/></span><span class='change-indicator'></span> ";
+			rowHTML += "<span class='icon'><img src='img/stat-rumours.png' alt='" + Text.t("game.stats.rumours_name") + "'/></span><span class='change-indicator'></span> ";
 			rowHTML += "</span>";
 			rowHTML += "<span class='camp-overview-stats-hope hide-in-small-layout info-callout-target info-callout-target-small'>";
-			rowHTML += "<span class='icon'><img src='img/stat-hope.png' alt='hope'/></span><span class='change-indicator'></span> ";
+			rowHTML += "<span class='icon'><img src='img/stat-hope.png' alt='" + Text.t("game.stats.hope_name") + "'/></span><span class='change-indicator'></span> ";
 			rowHTML += "</span>";
 			rowHTML += "</td>";
 

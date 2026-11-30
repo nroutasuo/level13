@@ -332,7 +332,7 @@ define(['ash',
 			if (!explorerVO.inParty && explorerVO.injuredTimer >= 0) {
 				let healIconDefault = "img/eldorado/icon_heal-dark.png";
 				let healIconSunlit = "img/eldorado/icon_heal.png";
-				div += "<img class='stat-icon img-themed' src='" + healIconDefault + "' data-src-sunlit='" + healIconSunlit + "' alt='healing'/>";
+				div += "<img class='stat-icon img-themed' src='" + healIconDefault + "' data-src-sunlit='" + healIconSunlit + "' alt='" + Text.t("ui.party.explorer_healing_icon_alt") + "'/>";
 			}
 
 			div += "<div class='npc-quest-indicator hidden'></div>";
@@ -352,8 +352,10 @@ define(['ash',
 			div += "<div class='interaction-options'>";
 			div += "<button class='action btn-narrow' action='" + talkAction + "'>" + talkLabel + "</button>";
 			div += "<table class='button-row-2'><tr>";
-			div += "<td><button class='action btn-mini' action='" + switchAction + "' aria-label='switch'>" + switchLabel + "</button></td>";
-			div += "<td><button class='action btn-mini' action='" + dismissAction + "' aria-label='dismiss'>" + dismissLabel + "</button></td>";
+			let switchAriaLabel = Text.t(explorerVO.inParty ? "ui.party.explorer_deselect_button_aria_label" : "ui.party.explorer_select_button_aria_label", { name: explorerVO.name });
+			let dismissAriaLabel = Text.t("ui.party.explorer_dismiss_button_aria_label", { name: explorerVO.name });
+			div += "<td><button class='action btn-mini' action='" + switchAction + "' aria-label='" + switchAriaLabel + "'>" + switchLabel + "</button></td>";
+			div += "<td><button class='action btn-mini' action='" + dismissAction + "' aria-label='" + dismissAriaLabel + "'>" + dismissLabel + "</button></td>";
 			div += "</tr></table>";
 
 			// hack to avoid temporary empty space in layout when changing to explorers tab
@@ -542,7 +544,7 @@ define(['ash',
 
 		createNPCPortrait: function () {
 			let div = "<div class='npc-portrait'>";
-			div += "<img src='' alt='npc-portrait' />";
+			div += "<img src='' alt='' />";
 			div += "<span class='npc-name'></span>";
 			div += "</div>";
 			return div;
@@ -1244,32 +1246,37 @@ define(['ash',
 
 			var interval = Math.floor(seconds / 31536000);
 			if (interval > 1) {
-				return interval + " years";
+				return Text.t("ui.common.time_years_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 2592000);
 			if (interval > 1) {
-				return interval + " months";
+				return Text.t("ui.common.time_months_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 86400);
 			if (interval > 1) {
-				return interval + " days";
+				return Text.t("ui.common.time_days_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 3600);
 			if (interval > 1) {
-				return interval + " hours";
+				return Text.t("ui.common.time_hours_value", { value: interval });
 			}
 			interval = Math.floor(seconds / 60);
 			if (interval > 1) {
-				return interval + " minutes";
+				return Text.t("ui.common.time_minutes_value", { value: interval });
 			}
 			if (interval === 1) {
-				return interval + " minute";
+				return Text.t("ui.common.time_one_minute_value");
 			}
 			if (seconds < 10) {
-				return "a few seconds";
+				return Text.t("ui.common.time_few_seconds_value");
 			}
 
-			return "less than a minute";
+			return Text.t("ui.common.time_less_than_minute_value");
+		},
+
+		// e.g. "5 minutes ago"
+		getTimeAgoText: function (date) {
+			return Text.t("ui.common.time_ago_template", { time: this.getTimeSinceText(date) });
 		},
 
 		getInGameDate: function (gameTime) {
@@ -1421,6 +1428,30 @@ define(['ash',
 			let classes = $e.attr("class");
 			if (classes) return "." + classes;
 			return "[unknown]";
+		},
+
+		// text content of an element, skipping parts hidden with inline display: none (callouts toggled with jQuery),
+		// even when the element itself is currently hidden
+		getVisibleText: function (element) {
+			let parts = [];
+			let walk = function (node) {
+				if (node.nodeType === Node.TEXT_NODE) {
+					parts.push(node.textContent);
+					return;
+				}
+				if (node.nodeType !== Node.ELEMENT_NODE) return;
+				if (node.style && node.style.display === "none") return;
+				if (node.tagName === "HR" || node.tagName === "BR") {
+					parts.push(" ");
+					return;
+				}
+				for (let i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
+				// separate callout items (costs, risks..) that are inline elements; keep inline text highlights as they are
+				let isInlineHighlight = node.tagName === "SPAN" && /(^|\s)(hl-|text-style)/.test(node.className || "");
+				if (!isInlineHighlight && node !== element) parts.push(" ");
+			};
+			walk(element);
+			return parts.join("").replace(/\s+/g, " ").trim();
 		},
 
 		isFocusable: function (element) {

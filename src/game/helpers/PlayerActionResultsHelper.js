@@ -1385,7 +1385,7 @@ define([
 					explorer = explorersComponent.getExplorerInPartyByType(ExplorerConstants.explorerType.SCOUT);
 				}
 
-				let displayName = explorer ? "<span class='hl-functionality'>" + explorer.name + "</span>" : Text.t("ui.exploration.explorer_bonus_default_name");
+				let displayName = explorer ? "<span class='hl-functionality'>" + explorer.name + "</span>" : Text.t("ui.action.explorer_bonus_default_name");
 				
 				let displayFinds = "";
 				let totalResources = resultVO.gainedResourcesFromExplorers.getTotal();
@@ -1427,12 +1427,12 @@ define([
 			if (GameGlobals.playerHelper.getPartyAbilityLevel(ExplorerConstants.abilityType.SCAVENGE_BLUEPRINTS) > 0) {
 				let explorer = explorersComponent.getExplorerInPartyByType(ExplorerConstants.explorerType.SCAVENGER);
 
-				let displayName = explorer ? "<span class='hl-functionality'>" + explorer.name + "</span>" : Text.t("ui.exploration.explorer_bonus_default_name");
-				let displayFinds = Text.t("ui.exploration.explorer_bonus_finds_blueprint");
+				let displayName = explorer ? "<span class='hl-functionality'>" + explorer.name + "</span>" : Text.t("ui.action.explorer_bonus_default_name");
+				let displayFinds = Text.t("ui.action.explorer_bonus_finds_blueprint");
 
 				if (resultVO.gainedBlueprintPiece && Math.random() < 0.75) {
 					div += "<div>";
-					div += Text.t("ui.exploration.explorer_bonus_message", { explorerName: displayName, finds: displayFinds });
+					div += Text.t("ui.action.explorer_bonus_message", { explorerName: displayName, finds: displayFinds });
 					div += "</div>";
 				}
 			}
@@ -1490,7 +1490,7 @@ define([
 						item.type !== ItemConstants.itemTypes.trade;
 					if (isInteresting) {
 						let itemName = ItemConstants.getItemDisplayName(item);
-						messages.push({ id: LogConstants.MSG_ID_FOUND_ITEM_FIRST, text: "Found " + Text.addArticle(itemName) + ".", addToPopup: true, addToLog: true });
+						messages.push({ id: LogConstants.MSG_ID_FOUND_ITEM_FIRST, text: Text.t("ui.log.found_item_first_message", { item: Text.addArticle(itemName) }), addToPopup: true, addToLog: true });
 					}
 				}
 			}

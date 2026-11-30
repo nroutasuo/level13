@@ -1,5 +1,6 @@
 define([
 	'ash',
+	'text/Text',
 	'utils/UIState',
 	'utils/UIList',
 	'utils/ValueCache',
@@ -11,7 +12,7 @@ define([
 	'game/components/sector/events/RecruitComponent',
 	'game/nodes/PlayerLocationNode',
 	'game/nodes/player/PlayerStatsNode',
-], function (Ash, UIState, UIList, ValueCache, GameGlobals, GlobalSignals, UIConstants, DialogueConstants, ExplorerConstants, RecruitComponent, PlayerLocationNode, PlayerStatsNode) {
+], function (Ash, Text, UIState, UIList, ValueCache, GameGlobals, GlobalSignals, UIConstants, DialogueConstants, ExplorerConstants, RecruitComponent, PlayerLocationNode, PlayerStatsNode) {
 
 	let UIOutExplorersSystem = Ash.System.extend({
 		
@@ -321,8 +322,8 @@ define([
 		
 		getFoundRecruitIcon: function () {
 			var sunlit = $("body").hasClass("sunlit");
-			var img = "<img src='img/eldorado/" + (sunlit ? "icon-star.png" : "icon-star-dark.png") + "' class='icon-ui-generic' alt='reward' />";
-			return "<span class='icon info-callout-target info-callout-target-small' description='met while exploring'>" + img + "<span>";
+			var img = "<img src='img/eldorado/" + (sunlit ? "icon-star.png" : "icon-star-dark.png") + "' class='icon-ui-generic' alt='" + Text.t("ui.party.recruit_met_while_exploring_description") + "' />";
+			return "<span class='icon info-callout-target info-callout-target-small' description='" + Text.t("ui.party.recruit_met_while_exploring_description") + "'>" + img + "<span>";
 		},
 		
 		getNumRecruits: function () {

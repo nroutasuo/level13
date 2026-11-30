@@ -1,17 +1,18 @@
 define([
 	'ash',
+	'text/Text',
 	'utils/UIList',
 	'game/GameGlobals',
 	'game/GlobalSignals',
 	'game/constants/GameConstants',
-], function (Ash, UIList, GameGlobals, GlobalSignals, GameConstants) {
+], function (Ash, Text, UIList, GameGlobals, GlobalSignals, GameConstants) {
 	
     let UIOutMetaPopupsSystem = Ash.System.extend({
 
         metaMessages: [],
 
 		constructor: function () {
-            this.showLanguageSelection = GameConstants.isDebugVersion;
+            this.showLanguageSelection = true;
             this.initElements();
 			return this;
 		},
@@ -33,12 +34,15 @@ define([
 			$("#settings-checkbox-sfx-enabled").change(() => sys.onSettingToggled());
 			$("#settings-checkbox-hotkeys-enabled").change(() => sys.onSettingToggled());
 			$("#settings-checkbox-hotkeys-numpad").change(() => sys.onSettingToggled());
+			$("#language-dropdown").change(() => sys.onLanguageSelected());
 
             let languageOptions = "";
             for (var key in GameGlobals.textLoader.textSources) {
                 if (key == "default") continue;
                 let source = GameGlobals.textLoader.textSources[key];
-                languageOptions += "<option value='" + key + "' id='language-dropdown-option-" + key + "'>" + source.name + "</option>";
+                if (source.isDebugOnly && !GameConstants.isDebugVersion) continue;
+                let lang = key.split("_")[0].toLowerCase();
+                languageOptions += "<option value='" + key + "' id='language-dropdown-option-" + key + "' lang='" + lang + "'>" + source.name + "</option>";
             }
 
             $("#language-dropdown").append(languageOptions);
@@ -84,7 +88,7 @@ define([
         showMetaMessage: function (message) {
             let text = message.text;
             if (!text) return;
-            GameGlobals.uiFunctions.showInfoPopup("System Message", text, "Continue");
+            GameGlobals.uiFunctions.showInfoPopup(Text.t("ui.meta.system_message_popup_title"), text, Text.t("ui.common.continue_button_label"));
         },
 
         refreshSettingsPopup: function () {
@@ -101,6 +105,7 @@ define([
             $("#settings-checkbox-hotkeys-numpad").parent().toggleClass("dimmed", !GameGlobals.gameState.settings.hotkeysEnabled);
             
             GameGlobals.uiFunctions.toggle($("#language-selection"), this.showLanguageSelection);
+            $("#language-dropdown").val(this.getCurrentLanguage());
         },
         
         updateHotkeyList: function () {
@@ -109,14 +114,14 @@ define([
                 for (let i = 0; i < GameGlobals.uiFunctions.hotkeys[code].length; i++) {
                     let hotkey = GameGlobals.uiFunctions.hotkeys[code][i];
 					if (hotkey.activeCondition && !hotkey.activeCondition()) continue;
-                    if (hotkey.isUniversal) continue;
+                    if (hotkey.isUniversal && !hotkey.showInList) continue;
                     let modifier = GameGlobals.uiFunctions.getActualHotkeyModifier(hotkey.modifier);
                     let hotkeyValue = "";
-                    if (modifier) hotkeyValue += modifier + " + ";
+                    if (modifier) hotkeyValue += GameGlobals.uiFunctions.getHotkeyModifierDisplayName(modifier) + " + ";
                     hotkeyValue += hotkey.displayKey;
                     let isDev = hotkey.isDev;
-                    let displayName = hotkey.description;
-                    let isDisabled = !GameGlobals.gameState.settings.hotkeysEnabled;
+                    let displayName = Text.t(hotkey.description);
+                    let isDisabled = !GameGlobals.gameState.settings.hotkeysEnabled && !hotkey.isUniversal;
                     hotkeyEntries.push({ displayName: displayName, value: hotkeyValue, isDisabled: isDisabled, isDev: isDev });
                 }
             }
@@ -154,10 +159,20 @@ define([
             }
         },
 
+        getCurrentLanguage: function () {
+            let language = GameGlobals.metaState.settings ? GameGlobals.metaState.settings.language : null;
+            return GameGlobals.textLoader.isSupportedLanguage(language) && language != "default" ? language : "EN_GB";
+        },
+
         getSelectedValidLanguage: function () {
             if (!this.showLanguageSelection) return null;
             let language = $("#language-dropdown").val();
             return GameGlobals.textLoader.isSupportedLanguage(language) ? language : null;
+        },
+
+        onLanguageSelected: function () {
+            this.saveSettings();
+            GlobalSignals.settingsChangedSignal.dispatch();
         },
 
         onSettingToggled: function () {

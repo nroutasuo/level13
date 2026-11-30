@@ -53,7 +53,7 @@ function (Ash, Text, UIList, MathUtils, GameGlobals, GlobalSignals, LogConstants
 
 		initElements: function () {
 			this.logList = UIList.create(this, $("#log ul"), this.createLogListItem, this.updateLogListItem, this.isLogListItemDataSame);
-			this.logListLatest = UIList.create(this, $("#log-latest ul"), this.createLogListItem, this.updateLogListItem, this.isLogListItemDataSame);
+			this.logListLatest = UIList.create(this, $("#log-latest ul"), this.createLatestLogListItem, this.updateLogListItem, this.isLogListItemDataSame);
 		},
 		
 		initAmbientMessages: function () {
@@ -162,6 +162,14 @@ function (Ash, Text, UIList, MathUtils, GameGlobals, GlobalSignals, LogConstants
 			return li;
 		},
 
+		// items in the (visually hidden) live region announced by screen readers: no time stamp, it would be announced before
+		// every message and its text keeps changing ("a few seconds ago" -> "less than a minute ago")
+		createLatestLogListItem: function () {
+			let li = this.createLogListItem();
+			li.$spanTime.attr("aria-hidden", "true");
+			return li;
+		},
+
 		updateLogListItem: function (li, data) {
 			let hasPosition = data.position != null;
 
@@ -185,7 +193,7 @@ function (Ash, Text, UIList, MathUtils, GameGlobals, GlobalSignals, LogConstants
 			li.$root.attr("data-hasBeenShown", data.hasBeenShown);
 			li.$root.attr("data-markedAsSeen", data.markedAsSeen);
 			li.$spanMsg.text(message);
-			li.$spanTime.text(UIConstants.getTimeSinceText(timestamp) + " ago");
+			li.$spanTime.text(UIConstants.getTimeAgoText(timestamp));
 			li.$spanLevel.toggle(hasPosition);
 			if (hasPosition) li.$spanLevel.text(Text.compose(positionTextVO));
 		},

@@ -573,7 +573,7 @@ function (Ash, TextData, ArrayUtils, MathUtils, ObjectUtils, DescriptionMapper, 
 		},
 
 		getCampTerm: function (isOutpost) {
-			return isOutpost ? "small camp" : "camp";
+			return isOutpost ? Text.t("ui.exploration.camp_term_outpost") : Text.t("ui.exploration.camp_term_camp");
 		},
 
 		getCampModifier: function (campComponent, improvementsComponent) {
@@ -736,7 +736,7 @@ function (Ash, TextData, ArrayUtils, MathUtils, ObjectUtils, DescriptionMapper, 
 			let style = featuresComponent.sectorStyle;
 
 			if (featuresComponent.ground && featuresComponent.buildingDensity < 6  && !hasHazards && type != SectorConstants.SECTOR_TYPE_INDUSTRIAL) {
-				key = "ui.exploration.spring_name_natural";
+				key = "ui.exploration.spring_name_nature";
 			} else if (featuresComponent.wear > 7 || featuresComponent.damage > 3) {
 				key = "ui.exploration.spring_name_damaged";
 			} else if (type == SectorConstants.SECTOR_TYPE_PUBLIC || style == SectorConstants.STYLE_CITTADINIAN) {
@@ -826,20 +826,20 @@ function (Ash, TextData, ArrayUtils, MathUtils, ObjectUtils, DescriptionMapper, 
 				var name = resourceNames[key];
 				var amount = resourcesScavengable.getResource(name);
 				if (amount > 0 && discoveredResources.indexOf(name) >= 0) {
-					var amountDesc = "scarce";
-					if (amount == WorldConstants.resourcePrevalence.RARE) amountDesc = "rare";
-					if (amount == WorldConstants.resourcePrevalence.DEFAULT) amountDesc = "scarce";
-					if (amount == WorldConstants.resourcePrevalence.COMMON) amountDesc = "common";
-					if (amount == WorldConstants.resourcePrevalence.ABUNDANT) amountDesc = "abundant";
+					var amountDesc = Text.t("ui.exploration.resource_prevalence_scarce");
+					if (amount == WorldConstants.resourcePrevalence.RARE) amountDesc = Text.t("ui.exploration.resource_prevalence_rare");
+					if (amount == WorldConstants.resourcePrevalence.DEFAULT) amountDesc = Text.t("ui.exploration.resource_prevalence_scarce");
+					if (amount == WorldConstants.resourcePrevalence.COMMON) amountDesc = Text.t("ui.exploration.resource_prevalence_common");
+					if (amount == WorldConstants.resourcePrevalence.ABUNDANT) amountDesc = Text.t("ui.exploration.resource_prevalence_abundant");
 					if (GameConstants.isDebugVersion) amountDesc += " " + Math.round(amount);
-					s += key + " (" + amountDesc + "), ";
+					s += this.getResourceDisplayName(name) + " (" + amountDesc + "), ";
 				} else if (amount > 0 && knownResources.indexOf(name) >= 0) {
-					s += key + " (??), ";
+					s += this.getResourceDisplayName(name) + " (??), ";
 				}
 			}
 			if (s.length > 0) return s.substring(0, s.length - 2);
-			else if (resourcesScavengable.getTotal() > 0) return "Unknown";
-			else return "None";
+			else if (resourcesScavengable.getTotal() > 0) return Text.t("ui.exploration.resources_unknown_value");
+			else return Text.t("ui.exploration.resources_none_value");
 		},
 		
 		getScaItemString: function (discoveredItems, knownItems, itemsScavengeable) {

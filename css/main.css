@@ -429,6 +429,12 @@ div.btn-callout:focus,
 div.info-callout:focus {
   display: block;
 }
+div.container-btn-action:has(button:focus-visible) + div.btn-callout {
+  display: block;
+}
+button[aria-disabled="true"] {
+  cursor: default;
+}
 .info-callout-target-side:hover + div.info-callout,
 .info-callout-target-side + div.info-callout:hover,
 .info-callout-target-side:focus + div.info-callout,
@@ -1268,6 +1274,12 @@ ul.tabs li span {
 }
 .settings-entry {
   display: block;
+}
+#language-selection {
+  margin-bottom: 0.5em;
+}
+#language-selection label {
+  margin-right: 0.5em;
 }
 .hotkey-list-item {
   display: flex;

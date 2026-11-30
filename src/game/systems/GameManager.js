@@ -544,7 +544,7 @@ define([
 				msg += "<p>" + Text.t("ui.meta.world_change_outro_default") + "</p>";
 			}
 
-			GameGlobals.uiFunctions.showInfoPopup("City Update", msg, null, null, cb, true, false);
+			GameGlobals.uiFunctions.showInfoPopup(Text.t("ui.meta.world_change_popup_title"), msg, null, null, cb, true, false);
 		},
 		
 		showSaveWarning: function (saveVersion) {
