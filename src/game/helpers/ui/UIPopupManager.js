@@ -34,6 +34,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, 
 		// - isDismissable (bool) - default derived from other params
 		// - forceShowInventoryManagement (bool) - default false
 		// - hideInventoryManagement (bool) - default false
+		// - hideEmptyResult (bool) - default false
 		// - setupCallback - callback to set up the popup before it's actually shown
 		// - onShownCallback - callback after the popup is visible
 		showPopup: function (title, msg, okButtonLabel, cancelButtonLabel, resultVO, okCallback, cancelCallback, options) {
@@ -46,6 +47,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, 
 			
 			let hasResult = resultVO && typeof resultVO !== 'undefined';
 			let showRewardsDiv = hasResult || forceShowInventoryManagement;
+			if (options.hideEmptyResult && resultVO.isVisuallyEmpty()) showRewardsDiv = false;
 			
 			let isDismissable = options.isDismissable || (typeof options.isDismissable == 'undefined' && !showRewardsDiv && !cancelButtonLabel);
 
@@ -91,6 +93,7 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, 
 			$("#common-popup .buttonbox").empty();
 
 			if (!action) {
+				okButtonLabel = okButtonLabel || "ui.common.continue_button_label";
 				let okButtonLabelText = Text.t(TextConstants.getTextFragmentVO(okButtonLabel));
 				$("#common-popup .buttonbox").append("<button id='info-ok' class='action'>" + okButtonLabelText + "</button>");
 				$("#info-ok").attr("action", showRewardsDiv ? "accept_inventory" : null);

@@ -323,7 +323,6 @@ define([
 
 		update: function (time) {
 			if (!this.currentLocationNodes.head) return;
-			if (GameGlobals.gameState.uiStatus.isHidden) return;
 			
 			if (GameGlobals.gameState.isLaunchCompleted) {
 				this.updateEndingView();
@@ -1555,7 +1554,7 @@ define([
 		onPlayerEnteredCamp: function () {
 			this.queueResourceBarUpdate();
 			this.updateCurrency();
-			this.queueResourceUpdate(0.25);
+			this.updateResources(true);
 			this.updateExplorers();
 			GameGlobals.uiFunctions.scrollToTabTop();
 		},

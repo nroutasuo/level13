@@ -1664,6 +1664,7 @@ define(['ash',
 		},
 
 		handleOutActionResultsInternal: function (action, messages, showResultPopup, hasCustomReward, successCallback, failCallback, options) {
+			options = options || {};
 			let logMsgId = messages.id || LogConstants.getUniqueID();
 			
 			let playerActionFunctions = this;
@@ -1676,6 +1677,7 @@ define(['ash',
 				// if fled (either before fight or mid-fight)
 				let fleeRewards = GameGlobals.playerActionResultsHelper.getResultVOByAction("flee");
 				let fleeMessages = { addToLog: false, msgSuccess: messages.msgFlee };
+				options.hideEmptyResult = true;
 				playerActionFunctions.handleActionRewards("flee", fleeRewards, fleeMessages, successCallback, showResultPopup, options);
 				if (messages.addToLog && messages.msgFlee) GameGlobals.playerHelper.addLogMessage(logMsgId, messages.msgFlee);
 				if (failCallback) failCallback();
