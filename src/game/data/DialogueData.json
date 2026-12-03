@@ -13329,7 +13329,12 @@
 				{
 					"key": "story.dialogue.locale_story_fall_depot_p3",
 					"result": {
-						"action": "scout_locale_u"
+						"gainedItems": [
+							"cache_food_2",
+							"cache_food_2",
+							"cache_water_2",
+							"cache_water_2"
+						]
 					}
 				}
 			]

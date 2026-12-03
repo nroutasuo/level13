@@ -413,6 +413,11 @@ define([
 		getScoutLocaleRewards: function (localeVO) {
 			let rewards = new ResultVO("scout");
 
+			if (!localeVO) {
+				log.w("no locale found for getScoutLocaleRewards", this);
+				return rewards;
+			}
+
 			let localeCategory = localeVO.getCategory();
 			let sector = this.playerLocationNodes.head.entity;
 			let playerPos = this.playerLocationNodes.head.position;
@@ -520,6 +525,11 @@ define([
 
 		getInvestigateLocaleRewards: function (localeVO) {
 			let rewards = new ResultVO("investigate_locale");
+
+			if (!localeVO) {
+				log.w("no locale found for getInvestigateLocaleRewards", this);
+				return rewards;
+			}
 
 			let sectorStatus = this.playerLocationNodes.head.entity.get(SectorStatusComponent);
 			
