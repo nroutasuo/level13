@@ -42,10 +42,12 @@ button.btn-wide {
 button.btn-x-wide {
   width: 180pt;
 }
-button.btn-narrow {
+button.btn-narrow,
+button.btn-narrow-or-compact {
   width: 80pt;
 }
-button.btn-compact {
+button.btn-compact,
+.layout-small button.btn-narrow-or-compact {
   width: auto;
   min-width: 2.5em;
   padding: 8px 10px;
@@ -1468,6 +1470,11 @@ span.improvement-badge.improvement-upgrade-level {
   margin: 2px;
   position: relative;
 }
+.layout-small .npc-container {
+  min-width: 40px;
+  max-width: 100%;
+  margin: 0px;
+}
 .npc-container-mini {
   width: 36px;
   height: 36px;
@@ -1888,7 +1895,7 @@ ul.tabs {
   z-index: 5;
   top: 0;
   left: 0;
-  padding: 10px 0px;
+  padding: 10px 0px 2px 0px;
   width: 100%;
 }
 #mobile-header img.stat-icon {
@@ -1898,7 +1905,7 @@ ul.tabs {
 .mobile-header-section {
   display: flex;
   justify-content: center;
-  padding: 3px;
+  padding: 3px 1px;
   flex-wrap: wrap;
 }
 #mobile-header-notification-container {

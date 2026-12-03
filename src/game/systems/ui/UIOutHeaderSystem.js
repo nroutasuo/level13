@@ -1180,10 +1180,10 @@ define([
 		updateLayout: function () {
 			let isSmallLayout = this.elements.body.hasClass("layout-small");
 			let isInCamp = GameGlobals.playerHelper.isInCamp();
-			let isInCampTab = GameGlobals.gameState.uiStatus.currentTab === GameGlobals.uiFunctions.elementIDs.tabs.camp;
 			GameGlobals.uiFunctions.toggle("#mobile-header-status", isSmallLayout && !isInCamp);
+			GameGlobals.uiFunctions.toggle("#mobile-header-camp", isSmallLayout && isInCamp);
 			GameGlobals.uiFunctions.toggle("#mobile-header-camp-res", isSmallLayout && isInCamp);
-			let padding = isSmallLayout ? Math.ceil($("#mobile-header").height()) + 20 : 15;
+			let padding = isSmallLayout ? Math.ceil($("#mobile-header").height()) + 15 : 15;
 			$("#unit-main").css("padding-top", padding + "px");
 			$("#log-container").css("padding-top", (padding + 10) + "px");
 		},

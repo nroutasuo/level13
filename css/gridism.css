@@ -108,7 +108,7 @@
     }
   
 	.limit-height {
-		max-height: 200px;
+		max-height: 600px;
 		width: 100%;
 		max-width: 100% !important;
 		position: static;
@@ -123,6 +123,7 @@
 		left: 0;
 		top: inherit !important;
 	}
+	
 	dl {
 		padding: 0 10em 0 0 !important;
 	}
@@ -151,10 +152,12 @@
 		margin: 4px 0 -1px 0;
 		border-bottom-width: 1px !important;
 		top: 0;
+		max-width: 2.5em;
 	}
   
 	ul#switch-tabs li.selected {
 		padding-bottom: 7px;
+		max-width: initial !important;
 	}
 	
 	ul#switch-tabs {
