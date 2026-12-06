@@ -490,6 +490,11 @@ define(['ash',
 					icons.push("img/characters/animal_dog_03.png");
 					icons.push("img/characters/animal_dog_04.png");
 					icons.push("img/characters/animal_dog_05.png");
+					icons.push("img/characters/animal_dog_06.png");
+					icons.push("img/characters/animal_dog_07.png");
+					icons.push("img/characters/animal_dog_08.png");
+					icons.push("img/characters/animal_dog_09.png");
+					icons.push("img/characters/animal_dog_10.png");
 					break;
 				case ExplorerConstants.animalType.RAVEN:
 					icons.push("img/characters/animal_bird.png");
