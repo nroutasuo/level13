@@ -107,7 +107,10 @@ define(['ash', 'game/GameGlobals', 'game/GlobalSignals', 'game/constants/PlayerA
 			$button.toggleClass("btn-disabled-resources", !disabledVision && !disabledBasic && disabledResources);
 			$button.toggleClass("btn-disabled-cooldown", disabledCooldown || disabledDuration);
 			
-			$button.attr("disabled", showDisabled);
+			// aria-disabled instead of disabled: disabled buttons stay focusable so keyboard and screen reader users
+			// can still find them and hear why they are disabled (clicks are blocked in UIFunctions)
+			$button.removeAttr("disabled");
+			$button.attr("aria-disabled", showDisabled ? "true" : "false");
 			
 			if (wasDisabled != isDisabled) {
 				if (action) {

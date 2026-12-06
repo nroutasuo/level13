@@ -1472,6 +1472,30 @@ define(['ash',
 			return "[unknown]";
 		},
 
+		// text content of an element, skipping parts hidden with inline display: none (callouts toggled with jQuery),
+		// even when the element itself is currently hidden
+		getVisibleText: function (element) {
+			let parts = [];
+			let walk = function (node) {
+				if (node.nodeType === Node.TEXT_NODE) {
+					parts.push(node.textContent);
+					return;
+				}
+				if (node.nodeType !== Node.ELEMENT_NODE) return;
+				if (node.style && node.style.display === "none") return;
+				if (node.tagName === "HR" || node.tagName === "BR") {
+					parts.push(" ");
+					return;
+				}
+				for (let i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
+				// separate callout items (costs, risks..) that are inline elements; keep inline text highlights as they are
+				let isInlineHighlight = node.tagName === "SPAN" && /(^|\s)(hl-|text-style)/.test(node.className || "");
+				if (!isInlineHighlight && node !== element) parts.push(" ");
+			};
+			walk(element);
+			return parts.join("").replace(/\s+/g, " ").trim();
+		},
+
 		isFocusable: function (element) {
 			if (!(element instanceof HTMLElement)) {
 				return false;

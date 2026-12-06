@@ -12,6 +12,12 @@ button:active {
   position: relative;
   top: 1px;
 }
+button[aria-disabled="true"] {
+  cursor: default;
+}
+button[aria-disabled="true"]:active {
+  top: 0px;
+}
 button,
 ul.tabs li {
   transition: color 0.2s;
@@ -433,6 +439,9 @@ div.container-btn-action:focus + div.btn-callout,
 div.btn-callout:focus,
 .info-callout-target:focus + div.info-callout,
 div.info-callout:focus {
+  display: block;
+}
+div.container-btn-action:has(button:focus-visible) + div.btn-callout {
   display: block;
 }
 .info-callout-target-side:hover + div.info-callout,

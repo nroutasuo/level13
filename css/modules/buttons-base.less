@@ -16,6 +16,15 @@ button:active {
 	top: 1px;
 }
 
+// action buttons use aria-disabled (not disabled) so they stay focusable; keep them looking inert like disabled buttons
+button[aria-disabled="true"] {
+	cursor: default;
+}
+
+button[aria-disabled="true"]:active {
+	top: 0px;
+}
+
 button, ul.tabs li {
 	transition: color 0.2s;
 }

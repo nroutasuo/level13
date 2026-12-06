@@ -156,6 +156,16 @@ define(['ash',
 				
 				$(document).on("keyup", this.onKeyUp);
 				$(document).on("keydown", this.onKeyDown);
+
+				// action buttons stay focusable when disabled (aria-disabled) so screen reader users can find them and
+				// read why they're disabled - make sure they can't be activated (mouse, Enter or Space)
+				document.addEventListener("click", function (e) {
+					let button = e.target && e.target.closest ? e.target.closest("button") : null;
+					if (button && button.getAttribute("aria-disabled") === "true") {
+						e.preventDefault();
+						e.stopImmediatePropagation();
+					}
+				}, true);
 			},
 
 			registerGlobalMouseEvents: function () {
@@ -381,6 +391,7 @@ define(['ash',
 
 					$target.data("callout-generated", true);
 					$target.hover(() => GlobalSignals.elementToggledSignal.dispatch());
+					GameGlobals.uiFunctions.updateInfoCalloutAccessibility($target);
 				});
 
 				GlobalSignals.calloutsGeneratedSignal.dispatch();
@@ -540,7 +551,36 @@ define(['ash',
 					if (description && description.length > 0) {
 						$(this).find(".info-callout-content").html(description);
 					}
+					GameGlobals.uiFunctions.updateInfoCalloutAccessibility($(this).children(".info-callout-target"));
 				});
+			},
+
+			// info callouts are only shown on hover - expose their text to screen readers:
+			// targets with their own text get it as a description, icon-only targets get it as their label
+			updateInfoCalloutAccessibility: function ($target) {
+				if (!$target || $target.length == 0) return;
+				let description = $target.attr("description") || "";
+				let text = $("<div>").html(description).text().replace(/\s+/g, " ").trim();
+				let isIconOnly = $target.attr("data-a11y-icon-only") == "true";
+				if (!isIconOnly) {
+					let ownText = $target.text().trim();
+					let hasImgAlt = $target.find("img").toArray().some(img => img.getAttribute("alt"));
+					isIconOnly = ownText.length == 0 && !hasImgAlt;
+				}
+
+				if (!text) {
+					$target.removeAttr("aria-description");
+					return;
+				}
+
+				if (isIconOnly) {
+					$target.attr("data-a11y-icon-only", "true");
+					$target.attr("role", "img");
+					$target.attr("aria-label", text);
+					$target.find("img").attr("alt", "");
+				} else {
+					$target.attr("aria-description", text);
+				}
 			},
 
 			getSpecialReqsText: function (action) {
@@ -622,14 +662,29 @@ define(['ash',
 				let hotkeysEnabled = GameGlobals.gameState.settings.hotkeysEnabled;
 				$(".hotkey-hint").toggleClass("hidden", !hotkeysEnabled);
 
-				if (!hotkeysEnabled) return;
+				if (!hotkeysEnabled) {
+					$("button.action[aria-keyshortcuts]").removeAttr("aria-keyshortcuts");
+					return;
+				}
 
 				$.each($("button.action"), function () {
 					let $btn = $(this);
 					let action = $btn.attr("action");
 					let hotkey = GameGlobals.uiFunctions.getActionHotkey(action);
 					$btn.children(".hotkey-hint").html(hotkey ? hotkey.displayKeyShort : "");
+					if (hotkey) {
+						$btn.attr("aria-keyshortcuts", GameGlobals.uiFunctions.getHotkeyAriaKeyShortcuts(hotkey));
+					} else {
+						$btn.removeAttr("aria-keyshortcuts");
+					}
 				});
+			},
+
+			// value for the aria-keyshortcuts attribute, e.g. "Shift+N"
+			getHotkeyAriaKeyShortcuts: function (hotkey) {
+				let modifier = this.getActualHotkeyModifier(hotkey.modifier);
+				let ariaModifier = { shiftKey: "Shift", altKey: "Alt", ctrlKey: "Control", metaKey: "Meta" }[modifier];
+				return (ariaModifier ? ariaModifier + "+" : "") + hotkey.displayKeyShort;
 			},
 
 			startGame: function () {
