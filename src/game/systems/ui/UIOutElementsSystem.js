@@ -175,7 +175,7 @@ define([
 				if (lastReason !== comparisonReason) {
 					let displayReason = Text.t(disabledReason);
 					if (isDisabledOnlyForCooldown) {
-						displayReason = "Cooldown " + PlayerActionConstants.getCooldown(action) + "s";
+						displayReason = Text.t("ui.action.disabled_reason_cooldown", { value: PlayerActionConstants.getCooldown(action) });
 					}
 					GameGlobals.uiFunctions.toggle($enabledContent, false, this.buttonCalloutSignalParams);
 					GameGlobals.uiFunctions.toggle($disabledContent, true, this.buttonCalloutSignalParams);
@@ -188,6 +188,19 @@ define([
 
 			// overlays
 			this.updateButtonCooldownOverlays($button, action, buttonStatus, buttonElements, sectorEntity, isHardDisabled, costsStatus);
+
+			this.updateButtonAccessibleDescription($button, buttonElements);
+		},
+
+		// screen readers: describe the button with the currently relevant callout content (description, costs, risks or disabled reason)
+		updateButtonAccessibleDescription: function ($button, buttonElements) {
+			if (!buttonElements.calloutContent || buttonElements.calloutContent.length == 0) return;
+			let description = UIConstants.getVisibleText(buttonElements.calloutContent[0]);
+			if (!description) {
+				$button.removeAttr("aria-description");
+			} else if ($button.attr("aria-description") !== description) {
+				$button.attr("aria-description", description);
+			}
 		},
 		
 		updateButtonCalloutDescription: function ($button, action, buttonStatus, isHardDisabled, buttonElements, showDescription) {

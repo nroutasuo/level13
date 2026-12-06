@@ -93,6 +93,11 @@ div.container-btn-action:focus + div.btn-callout, div.btn-callout:focus, .info-c
 	display: block;
 }
 
+// show action button callouts (description, costs, disabled reason) when the button has keyboard focus
+div.container-btn-action:has(button:focus-visible) + div.btn-callout {
+	display: block;
+}
+
 .info-callout-target-side:hover + div.info-callout, .info-callout-target-side + div.info-callout:hover,
 .info-callout-target-side:focus + div.info-callout, .info-callout-target-side + div.info-callout:focus {
 	display: flex !important;

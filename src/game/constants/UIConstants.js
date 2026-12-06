@@ -357,8 +357,10 @@ define(['ash',
 			div += "<div class='interaction-options'>";
 			div += "<button class='action btn-narrow' action='" + talkAction + "'>" + talkLabel + "</button>";
 			div += "<table class='button-row-2'><tr>";
-			div += "<td><button class='action btn-mini' action='" + switchAction + "' aria-label='switch'>" + switchLabel + "</button></td>";
-			div += "<td><button class='action btn-mini' action='" + dismissAction + "' aria-label='dismiss'>" + dismissLabel + "</button></td>";
+			let switchAriaLabel = Text.t(explorerVO.inParty ? "ui.party.explorer_deselect_button_aria_label" : "ui.party.explorer_select_button_aria_label", { name: explorerVO.name }).replace(/'/g, "&#39;");
+			let dismissAriaLabel = Text.t("ui.party.explorer_dismiss_button_aria_label", { name: explorerVO.name }).replace(/'/g, "&#39;");
+			div += "<td><button class='action btn-mini' action='" + switchAction + "' aria-label='" + switchAriaLabel + "'>" + switchLabel + "</button></td>";
+			div += "<td><button class='action btn-mini' action='" + dismissAction + "' aria-label='" + dismissAriaLabel + "'>" + dismissLabel + "</button></td>";
 			div += "</tr></table>";
 
 			// hack to avoid temporary empty space in layout when changing to explorers tab
@@ -547,7 +549,7 @@ define(['ash',
 
 		createNPCPortrait: function () {
 			let div = "<div class='npc-portrait'>";
-			div += "<img src='' alt='npc-portrait' />";
+			div += "<img src='' alt='' />";
 			div += "<span class='npc-name'></span>";
 			div += "</div>";
 			return div;
@@ -1468,6 +1470,30 @@ define(['ash',
 			let classes = $e.attr("class");
 			if (classes) return "." + classes;
 			return "[unknown]";
+		},
+
+		// text content of an element, skipping parts hidden with inline display: none (callouts toggled with jQuery),
+		// even when the element itself is currently hidden
+		getVisibleText: function (element) {
+			let parts = [];
+			let walk = function (node) {
+				if (node.nodeType === Node.TEXT_NODE) {
+					parts.push(node.textContent);
+					return;
+				}
+				if (node.nodeType !== Node.ELEMENT_NODE) return;
+				if (node.style && node.style.display === "none") return;
+				if (node.tagName === "HR" || node.tagName === "BR") {
+					parts.push(" ");
+					return;
+				}
+				for (let i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
+				// separate callout items (costs, risks..) that are inline elements; keep inline text highlights as they are
+				let isInlineHighlight = node.tagName === "SPAN" && /(^|\s)(hl-|text-style)/.test(node.className || "");
+				if (!isInlineHighlight && node !== element) parts.push(" ");
+			};
+			walk(element);
+			return parts.join("").replace(/\s+/g, " ").trim();
 		},
 
 		isFocusable: function (element) {

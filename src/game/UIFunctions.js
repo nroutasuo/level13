@@ -79,6 +79,7 @@ define(['ash',
 				$.each($("#switch-tabs li"), function () {
 					$(this).click(onTabClickedInternal);
 					$(this).keydown((e) => uiFunctions.onButtonLikeElementKeyDown(e, onTabClickedInternal));
+					$(this).keydown((e) => uiFunctions.onTabKeyDown(e));
 				});
 
 				// Collapsible divs
@@ -154,6 +155,17 @@ define(['ash',
 				});
 				
 				$(document).on("keyup", this.onKeyUp);
+				$(document).on("keydown", this.onKeyDown);
+
+				// action buttons stay focusable when disabled (aria-disabled) so screen reader users can find them and
+				// read why they're disabled - make sure they can't be activated (mouse, Enter or Space)
+				document.addEventListener("click", function (e) {
+					let button = e.target && e.target.closest ? e.target.closest("button") : null;
+					if (button && button.getAttribute("aria-disabled") === "true") {
+						e.preventDefault();
+						e.stopImmediatePropagation();
+					}
+				}, true);
 			},
 
 			registerGlobalMouseEvents: function () {
@@ -176,39 +188,48 @@ define(['ash',
 			registerHotkeys: function () {
 				let tabs = GameGlobals.uiFunctions.elementIDs.tabs;
 				let defaultModifier = this.HOTKEY_DEFAULT_MODIFIER;
-				this.registerHotkey("Move N", "KeyW", defaultModifier, tabs.out, false, false, "move_sector_north");
-				this.registerHotkey("Move N", "Numpad8", defaultModifier, tabs.out, false, false, "move_sector_north");
-				this.registerHotkey("Move W", "KeyA", defaultModifier, tabs.out, false, false, "move_sector_west");
-				this.registerHotkey("Move W", "Numpad4", defaultModifier, tabs.out, false, false, "move_sector_west");
-				this.registerHotkey("Move S", "KeyS", defaultModifier, tabs.out, false, false, "move_sector_south");
-				this.registerHotkey("Move S", "Numpad2", defaultModifier, tabs.out, false, false, "move_sector_south");
-				this.registerHotkey("Move E", "KeyD", defaultModifier, tabs.out, false, false, "move_sector_east");
-				this.registerHotkey("Move E", "Numpad6", defaultModifier, tabs.out, false, false, "move_sector_east");
-				this.registerHotkey("Move NW", "KeyQ", defaultModifier, tabs.out, false, false, "move_sector_nw");
-				this.registerHotkey("Move NW", "Numpad7", defaultModifier, tabs.out, false, false, "move_sector_nw");
-				this.registerHotkey("Move NE", "KeyE", defaultModifier, tabs.out, false, false, "move_sector_ne");
-				this.registerHotkey("Move NE", "Numpad9", defaultModifier, tabs.out, false, false, "move_sector_ne");
-				this.registerHotkey("Move SW", "KeyZ", defaultModifier, tabs.out, false, false, "move_sector_sw");
-				this.registerHotkey("Move SW", "Numpad1", defaultModifier, tabs.out, false, false, "move_sector_sw");
-				this.registerHotkey("Move SE", "KeyC", defaultModifier, tabs.out, false, false, "move_sector_se");
-				this.registerHotkey("Move SE", "Numpad3", defaultModifier, tabs.out, false, false, "move_sector_se");
+				this.registerHotkey("ui.meta.hotkey_move_north_description", "KeyW", defaultModifier, tabs.out, false, false, "move_sector_north");
+				this.registerHotkey("ui.meta.hotkey_move_north_description", "Numpad8", defaultModifier, tabs.out, false, false, "move_sector_north");
+				this.registerHotkey("ui.meta.hotkey_move_west_description", "KeyA", defaultModifier, tabs.out, false, false, "move_sector_west");
+				this.registerHotkey("ui.meta.hotkey_move_west_description", "Numpad4", defaultModifier, tabs.out, false, false, "move_sector_west");
+				this.registerHotkey("ui.meta.hotkey_move_south_description", "KeyS", defaultModifier, tabs.out, false, false, "move_sector_south");
+				this.registerHotkey("ui.meta.hotkey_move_south_description", "Numpad2", defaultModifier, tabs.out, false, false, "move_sector_south");
+				this.registerHotkey("ui.meta.hotkey_move_east_description", "KeyD", defaultModifier, tabs.out, false, false, "move_sector_east");
+				this.registerHotkey("ui.meta.hotkey_move_east_description", "Numpad6", defaultModifier, tabs.out, false, false, "move_sector_east");
+				this.registerHotkey("ui.meta.hotkey_move_northwest_description", "KeyQ", defaultModifier, tabs.out, false, false, "move_sector_nw");
+				this.registerHotkey("ui.meta.hotkey_move_northwest_description", "Numpad7", defaultModifier, tabs.out, false, false, "move_sector_nw");
+				this.registerHotkey("ui.meta.hotkey_move_northeast_description", "KeyE", defaultModifier, tabs.out, false, false, "move_sector_ne");
+				this.registerHotkey("ui.meta.hotkey_move_northeast_description", "Numpad9", defaultModifier, tabs.out, false, false, "move_sector_ne");
+				this.registerHotkey("ui.meta.hotkey_move_southwest_description", "KeyZ", defaultModifier, tabs.out, false, false, "move_sector_sw");
+				this.registerHotkey("ui.meta.hotkey_move_southwest_description", "Numpad1", defaultModifier, tabs.out, false, false, "move_sector_sw");
+				this.registerHotkey("ui.meta.hotkey_move_southeast_description", "KeyC", defaultModifier, tabs.out, false, false, "move_sector_se");
+				this.registerHotkey("ui.meta.hotkey_move_southeast_description", "Numpad3", defaultModifier, tabs.out, false, false, "move_sector_se");
 
-				this.registerHotkey("Scavenge", "KeyN", defaultModifier, tabs.out, false, false, "scavenge");
-				this.registerHotkey("Scout", "KeyM", defaultModifier, tabs.out, false, false, "scout");
-				this.registerHotkey("Collect water", "KeyG", defaultModifier, tabs.out, false, false, "use_out_collector_water");
-				this.registerHotkey("Collect food", "KeyF", defaultModifier, tabs.out, false, false, "use_out_collector_food");
+				this.registerHotkey("game.actions.scavenge_name", "KeyN", defaultModifier, tabs.out, false, false, "scavenge");
+				this.registerHotkey("game.actions.scout_name", "KeyM", defaultModifier, tabs.out, false, false, "scout");
+				this.registerHotkey("ui.meta.hotkey_collect_water_description", "KeyG", defaultModifier, tabs.out, false, false, "use_out_collector_water");
+				this.registerHotkey("ui.meta.hotkey_collect_food_description", "KeyF", defaultModifier, tabs.out, false, false, "use_out_collector_food");
 
 				this.registerHotkey("Teleport home", "KeyH", defaultModifier, null, false, true, () => GlobalSignals.triggerCheatSignal.dispatch(CheatConstants.CHEAT_NAME_TELEPORT_HOME));
 				this.registerHotkey("Pass time", "KeyK", defaultModifier, null, false, true, () => GlobalSignals.triggerCheatSignal.dispatch(CheatConstants.CHEAT_NAME_TIME + " " + 1));
 				this.registerHotkey("Toggle map", "KeyL", defaultModifier, null, false, true, () => GlobalSignals.triggerCheatSignal.dispatch(CheatConstants.CHEAT_NAME_REVEAL_MAP));
 
-				this.registerHotkey("Previous tab", "ArrowLeft", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showPreviousTab());
-				this.registerHotkey("Next tab", "ArrowRight", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showNextTab());
+				this.registerHotkey("ui.meta.hotkey_previous_tab_description", "ArrowLeft", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showPreviousTab());
+				this.registerHotkey("ui.meta.hotkey_next_tab_description", "ArrowRight", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showNextTab());
 
-				this.registerHotkey("Dismiss popup", "Escape", null, null, true, false, () => GameGlobals.uiFunctions.popupManager.dismissPopups());
+				this.registerHotkey("ui.meta.hotkey_dismiss_popup_description", "Escape", null, null, true, false, () => GameGlobals.uiFunctions.popupManager.dismissPopups());
+
+				// screen reader support: Alt + 1 ... Alt + 0 reads the 1st ... 10th latest log entry
+				for (let i = 1; i <= 10; i++) {
+					let index = i - 1;
+					this.registerHotkey("ui.meta.hotkey_read_log_entry_description", "Digit" + (i % 10), "altKey", null, true, false, () => GameGlobals.uiFunctions.readLogEntry(index), { showInList: i == 1, displayKey: "1 - 0" });
+				}
 			},
 
-			registerHotkey: function (description, code, modifier, tab, isUniversal, isDev, cb) {
+			// description: text key (dev hotkeys: plain text)
+			// options (optional): showInList (show in hotkey list even if universal), displayKey (override displayed key)
+			registerHotkey: function (description, code, modifier, tab, isUniversal, isDev, cb, options) {
+				options = options || {};
 				if (!code) return;
 				if (!cb) return;
 				if (isDev && !GameConstants.isCheatsEnabled) return;
@@ -217,7 +238,7 @@ define(['ash',
 				tab = tab || null;
 				isUniversal = isUniversal || false;
 
-				let displayKey = code.replace("Key", "");
+				let displayKey = options.displayKey || code.replace("Key", "").replace("Digit", "");
 				let displayKeyShort = displayKey.replace("Numpad", "");
 
 				let action = null;
@@ -248,6 +269,7 @@ define(['ash',
 					tab: tab, 
 					isUniversal: isUniversal,
 					isDev: isDev,
+					showInList: options.showInList || false,
 					action: action, 
 					cb: cb 
 				};
@@ -369,6 +391,7 @@ define(['ash',
 
 					$target.data("callout-generated", true);
 					$target.hover(() => GlobalSignals.elementToggledSignal.dispatch());
+					GameGlobals.uiFunctions.updateInfoCalloutAccessibility($target);
 				});
 
 				GlobalSignals.calloutsGeneratedSignal.dispatch();
@@ -528,7 +551,36 @@ define(['ash',
 					if (description && description.length > 0) {
 						$(this).find(".info-callout-content").html(description);
 					}
+					GameGlobals.uiFunctions.updateInfoCalloutAccessibility($(this).children(".info-callout-target"));
 				});
+			},
+
+			// info callouts are only shown on hover - expose their text to screen readers:
+			// targets with their own text get it as a description, icon-only targets get it as their label
+			updateInfoCalloutAccessibility: function ($target) {
+				if (!$target || $target.length == 0) return;
+				let description = $target.attr("description") || "";
+				let text = $("<div>").html(description).text().replace(/\s+/g, " ").trim();
+				let isIconOnly = $target.attr("data-a11y-icon-only") == "true";
+				if (!isIconOnly) {
+					let ownText = $target.text().trim();
+					let hasImgAlt = $target.find("img").toArray().some(img => img.getAttribute("alt"));
+					isIconOnly = ownText.length == 0 && !hasImgAlt;
+				}
+
+				if (!text) {
+					$target.removeAttr("aria-description");
+					return;
+				}
+
+				if (isIconOnly) {
+					$target.attr("data-a11y-icon-only", "true");
+					$target.attr("role", "img");
+					$target.attr("aria-label", text);
+					$target.find("img").attr("alt", "");
+				} else {
+					$target.attr("aria-description", text);
+				}
 			},
 
 			getSpecialReqsText: function (action) {
@@ -577,6 +629,17 @@ define(['ash',
 				$(scope + " .stepper input").attr("name", function (i, val) {
 					return $(this).parent().attr("id") + "-input";
 				});
+
+				// accessible names: the steppers are in table rows where the first cell names the resource / item
+				$.each($(scope + " .stepper"), function () {
+					let $stepper = $(this);
+					let $firstCell = $stepper.closest("tr").children("td").first();
+					let name = $firstCell.text().trim() || $firstCell.find("img").attr("alt") || "";
+					let inputLabel = name ? Text.t("ui.common.stepper_amount_aria_label", { name: name }) : Text.t("ui.common.stepper_amount_generic_aria_label");
+					$stepper.children("input").attr("aria-label", inputLabel);
+					$stepper.children("button[data-type='minus']").attr("aria-label", Text.t("ui.common.stepper_decrease_aria_label", { name: inputLabel }));
+					$stepper.children("button[data-type='plus']").attr("aria-label", Text.t("ui.common.stepper_increase_aria_label", { name: inputLabel }));
+				});
 			},
 
 			createButtons: function (scope) {
@@ -599,14 +662,29 @@ define(['ash',
 				let hotkeysEnabled = GameGlobals.gameState.settings.hotkeysEnabled;
 				$(".hotkey-hint").toggleClass("hidden", !hotkeysEnabled);
 
-				if (!hotkeysEnabled) return;
+				if (!hotkeysEnabled) {
+					$("button.action[aria-keyshortcuts]").removeAttr("aria-keyshortcuts");
+					return;
+				}
 
 				$.each($("button.action"), function () {
 					let $btn = $(this);
 					let action = $btn.attr("action");
 					let hotkey = GameGlobals.uiFunctions.getActionHotkey(action);
 					$btn.children(".hotkey-hint").html(hotkey ? hotkey.displayKeyShort : "");
+					if (hotkey) {
+						$btn.attr("aria-keyshortcuts", GameGlobals.uiFunctions.getHotkeyAriaKeyShortcuts(hotkey));
+					} else {
+						$btn.removeAttr("aria-keyshortcuts");
+					}
 				});
+			},
+
+			// value for the aria-keyshortcuts attribute, e.g. "Shift+N"
+			getHotkeyAriaKeyShortcuts: function (hotkey) {
+				let modifier = this.getActualHotkeyModifier(hotkey.modifier);
+				let ariaModifier = { shiftKey: "Shift", altKey: "Alt", ctrlKey: "Control", metaKey: "Meta" }[modifier];
+				return (ariaModifier ? ariaModifier + "+" : "") + hotkey.displayKeyShort;
 			},
 
 			startGame: function () {
@@ -848,7 +926,9 @@ define(['ash',
 
 			setTab: function (tabID, tabProps) {
 				$("#switch-tabs li").removeClass("selected");
+				$("#switch-tabs li").attr("aria-selected", "false");
 				$("#switch-tabs li#" + tabID).addClass("selected");
+				$("#switch-tabs li#" + tabID).attr("aria-selected", "true");
 
 				GameGlobals.gameState.uiStatus.currentTab = tabID;
 
@@ -919,6 +999,52 @@ define(['ash',
 				if (!GameGlobals.uiFunctions.triggerHotkey(e.originalEvent.code, e)) return;
 			},
 
+			onKeyDown: function (e) {
+				// prevent browser / OS default behaviour for Alt + digit (log reading hotkeys)
+				let code = e.originalEvent ? e.originalEvent.code : e.code;
+				if (e.altKey && !e.ctrlKey && !e.metaKey && /^Digit\d$/.test(code)) {
+					e.preventDefault();
+				}
+			},
+
+			// reads the nth latest log entry (0 = latest) to screen readers
+			readLogEntry: function (index) {
+				let $entries = $("#log ul li.log-entry");
+				if (index >= $entries.length) {
+					this.announce(Text.t("ui.log.no_log_entry_message"));
+					return;
+				}
+				let $entry = $entries.eq(index);
+				let parts = [];
+				parts.push($entry.find(".msg").text().trim());
+				let $level = $entry.find(".msg-camp-level");
+				if ($level.css("display") != "none") parts.push($level.text().trim());
+				parts.push($entry.find(".msg-count").text().trim());
+				parts.push($entry.find(".time").text().trim());
+				this.announce(parts.filter(p => p && p.length > 0).join(" "));
+			},
+
+			// speaks a message with screen readers: uses ariaNotify where supported, otherwise an assertive live region
+			announce: function (text) {
+				if (!text) return;
+
+				if (typeof document.ariaNotify === "function") {
+					try {
+						document.ariaNotify(text, { priority: "high" });
+						return;
+					} catch (ex) {
+						log.w("ariaNotify failed, falling back to live region");
+					}
+				}
+
+				let $region = $("#screen-reader-announcer");
+				// alternate a trailing no-break space so that repeating the same text is still announced
+				let useSuffix = !$region.data("useSuffix");
+				$region.data("useSuffix", useSuffix);
+				$region.text("");
+				setTimeout(() => $region.text(text + (useSuffix ? "\u00A0" : "")), 50);
+			},
+
 			triggerHotkey: function (code, modifiers) {
 				if (!this.hotkeys[code]) return false;
 				let currentTab = GameGlobals.gameState.uiStatus.currentTab;
@@ -953,6 +1079,11 @@ define(['ash',
 					result = null;
 				}
 				return result;
+			},
+
+			// readable key name for a modifier property name (shiftKey -> Shift), for the hotkey list
+			getHotkeyModifierDisplayName: function (modifier) {
+				return { shiftKey: "Shift", altKey: "Alt", ctrlKey: "Ctrl", metaKey: "Meta" }[modifier] || modifier;
 			},
 
 			onMetaButtonClicked: function (e) {
@@ -1087,9 +1218,32 @@ define(['ash',
 				switch (e.keyCode) {
 					case 13:
 					case 32:
+						e.preventDefault();
 						cb(e);
 						return;
 				}
+			},
+
+			// arrow keys move focus between visible tabs (tablist keyboard pattern)
+			onTabKeyDown: function (e) {
+				let isNext = e.key == "ArrowRight" || e.key == "ArrowDown";
+				let isPrevious = e.key == "ArrowLeft" || e.key == "ArrowUp";
+				let isFirst = e.key == "Home";
+				let isLast = e.key == "End";
+				if (!isNext && !isPrevious && !isFirst && !isLast) return;
+				if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+
+				let tabs = $("#switch-tabs li").filter("[data-visible=true]").toArray();
+				if (tabs.length == 0) return;
+				let index = tabs.indexOf(e.currentTarget);
+				let targetIndex = index;
+				if (isNext) targetIndex = (index + 1) % tabs.length;
+				if (isPrevious) targetIndex = (index - 1 + tabs.length) % tabs.length;
+				if (isFirst) targetIndex = 0;
+				if (isLast) targetIndex = tabs.length - 1;
+
+				e.preventDefault();
+				tabs[targetIndex].focus();
 			},
 
 			onPlayerPositionChanged: function () {
@@ -1324,6 +1478,11 @@ define(['ash',
 					}
 				});
 				
+				$.each($("[data-text-key-aria-label]"), function () {
+					let key = $(this).attr("data-text-key-aria-label");
+					$(this).attr("aria-label", Text.t(key));
+				});
+
 				for (let selector in this.texts) {
 					let saved = this.texts[selector];
 					let $elem = $(selector);
@@ -1727,6 +1886,8 @@ define(['ash',
 				
 				let $popup = $("#" + popupID);
 
+				this.popupManager.rememberFocus();
+
 				if (options.setupCallback) {
 					options.setupCallback();
 				}
@@ -1744,7 +1905,13 @@ define(['ash',
 						uiFunctions.popupManager.repositionPopup($popup);
 						uiFunctions.popupManager.updatePause();
 						GlobalSignals.popupShownSignal.dispatch("common-popup");
-						if (options.$defaultButton) GameGlobals.uiFunctions.focus(options.$defaultButton);
+						if (options.$defaultButton) {
+							GameGlobals.uiFunctions.focus(options.$defaultButton);
+						} else if ($popup.find(document.activeElement).length == 0) {
+							// move focus into the dialog so screen readers announce it and keyboard users can reach its contents
+							if (!$popup.attr("tabindex")) $popup.attr("tabindex", "-1");
+							$popup[0].focus();
+						}
 					});
 					GlobalSignals.elementToggledSignal.dispatch(("#" + popupID), true);
 				});

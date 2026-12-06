@@ -253,7 +253,7 @@ define([
 			let iconTD = "<td style='padding: 0px 3px'>";
 			let hasBlueprint = this.tribeNodes.head.upgrades.getBlueprint(upgradeDefinition.id);
 			if (hasBlueprint && !isSmallLayout)
-				iconTD += "<span class='" + classes + "'><div class='info-callout-target info-callout-target-small' description='blueprint'><img src='img/items/blueprint.png' alt='blueprint'/></div></span>";
+				iconTD += "<span class='" + classes + "'><div class='info-callout-target info-callout-target-small' description='" + Text.t("ui.upgrades.blueprint_icon_alt") + "'><img src='img/items/blueprint.png' alt='" + Text.t("ui.upgrades.blueprint_icon_alt") + "'/></div></span>";
 			iconTD += "</td>";
 
 			let unlockedResearchDescription = this.getUnlockedResearchDescription(upgradeDefinition.id);

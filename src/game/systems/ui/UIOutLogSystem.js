@@ -53,7 +53,7 @@ function (Ash, Text, UIList, MathUtils, GameGlobals, GlobalSignals, LogConstants
 
 		initElements: function () {
 			this.logList = UIList.create(this, $("#log ul"), this.createLogListItem, this.updateLogListItem, this.isLogListItemDataSame);
-			this.logListLatest = UIList.create(this, $("#log-latest ul"), this.createLogListItem, this.updateLogListItem, this.isLogListItemDataSame);
+			this.logListLatest = UIList.create(this, $("#log-latest ul"), this.createLatestLogListItem, this.updateLogListItem, this.isLogListItemDataSame);
 		},
 		
 		initAmbientMessages: function () {
@@ -159,6 +159,14 @@ function (Ash, Text, UIList, MathUtils, GameGlobals, GlobalSignals, LogConstants
 			li.$spanTime = li.$root.find(".time");
 			li.$spanLevel = li.$root.find(".msg-camp-level");
 			li.$spanMsg = li.$root.find(".msg");
+			return li;
+		},
+
+		// items in the (visually hidden) live region announced by screen readers: no time stamp, it would be announced before
+		// every message and its text keeps changing ("a few seconds ago" -> "less than a minute ago")
+		createLatestLogListItem: function () {
+			let li = this.createLogListItem();
+			li.$spanTime.attr("aria-hidden", "true");
 			return li;
 		},
 

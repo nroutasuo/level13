@@ -11,6 +11,10 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, 
 
 		showOverlayCounter: 0,
 
+		// element that had focus before popups were opened, restored when all popups are closed
+		focusBeforePopup: null,
+		isFocusRestorePending: false,
+
 		context: "popup",
 		
 		constructor: function () {
@@ -56,7 +60,9 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, 
 				this.hiddenQueue.push({ title: title, msg: msg, okButtonLabel: okButtonLabel, cancelButtonLabel: cancelButtonLabel, resultVO: resultVO, okCallback: okCallback, cancelCallback: cancelCallback, options: options });
 				return;
 			}
-			
+
+			this.rememberFocus();
+
 			if (this.hasOpenPopup()) {
 				log.i("queue popup (" + debugTitle + ")", "ui");
 				this.popupQueue.push({ title: title, msg: msg, okButtonLabel: okButtonLabel, cancelButtonLabel: cancelButtonLabel, resultVO: resultVO, okCallback: okCallback, cancelCallback: cancelCallback, options: options });
@@ -222,7 +228,49 @@ function (Ash, Text, ExceptionHandler, GameGlobals, GlobalSignals, UIConstants, 
 				$(".hidden-by-popups").attr("inert", hasOpenPopup);
 			} else {
 				$(".hidden-by-popups").removeAttr("inert");
+				this.restoreFocus();
 			}
+		},
+
+		// called when a popup is about to be shown: remember where focus was so it can be restored when all popups close
+		rememberFocus: function () {
+			this.isFocusRestorePending = true;
+			if (this.focusBeforePopup) return;
+			if (this.hasOpenPopup()) return;
+			let active = document.activeElement;
+			if (!active || active === document.body) return;
+			if ($(active).closest(".popup").length > 0) return;
+			this.focusBeforePopup = active;
+		},
+
+		// when the last popup closes, focus would otherwise be lost (on the body) - return it to where the player was,
+		// or to the heading of the current view, unless the player has already moved focus somewhere else
+		restoreFocus: function () {
+			let popupManager = this;
+			if (!this.isFocusRestorePending) return;
+			setTimeout(() => {
+				if (popupManager.hasOpenPopup()) return;
+				if (!popupManager.isFocusRestorePending) return;
+				popupManager.isFocusRestorePending = false;
+
+				let target = popupManager.focusBeforePopup;
+				popupManager.focusBeforePopup = null;
+
+				let active = document.activeElement;
+				let isFocusLost = !active || active === document.body || $(active).closest(".popup").length > 0 || !$(active).is(":visible");
+				if (!isFocusLost) return;
+
+				if (target && document.body.contains(target) && $(target).is(":visible")) {
+					target.focus();
+					if (document.activeElement === target) return;
+				}
+
+				// fallback: the heading of the current view
+				let $heading = $("#grid-switch-content :header:visible").first();
+				if ($heading.length == 0) return;
+				if (!$heading.attr("tabindex")) $heading.attr("tabindex", "-1");
+				$heading[0].focus();
+			}, 0);
 		},
 		
 		handleOkButton: function (isTakeAll, okCallback) {
