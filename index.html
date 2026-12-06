@@ -759,12 +759,12 @@
 			</div><!-- excluding log -->
 			
 			<div id="log-container" class="unit one-fifth div-horizontal-space-filler hidden-by-popups">
-				<h1 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-main" data-text-key="ui.log.mian_log_hidden_header"></h2>
-				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-latest" data-text-key="ui.log.latest_log_hidden_header"></h3>
+				<h1 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-main" data-text-key="ui.log.main_log_hidden_header"></h1>
+				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-latest" data-text-key="ui.log.latest_log_hidden_header"></h2>
 				<div id="log-latest" class="hide-from-visual-layout">
-					<ul role="log"></ul>
+					<ul role="log" aria-relevant="additions"></ul>
 				</div>
-				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-all" data-text-key="ui.log.all_logs_hidden_header"></h3>
+				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-all" data-text-key="ui.log.all_logs_hidden_header"></h2>
 				<div id="log" class="limit-height">
 					<ul></ul>
 				</div>
@@ -796,6 +796,8 @@
 	</div><!-- sticky footer -->
 	
 	<!-- popups -->
+
+	<div id="screen-reader-announcer" class="hide-from-visual-layout" aria-live="assertive" aria-atomic="true"></div>
 
 	<div id="popup-overlay" style="display: none;" aria-hidden="false">
 	

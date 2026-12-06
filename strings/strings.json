@@ -3221,6 +3221,7 @@
 			"message_location_detail_level": "level {level}",
 			"milestone_claimed_message": "Milestone claimed. People refer to this place as a {milestoneName}.",
 			"new_camp_no_trade_connector_warning": "It will be difficult to trade resources with camps from below Level 14 from here.",
+			"no_log_entry_message": "No log entry.",
 			"perk_activated_beacon_range_message": "Nearby beacon lights the way",
 			"perk_activated_cold_hazard_message": "The cold air pierces skin and bone.",
 			"perk_activated_poison_hazard_message": "The air here is toxic.",

@@ -155,6 +155,7 @@ define(['ash',
 				});
 				
 				$(document).on("keyup", this.onKeyUp);
+				$(document).on("keydown", this.onKeyDown);
 			},
 
 			registerGlobalMouseEvents: function () {
@@ -207,9 +208,17 @@ define(['ash',
 				this.registerHotkey("Next tab", "ArrowRight", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showNextTab());
 
 				this.registerHotkey("Dismiss popup", "Escape", null, null, true, false, () => GameGlobals.uiFunctions.popupManager.dismissPopups());
+
+				// screen reader support: Alt + 1 ... Alt + 0 reads the 1st ... 10th latest log entry
+				for (let i = 1; i <= 10; i++) {
+					let index = i - 1;
+					this.registerHotkey("Read log entry (1 = latest, 0 = 10th)", "Digit" + (i % 10), "altKey", null, true, false, () => GameGlobals.uiFunctions.readLogEntry(index), { showInList: i == 1, displayKey: "1 - 0" });
+				}
 			},
 
-			registerHotkey: function (description, code, modifier, tab, isUniversal, isDev, cb) {
+			// options (optional): showInList (show in hotkey list even if universal), displayKey (override displayed key)
+			registerHotkey: function (description, code, modifier, tab, isUniversal, isDev, cb, options) {
+				options = options || {};
 				if (!code) return;
 				if (!cb) return;
 				if (isDev && !GameConstants.isCheatsEnabled) return;
@@ -218,7 +227,7 @@ define(['ash',
 				tab = tab || null;
 				isUniversal = isUniversal || false;
 
-				let displayKey = code.replace("Key", "");
+				let displayKey = options.displayKey || code.replace("Key", "").replace("Digit", "");
 				let displayKeyShort = displayKey.replace("Numpad", "");
 
 				let action = null;
@@ -249,6 +258,7 @@ define(['ash',
 					tab: tab, 
 					isUniversal: isUniversal,
 					isDev: isDev,
+					showInList: options.showInList || false,
 					action: action, 
 					cb: cb 
 				};
@@ -920,6 +930,52 @@ define(['ash',
 			onKeyUp: function (e) {
 				if (e.originalEvent.isTextInput) return;
 				if (!GameGlobals.uiFunctions.triggerHotkey(e.originalEvent.code, e)) return;
+			},
+
+			onKeyDown: function (e) {
+				// prevent browser / OS default behaviour for Alt + digit (log reading hotkeys)
+				let code = e.originalEvent ? e.originalEvent.code : e.code;
+				if (e.altKey && !e.ctrlKey && !e.metaKey && /^Digit\d$/.test(code)) {
+					e.preventDefault();
+				}
+			},
+
+			// reads the nth latest log entry (0 = latest) to screen readers
+			readLogEntry: function (index) {
+				let $entries = $("#log ul li.log-entry");
+				if (index >= $entries.length) {
+					this.announce(Text.t("ui.log.no_log_entry_message"));
+					return;
+				}
+				let $entry = $entries.eq(index);
+				let parts = [];
+				parts.push($entry.find(".msg").text().trim());
+				let $level = $entry.find(".msg-camp-level");
+				if ($level.css("display") != "none") parts.push($level.text().trim());
+				parts.push($entry.find(".msg-count").text().trim());
+				parts.push($entry.find(".time").text().trim());
+				this.announce(parts.filter(p => p && p.length > 0).join(" "));
+			},
+
+			// speaks a message with screen readers: uses ariaNotify where supported, otherwise an assertive live region
+			announce: function (text) {
+				if (!text) return;
+
+				if (typeof document.ariaNotify === "function") {
+					try {
+						document.ariaNotify(text, { priority: "high" });
+						return;
+					} catch (ex) {
+						log.w("ariaNotify failed, falling back to live region");
+					}
+				}
+
+				let $region = $("#screen-reader-announcer");
+				// alternate a trailing no-break space so that repeating the same text is still announced
+				let useSuffix = !$region.data("useSuffix");
+				$region.data("useSuffix", useSuffix);
+				$region.text("");
+				setTimeout(() => $region.text(text + (useSuffix ? "\u00A0" : "")), 50);
 			},
 
 			triggerHotkey: function (code, modifiers) {

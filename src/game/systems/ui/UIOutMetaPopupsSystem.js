@@ -109,14 +109,14 @@ define([
                 for (let i = 0; i < GameGlobals.uiFunctions.hotkeys[code].length; i++) {
                     let hotkey = GameGlobals.uiFunctions.hotkeys[code][i];
 					if (hotkey.activeCondition && !hotkey.activeCondition()) continue;
-                    if (hotkey.isUniversal) continue;
+                    if (hotkey.isUniversal && !hotkey.showInList) continue;
                     let modifier = GameGlobals.uiFunctions.getActualHotkeyModifier(hotkey.modifier);
                     let hotkeyValue = "";
                     if (modifier) hotkeyValue += modifier + " + ";
                     hotkeyValue += hotkey.displayKey;
                     let isDev = hotkey.isDev;
                     let displayName = hotkey.description;
-                    let isDisabled = !GameGlobals.gameState.settings.hotkeysEnabled;
+                    let isDisabled = !GameGlobals.gameState.settings.hotkeysEnabled && !hotkey.isUniversal;
                     hotkeyEntries.push({ displayName: displayName, value: hotkeyValue, isDisabled: isDisabled, isDev: isDev });
                 }
             }
