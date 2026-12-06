@@ -138,7 +138,7 @@
 					</div>
 					
 					<div class="unit whole lvl13-box-1 header-row" id="header-camp-container">
-						<h3 class="hide-from-visual-layout text-key" data-text-key="ui.accessibility.inventory_region_hidden_header"></h3>
+						<h3 class="hide-from-visual-layout text-key" data-text-key="ui.inventory.inventory_region_hidden_header"></h3>
 						
 						<div class="header-section" id="main-header-bag">
 							<div id="header-bag-storage-regular" class="header-bag-storage stat-indicator">
@@ -759,7 +759,7 @@
 			</div><!-- excluding log -->
 			
 			<div id="log-container" class="unit one-fifth div-horizontal-space-filler hidden-by-popups">
-				<h1 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-main" data-text-key="ui.log.mian_log_hidden_header"></h2>
+				<h1 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-main" data-text-key="ui.log.main_log_hidden_header"></h2>
 				<h2 class="hide-from-visual-layout hide-while-loading text-key" id="header-log-latest" data-text-key="ui.log.latest_log_hidden_header"></h3>
 				<div id="log-latest" class="hide-from-visual-layout">
 					<ul role="log"></ul>
@@ -948,19 +948,20 @@
 
 		<div id="settings-popup" role="dialog" class="popup fill-on-mobiles hidden-by-default popup-ingame" style="display: none" aria-labelledby="settings-popup-header" aria-modal="true">
 			<h3 id="settings-popup-header" class="text-key" data-text-key="ui.meta.settingsheader"></h3>
-			<span class="settings-entry">
-				<input type="checkbox" class="checkbox" id="settings-checkbox-sfx-enabled" /><p class="checkbox-label text-key" data-text-key="ui.meta.enable_sounds_setting_label"></p>
-			</span>
-			<span class="settings-entry">
-				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-enabled" /><p class="checkbox-label text-key" data-text-key="ui.meta.enable_hotkeys_setting_label"></p>
-			</span>
-			<span class="settings-entry">
-				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-numpad" /><p class="checkbox-label text-key" data-text-key="ui.meta.use_numpad_setting_label"></p>
-			</span>
-			<div id="hotkeys-list" class="scrollable-container"></div>
-			<div id="language-selection" class="hidden-by-default">
+			<div id="language-selection" class="settings-entry hidden-by-default">
+				<label for="language-dropdown" class="text-key" data-text-key="ui.meta.settings_language_label"></label>
 				<select id="language-dropdown"></select>
 			</div>
+			<span class="settings-entry">
+				<input type="checkbox" class="checkbox" id="settings-checkbox-sfx-enabled" /><label for="settings-checkbox-sfx-enabled" class="checkbox-label text-key" data-text-key="ui.meta.enable_sounds_setting_label"></label>
+			</span>
+			<span class="settings-entry">
+				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-enabled" /><label for="settings-checkbox-hotkeys-enabled" class="checkbox-label text-key" data-text-key="ui.meta.enable_hotkeys_setting_label"></label>
+			</span>
+			<span class="settings-entry">
+				<input type="checkbox" class="checkbox" id="settings-checkbox-hotkeys-numpad" /><label for="settings-checkbox-hotkeys-numpad" class="checkbox-label text-key" data-text-key="ui.meta.use_numpad_setting_label"></label>
+			</span>
+			<div id="hotkeys-list" class="scrollable-container"></div>
 			<div class="buttonbox">
 				<button id="settings-popup-close" class="button-popup-default text-key" data-text-key="ui.common.close_popup_button_label"></button>
 			</div>

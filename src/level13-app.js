@@ -53,6 +53,7 @@ define([
 			
 			Text.isDebugMode = config.isDebugVersion;
 			Text.language = LangEnglish;
+			Text.defaultLanguageUtil = LangEnglish;
 			TextBuilder.isDebugMode = config.isDebugVersion;
 			TextBuilder.language = LangEnglish;
 
