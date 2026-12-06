@@ -79,6 +79,7 @@ define(['ash',
 				$.each($("#switch-tabs li"), function () {
 					$(this).click(onTabClickedInternal);
 					$(this).keydown((e) => uiFunctions.onButtonLikeElementKeyDown(e, onTabClickedInternal));
+					$(this).keydown((e) => uiFunctions.onTabKeyDown(e));
 				});
 
 				// Collapsible divs
@@ -848,7 +849,9 @@ define(['ash',
 
 			setTab: function (tabID, tabProps) {
 				$("#switch-tabs li").removeClass("selected");
+				$("#switch-tabs li").attr("aria-selected", "false");
 				$("#switch-tabs li#" + tabID).addClass("selected");
+				$("#switch-tabs li#" + tabID).attr("aria-selected", "true");
 
 				GameGlobals.gameState.uiStatus.currentTab = tabID;
 
@@ -1087,9 +1090,32 @@ define(['ash',
 				switch (e.keyCode) {
 					case 13:
 					case 32:
+						e.preventDefault();
 						cb(e);
 						return;
 				}
+			},
+
+			// arrow keys move focus between visible tabs (tablist keyboard pattern)
+			onTabKeyDown: function (e) {
+				let isNext = e.key == "ArrowRight" || e.key == "ArrowDown";
+				let isPrevious = e.key == "ArrowLeft" || e.key == "ArrowUp";
+				let isFirst = e.key == "Home";
+				let isLast = e.key == "End";
+				if (!isNext && !isPrevious && !isFirst && !isLast) return;
+				if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+
+				let tabs = $("#switch-tabs li").filter("[data-visible=true]").toArray();
+				if (tabs.length == 0) return;
+				let index = tabs.indexOf(e.currentTarget);
+				let targetIndex = index;
+				if (isNext) targetIndex = (index + 1) % tabs.length;
+				if (isPrevious) targetIndex = (index - 1 + tabs.length) % tabs.length;
+				if (isFirst) targetIndex = 0;
+				if (isLast) targetIndex = tabs.length - 1;
+
+				e.preventDefault();
+				tabs[targetIndex].focus();
 			},
 
 			onPlayerPositionChanged: function () {
