@@ -3087,7 +3087,8 @@
 					"result": {
 						"gainedItems": [
 							"cache_hope_11"
-						]
+						],
+						"replaceDialogue": true
 					}
 				}
 			]
@@ -5522,6 +5523,7 @@
 		},
 		"explorer_generic_ability_interact_cost_scout_outside_02": {
 			"conditions": {
+				"inCamp": false,
 				"explorer": {
 					"abilityType": "cost_scout"
 				}
@@ -14961,7 +14963,6 @@
 			"includes": [
 				"bundle_explorer_generic_ability",
 				"bundle_explorer_fighter_confident",
-				"bundle_explorer_generic_goal_camps",
 				"bundle_explorer_generic_goal_rescue",
 				"bundle_explorer_generic_dreamer"
 			]
