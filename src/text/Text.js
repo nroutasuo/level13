@@ -5,7 +5,9 @@ define(function () {
 	let Text = {
 		
 		isDebugMode: false,
-		language: null, // language utility
+		language: null, // language utility (articles, plurals etc) for the current language
+		defaultLanguageUtil: null, // language utility used when no specific one is registered for the current language
+		languageUtils: {}, // language code -> language utility
 		defaultTexts: {},
 		currentLanguage: null, // language code
 		currentTexts: {},
@@ -118,11 +120,23 @@ define(function () {
 			let mapping = this.getTextsFromJSON(json);
 			this.currentLanguage = language;
 			this.currentTexts = mapping;
+			this.language = this.languageUtils[language] || this.defaultLanguageUtil || this.language;
+			if (this.language && this.language.setLanguageData) this.language.setLanguageData(json.lang);
+		},
+
+		registerLanguageUtil: function (language, util) {
+			this.languageUtils[language] = util;
+		},
+
+		// ISO language code of the current language (for the html lang attribute)
+		getLanguageCode: function () {
+			return this.language && this.language.code ? this.language.code : "en";
 		},
 
 		getTextsFromJSON: function (json) {
 			let lookup = {};
 			for (var category in json) {
+				if (category == "lang") continue; // language metadata (noun genders etc), not texts
 				for (var group in json[category]) {
 					for (var key in json[category][group]) {
 						let flatKey = category + "." + group + "." + key;
@@ -253,6 +267,7 @@ define(function () {
 		
 		isPlural: function (s) {
 			if (!s) return false;
+			if (this.language && this.language.isPlural) return this.language.isPlural(s);
 			if (s[s.length - 1] === "s") {
 				if (s[s.length - 1] === "e") return true;
 				// can't tell
@@ -262,6 +277,7 @@ define(function () {
 		},
 		
 		pluralify: function (s) {
+			if (this.language && this.language.pluralify) return this.language.pluralify(s);
 			let irregular = this.getIrregularPlural(s);
 			if (irregular) return irregular;
 			
@@ -275,6 +291,7 @@ define(function () {
 		},
 		
 		depluralify: function (s) {
+			if (this.language && this.language.depluralify) return this.language.depluralify(s);
 			if (s[s.length - 1] === "s") {
 				return s.substr(0, s.length - 1);
 			}
@@ -283,8 +300,16 @@ define(function () {
 		},
 		
 		addArticle: function (s) {
+			if (this.language && this.language.addArticle) return this.language.addArticle(s);
 			if (this.isPlural(s)) return s;
 			return this.getArticle(s) + " " + s;
+		},
+		
+		// joins a list of values with commas and the language's "and"
+		joinList: function (values) {
+			if (this.language && this.language.joinList) return this.language.joinList(values);
+			if (values.length <= 1) return values.join("");
+			return values.slice(0, -1).join(", ") + " and " + values[values.length - 1];
 		},
 		
 		getIrregularPlural: function (s) {
