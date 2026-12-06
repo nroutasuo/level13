@@ -1753,6 +1753,8 @@ define(['ash',
 				
 				let $popup = $("#" + popupID);
 
+				this.popupManager.rememberFocus();
+
 				if (options.setupCallback) {
 					options.setupCallback();
 				}
@@ -1770,7 +1772,13 @@ define(['ash',
 						uiFunctions.popupManager.repositionPopup($popup);
 						uiFunctions.popupManager.updatePause();
 						GlobalSignals.popupShownSignal.dispatch("common-popup");
-						if (options.$defaultButton) GameGlobals.uiFunctions.focus(options.$defaultButton);
+						if (options.$defaultButton) {
+							GameGlobals.uiFunctions.focus(options.$defaultButton);
+						} else if ($popup.find(document.activeElement).length == 0) {
+							// move focus into the dialog so screen readers announce it and keyboard users can reach its contents
+							if (!$popup.attr("tabindex")) $popup.attr("tabindex", "-1");
+							$popup[0].focus();
+						}
 					});
 					GlobalSignals.elementToggledSignal.dispatch(("#" + popupID), true);
 				});
