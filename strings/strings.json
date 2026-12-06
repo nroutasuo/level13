@@ -3291,7 +3291,8 @@
 			"tab_tribe_button_label": "Tribe",
 			"tab_tribe_header": "Tribe",
 			"tab_upgrades_button_label": "Upgrades",
-			"tab_upgrades_header": "Upgrades"
+			"tab_upgrades_header": "Upgrades",
+			"tabs_aria_label": "Game screens"
 		},
 		"map": {
 			"area_map_aria_label": "area map",
