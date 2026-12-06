@@ -465,7 +465,7 @@ define([
 
 			if (GameGlobals.gameState.uiStatus.sequenceTitleKey) return Text.t(GameGlobals.gameState.uiStatus.sequenceTitleKey);
 
-			if (!baseActionID) return "Fight";
+			if (!baseActionID) return Text.t("ui.fight.fight_default_title");
 
 			return baseActionID.replace(/_/g, " ");
 		},
@@ -473,24 +473,27 @@ define([
 		getDescriptionByContext: function (context, enemy) {
 			var enemyNoun = TextConstants.getEnemyNoun([enemy], false, false);
 			var baseActionID = GameGlobals.playerActionsHelper.getBaseActionID(context);
+			// enemy: noun with indefinite article, enemyNoun: bare noun (enemy names are not localized yet)
+			let params = { enemy: Text.addArticle(enemyNoun), enemyNoun: enemyNoun };
 			switch (baseActionID) {
 				case "scavenge":
-					return "surprised by " + Text.addArticle(enemyNoun) + " while scavenging";
+					return Text.t("ui.fight.fight_context_scavenge_description", params);
 				case "scout_locale_u":
-					return "surprised by " + Text.addArticle(enemyNoun) + " while scouting";
+					return Text.t("ui.fight.fight_context_scout_description", params);
 				case "scout_locale_i":
-					return "attacked while scouting";
+					return Text.t("ui.fight.fight_context_scout_inhabited_description", params);
 				case "investigate_locale":
-					return "surprised by " + Text.addArticle(enemyNoun) + " while investigating";
+					return Text.t("ui.fight.fight_context_investigate_description", params);
 				case "clear_workshop":
-					 var enemyActiveV = TextConstants.getEnemyActiveVerb([ enemy ]);
-					return "workshop " + enemyActiveV + " " + Text.pluralify(enemyNoun);
+					params.verb = TextConstants.getEnemyActiveVerb([ enemy ]);
+					params.enemies = Text.pluralify(enemyNoun);
+					return Text.t("ui.fight.fight_context_workshop_description", params);
 				case "fight_gang":
-					return Text.addArticle(enemyNoun) + " is blocking passage";
+					return Text.t("ui.fight.fight_context_gang_description", params);
 				case "wait":
-					return "surprised by " + Text.addArticle(enemyNoun);
+					return Text.t("ui.fight.fight_context_wait_description", params);
 				default:
-					return Text.addArticle(enemyNoun) + " approaches";
+					return Text.t("ui.fight.fight_context_default_description", params);
 			}
 		},
 		
