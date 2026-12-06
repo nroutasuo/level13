@@ -323,8 +323,9 @@ define([
 		
 		getFoundRecruitIcon: function () {
 			var sunlit = $("body").hasClass("sunlit");
-			var img = "<img src='img/eldorado/" + (sunlit ? "icon-star.png" : "icon-star-dark.png") + "' class='icon-ui-generic' alt='reward' />";
-			return "<span class='icon info-callout-target info-callout-target-small' description='met while exploring'>" + img + "<span>";
+			var description = Text.t("ui.party.recruit_met_while_exploring_description");
+			var img = "<img src='img/eldorado/" + (sunlit ? "icon-star.png" : "icon-star-dark.png") + "' class='icon-ui-generic' alt='" + description + "' />";
+			return "<span class='icon info-callout-target info-callout-target-small' description='" + description + "'>" + img + "<span>";
 		},
 		
 		getNumRecruits: function () {

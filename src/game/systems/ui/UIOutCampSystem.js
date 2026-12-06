@@ -638,8 +638,8 @@
 				if (canBeDismantled) {
 					dismantleButton = "<button class='action action-dismantle btn-glyph-big' data-tab='switch-in' action='" + dismantleAction + "'>×</button>";
 				}
-				let repairButton = "<button class='action action-repair btn-narrow' data-tab='switch-in' action='repair_in_" + key + "'>Repair</button>";
-				let damagedIcon = "<img src='img/eldorado/icon-gear-warning.png' class='icon-damaged icon-ui-generic icon-centered' alt='Building damaged' title='Building damaged' />"
+				let repairButton = "<button class='action action-repair btn-narrow' data-tab='switch-in' action='repair_in_" + key + "'>" + Text.t("ui.camp.repair_button_label") + "</button>";
+				let damagedIcon = "<img src='img/eldorado/icon-gear-warning.png' class='icon-damaged icon-ui-generic icon-centered' alt='" + Text.t("ui.camp.building_damaged_icon_alt") + "' title='" + Text.t("ui.camp.building_damaged_icon_alt") + "' />"
 				
 				tds += "<td>" + buildButton + "</td>";
 				tds += "<td><span class='improvement-badge improvement-count'>0</span></td>";
@@ -693,7 +693,7 @@
 				let def = CampConstants.workerTypes[key];
 				let tds = "";
 				let displayName = CampConstants.getWorkerDisplayName(key);
-				let campBonusIcon = UIConstants.getThemedIcon("img/eldorado/icon-star.png", "bonus", null, [ "in-assign-worker-bonus-icon", "inline-icon" ]);
+				let campBonusIcon = UIConstants.getThemedIcon("img/eldorado/icon-star.png", Text.t("ui.camp.worker_bonus_icon_alt"), null, [ "in-assign-worker-bonus-icon", "inline-icon" ]);
 				tds += "<td class='in-assign-worker-desc'><div class='info-callout-target info-callout-target-small'>" + displayName + "</div>" + campBonusIcon +  "</td>";
 				tds += "<td><div class='stepper' id='stepper-" + def.id + "'></div></td>";
 				tds += "<td class='in-assign-worker-limit'><div class='info-callout-target info-callout-target-small'></div></td>"

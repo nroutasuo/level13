@@ -1,10 +1,11 @@
 define([
 	'ash',
+	'text/Text',
 	'utils/UIList',
 	'game/GameGlobals',
 	'game/GlobalSignals',
 	'game/constants/GameConstants',
-], function (Ash, UIList, GameGlobals, GlobalSignals, GameConstants) {
+], function (Ash, Text, UIList, GameGlobals, GlobalSignals, GameConstants) {
 	
     let UIOutMetaPopupsSystem = Ash.System.extend({
 
@@ -112,10 +113,10 @@ define([
                     if (hotkey.isUniversal && !hotkey.showInList) continue;
                     let modifier = GameGlobals.uiFunctions.getActualHotkeyModifier(hotkey.modifier);
                     let hotkeyValue = "";
-                    if (modifier) hotkeyValue += modifier + " + ";
+                    if (modifier) hotkeyValue += GameGlobals.uiFunctions.getHotkeyModifierDisplayName(modifier) + " + ";
                     hotkeyValue += hotkey.displayKey;
                     let isDev = hotkey.isDev;
-                    let displayName = hotkey.description;
+                    let displayName = isDev ? hotkey.description : Text.t(hotkey.description);
                     let isDisabled = !GameGlobals.gameState.settings.hotkeysEnabled && !hotkey.isUniversal;
                     hotkeyEntries.push({ displayName: displayName, value: hotkeyValue, isDisabled: isDisabled, isDev: isDev });
                 }

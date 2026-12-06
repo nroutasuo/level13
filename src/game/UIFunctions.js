@@ -178,44 +178,45 @@ define(['ash',
 			registerHotkeys: function () {
 				let tabs = GameGlobals.uiFunctions.elementIDs.tabs;
 				let defaultModifier = this.HOTKEY_DEFAULT_MODIFIER;
-				this.registerHotkey("Move N", "KeyW", defaultModifier, tabs.out, false, false, "move_sector_north");
-				this.registerHotkey("Move N", "Numpad8", defaultModifier, tabs.out, false, false, "move_sector_north");
-				this.registerHotkey("Move W", "KeyA", defaultModifier, tabs.out, false, false, "move_sector_west");
-				this.registerHotkey("Move W", "Numpad4", defaultModifier, tabs.out, false, false, "move_sector_west");
-				this.registerHotkey("Move S", "KeyS", defaultModifier, tabs.out, false, false, "move_sector_south");
-				this.registerHotkey("Move S", "Numpad2", defaultModifier, tabs.out, false, false, "move_sector_south");
-				this.registerHotkey("Move E", "KeyD", defaultModifier, tabs.out, false, false, "move_sector_east");
-				this.registerHotkey("Move E", "Numpad6", defaultModifier, tabs.out, false, false, "move_sector_east");
-				this.registerHotkey("Move NW", "KeyQ", defaultModifier, tabs.out, false, false, "move_sector_nw");
-				this.registerHotkey("Move NW", "Numpad7", defaultModifier, tabs.out, false, false, "move_sector_nw");
-				this.registerHotkey("Move NE", "KeyE", defaultModifier, tabs.out, false, false, "move_sector_ne");
-				this.registerHotkey("Move NE", "Numpad9", defaultModifier, tabs.out, false, false, "move_sector_ne");
-				this.registerHotkey("Move SW", "KeyZ", defaultModifier, tabs.out, false, false, "move_sector_sw");
-				this.registerHotkey("Move SW", "Numpad1", defaultModifier, tabs.out, false, false, "move_sector_sw");
-				this.registerHotkey("Move SE", "KeyC", defaultModifier, tabs.out, false, false, "move_sector_se");
-				this.registerHotkey("Move SE", "Numpad3", defaultModifier, tabs.out, false, false, "move_sector_se");
+				this.registerHotkey("ui.meta.hotkey_move_north_description", "KeyW", defaultModifier, tabs.out, false, false, "move_sector_north");
+				this.registerHotkey("ui.meta.hotkey_move_north_description", "Numpad8", defaultModifier, tabs.out, false, false, "move_sector_north");
+				this.registerHotkey("ui.meta.hotkey_move_west_description", "KeyA", defaultModifier, tabs.out, false, false, "move_sector_west");
+				this.registerHotkey("ui.meta.hotkey_move_west_description", "Numpad4", defaultModifier, tabs.out, false, false, "move_sector_west");
+				this.registerHotkey("ui.meta.hotkey_move_south_description", "KeyS", defaultModifier, tabs.out, false, false, "move_sector_south");
+				this.registerHotkey("ui.meta.hotkey_move_south_description", "Numpad2", defaultModifier, tabs.out, false, false, "move_sector_south");
+				this.registerHotkey("ui.meta.hotkey_move_east_description", "KeyD", defaultModifier, tabs.out, false, false, "move_sector_east");
+				this.registerHotkey("ui.meta.hotkey_move_east_description", "Numpad6", defaultModifier, tabs.out, false, false, "move_sector_east");
+				this.registerHotkey("ui.meta.hotkey_move_northwest_description", "KeyQ", defaultModifier, tabs.out, false, false, "move_sector_nw");
+				this.registerHotkey("ui.meta.hotkey_move_northwest_description", "Numpad7", defaultModifier, tabs.out, false, false, "move_sector_nw");
+				this.registerHotkey("ui.meta.hotkey_move_northeast_description", "KeyE", defaultModifier, tabs.out, false, false, "move_sector_ne");
+				this.registerHotkey("ui.meta.hotkey_move_northeast_description", "Numpad9", defaultModifier, tabs.out, false, false, "move_sector_ne");
+				this.registerHotkey("ui.meta.hotkey_move_southwest_description", "KeyZ", defaultModifier, tabs.out, false, false, "move_sector_sw");
+				this.registerHotkey("ui.meta.hotkey_move_southwest_description", "Numpad1", defaultModifier, tabs.out, false, false, "move_sector_sw");
+				this.registerHotkey("ui.meta.hotkey_move_southeast_description", "KeyC", defaultModifier, tabs.out, false, false, "move_sector_se");
+				this.registerHotkey("ui.meta.hotkey_move_southeast_description", "Numpad3", defaultModifier, tabs.out, false, false, "move_sector_se");
 
-				this.registerHotkey("Scavenge", "KeyN", defaultModifier, tabs.out, false, false, "scavenge");
-				this.registerHotkey("Scout", "KeyM", defaultModifier, tabs.out, false, false, "scout");
-				this.registerHotkey("Collect water", "KeyG", defaultModifier, tabs.out, false, false, "use_out_collector_water");
-				this.registerHotkey("Collect food", "KeyF", defaultModifier, tabs.out, false, false, "use_out_collector_food");
+				this.registerHotkey("game.actions.scavenge_name", "KeyN", defaultModifier, tabs.out, false, false, "scavenge");
+				this.registerHotkey("game.actions.scout_name", "KeyM", defaultModifier, tabs.out, false, false, "scout");
+				this.registerHotkey("ui.meta.hotkey_collect_water_description", "KeyG", defaultModifier, tabs.out, false, false, "use_out_collector_water");
+				this.registerHotkey("ui.meta.hotkey_collect_food_description", "KeyF", defaultModifier, tabs.out, false, false, "use_out_collector_food");
 
 				this.registerHotkey("Teleport home", "KeyH", defaultModifier, null, false, true, () => GlobalSignals.triggerCheatSignal.dispatch(CheatConstants.CHEAT_NAME_TELEPORT_HOME));
 				this.registerHotkey("Pass time", "KeyK", defaultModifier, null, false, true, () => GlobalSignals.triggerCheatSignal.dispatch(CheatConstants.CHEAT_NAME_TIME + " " + 1));
 				this.registerHotkey("Toggle map", "KeyL", defaultModifier, null, false, true, () => GlobalSignals.triggerCheatSignal.dispatch(CheatConstants.CHEAT_NAME_REVEAL_MAP));
 
-				this.registerHotkey("Previous tab", "ArrowLeft", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showPreviousTab());
-				this.registerHotkey("Next tab", "ArrowRight", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showNextTab());
+				this.registerHotkey("ui.meta.hotkey_previous_tab_description", "ArrowLeft", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showPreviousTab());
+				this.registerHotkey("ui.meta.hotkey_next_tab_description", "ArrowRight", "shiftKey", null, false, false, () => GameGlobals.uiFunctions.showNextTab());
 
-				this.registerHotkey("Dismiss popup", "Escape", null, null, true, false, () => GameGlobals.uiFunctions.popupManager.dismissPopups());
+				this.registerHotkey("ui.meta.hotkey_dismiss_popup_description", "Escape", null, null, true, false, () => GameGlobals.uiFunctions.popupManager.dismissPopups());
 
 				// screen reader support: Alt + 1 ... Alt + 0 reads the 1st ... 10th latest log entry
 				for (let i = 1; i <= 10; i++) {
 					let index = i - 1;
-					this.registerHotkey("Read log entry (1 = latest, 0 = 10th)", "Digit" + (i % 10), "altKey", null, true, false, () => GameGlobals.uiFunctions.readLogEntry(index), { showInList: i == 1, displayKey: "1 - 0" });
+					this.registerHotkey("ui.meta.hotkey_read_log_entry_description", "Digit" + (i % 10), "altKey", null, true, false, () => GameGlobals.uiFunctions.readLogEntry(index), { showInList: i == 1, displayKey: "1 - 0" });
 				}
 			},
 
+			// description: text key (dev hotkeys: plain text)
 			// options (optional): showInList (show in hotkey list even if universal), displayKey (override displayed key)
 			registerHotkey: function (description, code, modifier, tab, isUniversal, isDev, cb, options) {
 				options = options || {};
@@ -587,6 +588,17 @@ define(['ash',
 				});
 				$(scope + " .stepper input").attr("name", function (i, val) {
 					return $(this).parent().attr("id") + "-input";
+				});
+
+				// accessible names: the steppers are in table rows where the first cell names the resource / item
+				$.each($(scope + " .stepper"), function () {
+					let $stepper = $(this);
+					let $firstCell = $stepper.closest("tr").children("td").first();
+					let name = $firstCell.text().trim() || $firstCell.find("img").attr("alt") || "";
+					let inputLabel = name ? Text.t("ui.common.stepper_amount_aria_label", { name: name }) : Text.t("ui.common.stepper_amount_generic_aria_label");
+					$stepper.children("input").attr("aria-label", inputLabel);
+					$stepper.children("button[data-type='minus']").attr("aria-label", Text.t("ui.common.stepper_decrease_aria_label", { name: inputLabel }));
+					$stepper.children("button[data-type='plus']").attr("aria-label", Text.t("ui.common.stepper_increase_aria_label", { name: inputLabel }));
 				});
 			},
 
@@ -1014,6 +1026,11 @@ define(['ash',
 				return result;
 			},
 
+			// readable key name for a modifier property name (shiftKey -> Shift), for the hotkey list
+			getHotkeyModifierDisplayName: function (modifier) {
+				return { shiftKey: "Shift", altKey: "Alt", ctrlKey: "Ctrl", metaKey: "Meta" }[modifier] || modifier;
+			},
+
 			onMetaButtonClicked: function (e) {
 				let $btn = $(e.currentTarget);
 				let id = $btn.attr("id");
@@ -1406,6 +1423,11 @@ define(['ash',
 					}
 				});
 				
+				$.each($("[data-text-key-aria-label]"), function () {
+					let key = $(this).attr("data-text-key-aria-label");
+					$(this).attr("aria-label", Text.t(key));
+				});
+
 				for (let selector in this.texts) {
 					let saved = this.texts[selector];
 					let $elem = $(selector);

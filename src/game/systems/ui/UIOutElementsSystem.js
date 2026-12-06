@@ -175,7 +175,7 @@ define([
 				if (lastReason !== comparisonReason) {
 					let displayReason = Text.t(disabledReason);
 					if (isDisabledOnlyForCooldown) {
-						displayReason = "Cooldown " + PlayerActionConstants.getCooldown(action) + "s";
+						displayReason = Text.t("ui.action.disabled_reason_cooldown", { value: PlayerActionConstants.getCooldown(action) });
 					}
 					GameGlobals.uiFunctions.toggle($enabledContent, false, this.buttonCalloutSignalParams);
 					GameGlobals.uiFunctions.toggle($disabledContent, true, this.buttonCalloutSignalParams);
