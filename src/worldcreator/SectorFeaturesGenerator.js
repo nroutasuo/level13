@@ -417,16 +417,45 @@ define([
 		},
 		
 		generateMovementBlockers: function (seed, worldVO, levelTemplateVO, levelVO) {
-			// TODO use existing from template where applicable (for random ones)
-
 			let l = levelVO.level;
 			let levelOrdinal = WorldCreatorHelper.getLevelOrdinal(seed, l);
 			let campOrdinal = WorldCreatorHelper.getCampOrdinal(seed, l);
 			
-			var blockerTypesEarly = SectorGeneratorHelper.getLevelBlockerTypes(worldVO, levelVO, WorldConstants.CAMP_STAGE_EARLY);
-			var blockerTypesLate = SectorGeneratorHelper.getLevelBlockerTypes(worldVO, levelVO, WorldConstants.CAMP_STAGE_LATE);
+			let blockerTypesEarly = SectorGeneratorHelper.getLevelBlockerTypes(worldVO, levelVO, WorldConstants.CAMP_STAGE_EARLY);
+			let blockerTypesLate = SectorGeneratorHelper.getLevelBlockerTypes(worldVO, levelVO, WorldConstants.CAMP_STAGE_LATE);
 
-			if (blockerTypesLate.length < 1) return;
+			if (blockerTypesLate.length < 1) {
+				return;
+			}
+
+			// TODO enable adding / adjusting movement blockers based on template instead of just accepting them as is
+			let templateSectors = levelTemplateVO.sectors || [];
+			let templateBlockers = [];
+			for (let i = 0; i < templateSectors.length; i++) {
+				let sectorTemplateVO = templateSectors[i];
+				if (!sectorTemplateVO.movementBlockers) continue;
+
+				for (let direction in sectorTemplateVO.movementBlockers) {
+					let blockerType = sectorTemplateVO.movementBlockers[direction];
+					if (blockerType === MovementConstants.BLOCKER_TYPE_GANG) continue;
+
+					let sectorVO = levelVO.getSectorByPos(sectorTemplateVO.position);
+					if (!sectorVO) continue;
+
+					let reason = sectorTemplateVO.movementBlockerReasons && sectorTemplateVO.movementBlockerReasons[direction];
+					templateBlockers.push({ sectorVO: sectorVO, direction: direction, blockerType: blockerType, reason: reason });
+				}
+			}
+
+			if (templateBlockers.length > 0) {
+				for (let i = 0; i < templateBlockers.length; i++) {
+					let blocker = templateBlockers[i];
+					blocker.sectorVO.movementBlockers[blocker.direction] = blocker.blockerType;
+					blocker.sectorVO.movementBlockerReasons[blocker.direction] = blocker.reason || "unknown";
+				}
+
+				return;
+			}
 			
 			let getBlockerType = function (seed, sectorVO) {
 				let stage = sectorVO.stage;
@@ -458,7 +487,7 @@ define([
 				return blockerTypes[typeix];
 			};
 			
-			let addBlocker = function (seed, sectorVO, neighbourVO, type, addDiagonals, allowedCriticalPathTypes, diagonalsFilter) {
+			let addBlocker = function (seed, sectorVO, neighbourVO, type, addDiagonals, allowedCriticalPathTypes, diagonalsFilter, reason) {
 				if (!sectorVO) return;
 				
 				neighbourVO = neighbourVO || WorldCreatorRandom.getRandomSectorNeighbour(seed, levelVO, sectorVO, (s) => 
@@ -468,11 +497,11 @@ define([
 				if (!neighbourVO) return;
 
 				var blockerType = type || getBlockerType(seed, sectorVO);
-				var options = { addDiagonals: addDiagonals, allowedCriticalPathTypes: allowedCriticalPathTypes, diagonalsFilter: diagonalsFilter };
+				var options = { addDiagonals: addDiagonals, allowedCriticalPathTypes: allowedCriticalPathTypes, diagonalsFilter: diagonalsFilter, reason: reason };
 				SectorGeneratorHelper.addMovementBlocker(worldVO, levelVO, sectorVO, neighbourVO, blockerType, options);
 			};
 
-			let addBlockersBetween = function (seed, levelVO, pointA, pointB, type, maxPaths, allowedCriticalPathTypes) {
+			let addBlockersBetween = function (seed, levelVO, pointA, pointB, type, maxPaths, allowedCriticalPathTypes, reason) {
 				var path;
 				var index;
 				for (let i = 0; i < maxPaths; i++) {
@@ -495,7 +524,7 @@ define([
 						if (!WorldCreatorHelper.canPairHaveBlocker(levelVO, sectorVO, neighbourVO)) {
 							continue;
 						} else {
-							addBlocker(finalSeed, sectorVO, neighbourVO, type, true, allowedCriticalPathTypes);
+							addBlocker(finalSeed, sectorVO, neighbourVO, type, true, allowedCriticalPathTypes, null, reason);
 							break;
 						}
 					}
@@ -510,7 +539,7 @@ define([
 					if (!WorldCreatorHelper.canHaveBlocker(levelVO, pair.sector, pair.neighbour, allowedCriticalPathTypes)) continue;
 					if (!WorldCreatorHelper.canPairHaveBlocker(levelVO, pair.sector, pair.neighbour)) continue;
 					if (WorldCreatorRandom.random(s + i) < freq) {
-						addBlocker(s * 2, pair.sector, pair.neighbour, null, true, allowedCriticalPathTypes, (s1, s2) => s1.stage != s2.stage);
+						addBlocker(s * 2, pair.sector, pair.neighbour, null, true, allowedCriticalPathTypes, (s1, s2) => s1.stage != s2.stage, "zone-border");
 					}
 				}
 			};
@@ -523,7 +552,7 @@ define([
 					if (!WorldCreatorHelper.canHaveBlocker(levelVO, pair.sector, pair.neighbour, allowedCriticalPathTypes)) continue;
 					if (!WorldCreatorHelper.canPairHaveBlocker(levelVO, pair.sector, pair.neighbour)) continue;
 					if (WorldCreatorRandom.random(s + i) < freq) {
-						addBlocker(s * 2, pair.sector, pair.neighbour, null, true, allowedCriticalPathTypes);
+						addBlocker(s * 2, pair.sector, pair.neighbour, null, true, allowedCriticalPathTypes, null, "stage-border");
 					}
 				}
 			};
@@ -536,9 +565,10 @@ define([
 				var allowedCriticalPathTypes = [ WorldCreatorConstants.CRITICAL_PATH_TYPE_PASSAGE_TO_PASSAGE ];
 				for (let i = 0; i < levelVO.passagePositions.length; i++) {
 					for (let j = i + 1; j < levelVO.passagePositions.length; j++) {
-						var rand = Math.round(2222 + seed + (i+21) * 41 + (j + 2) * 33);
-						var type = l == 14 ? MovementConstants.BLOCKER_TYPE_WASTE_RADIOACTIVE : null;
-						addBlockersBetween(rand, levelVO, levelVO.passagePositions[i], levelVO.passagePositions[j], type, numBetweenPassages, allowedCriticalPathTypes);
+						let rand = Math.round(2222 + seed + (i+21) * 41 + (j + 2) * 33);
+						let type = l == 14 ? MovementConstants.BLOCKER_TYPE_WASTE_RADIOACTIVE : null;
+						let reason = "passage-pair";
+						addBlockersBetween(rand, levelVO, levelVO.passagePositions[i], levelVO.passagePositions[j], type, numBetweenPassages, allowedCriticalPathTypes, reason);
 					}
 				}
 			}
@@ -565,7 +595,7 @@ define([
 				let campPos = levelVO.campPosition;
 				if (poiSector) {
 					var allowedCriticalPathTypes = [ WorldCreatorConstants.CRITICAL_PATH_TYPE_CAMP_TO_POI_1, WorldCreatorConstants.CRITICAL_PATH_TYPE_CAMP_TO_POI_2, WorldCreatorConstants.CRITICAL_PATH_TYPE_CAMP_TO_PASSAGE ];
-					addBlockersBetween(rand, levelVO, campPos, poiSector.position, null, 3, allowedCriticalPathTypes);
+					addBlockersBetween(rand, levelVO, campPos, poiSector.position, null, 3, allowedCriticalPathTypes, "camp-to-poi");
 				}
 			}
 			// random ones
@@ -587,7 +617,7 @@ define([
 				for (let i = 0; i < numRandom; i++) {
 					let sectors = WorldCreatorRandom.randomSectors(seed + i, worldVO, levelVO, 1, 2, options);
 					let sector = sectors[0];
-					addBlocker(seed + i * 2, sector, null, null, true);
+					addBlocker(seed + i * 2, sector, null, null, true, null, null, "random");
 				}
 			}
 		},
@@ -746,7 +776,7 @@ define([
 					if (templateStashVO.stashType != stashType) continue;
 					if (itemIDs.length && itemIDs.indexOf(templateStashVO.itemID) < 0) continue;
 					if (templateStashVO.localeType != localeType) continue;
-					result.push({ sectorVO: templateStasheDatas[i].sectorVO, itemID: templateStashVO.itemID });
+					result.push({ sectorVO: templateStasheDatas[i].sectorVO, itemID: templateStashVO.itemID, amount: templateStashVO.amount });
 				}
 				return result;
 			};
@@ -824,17 +854,27 @@ define([
 					let item = WorldCreatorRandom.randomItemFromArray(stashSeed, itemIDs);
 					let itemID = stashes[i].itemID ? stashes[i].itemID : item.id ? item.id : item;
 
-					let numItems = WorldCreatorRandom.randomIntFromRange(stashSeed, numItemsPerStash);
+					let numItems = WorldCreatorHelper.getValueFromTemplateOrNew(
+						stashes[i],
+						"amount",
+						WorldCreatorRandom.randomIntFromRange(stashSeed, numItemsPerStash)
+					);
+						
 					addStash(sectorVO, source, stashType, numItems, itemID, localeType);
 				}
 			};
 			
 			// stashes: early guaranteed items
 			if (l == 13) {
-				let campPosition = levelVO.campPosition;
-				let campNeighbours = levelVO.getNeighbourList(campPosition.sectorX, campPosition.sectorY);
-				let firstCacheSector = WorldCreatorRandom.randomItemFromArray(seed, campNeighbours);
-				addStash(firstCacheSector, "first-cache", ItemConstants.STASH_TYPE_ITEM, 1, "cache_metal_1");
+				let firstCacheStashes = getMatchingStashesFromTemplate("first-cache", ItemConstants.STASH_TYPE_ITEM, ["cache_metal_1"]);
+				if (firstCacheStashes.length > 0) {
+					addStash(firstCacheStashes[0].sectorVO, "first-cache", ItemConstants.STASH_TYPE_ITEM, 1, firstCacheStashes[0].itemID);
+				} else {
+					let campPosition = levelVO.campPosition;
+					let campNeighbours = levelVO.getNeighbourList(campPosition.sectorX, campPosition.sectorY);
+					let firstCacheSector = WorldCreatorRandom.randomItemFromArray(seed, campNeighbours);
+					addStash(firstCacheSector, "first-cache", ItemConstants.STASH_TYPE_ITEM, 1, "cache_metal_1");
+				}
 				addStashes(seed / 2 * 401 + l * 801, "guaranteed-early", ItemConstants.STASH_TYPE_ITEM, ["cache_water_1"], 3, 1, lateZones);
 				addStashes(seed / 4 * 278 + l * 151, "guaranteed-early", ItemConstants.STASH_TYPE_ITEM, ["cache_food_1"], 3, 1, lateZones);
 				addStashes(seed / 3 * 338 + l * 402, "guaranteed-early", ItemConstants.STASH_TYPE_ITEM, ["cache_metal_1"], 7, 1, lateZones);
@@ -1297,7 +1337,11 @@ define([
 			let districtCentrality = WorldCreatorHelper.getPositionDistrictCentrality(levelVO, sectorVO.position, sectorVO.stage);
 
 			// wear
-			let wear = sectorTemplateVO.wear || districtVO.wear + WorldCreatorRandom.randomInt(seed + x + y, -3, 3);
+			let wear = WorldCreatorHelper.getValueFromTemplateOrNew(
+				sectorTemplateVO,
+				"wear",
+				districtVO.wear + WorldCreatorRandom.randomInt(seed + x + y, -3, 3)
+			);
 			if (sectorVO.isCamp) wear = Math.min(3, wear);
 			if (features.indexOf(WorldConstants.FEATURE_TRAIN_TRACKS_NEW) >= 0) wear = Math.max(wear, 7);
 			sectorVO.wear = MathUtils.clamp(Math.round(wear), 0, 10);
@@ -1385,7 +1429,7 @@ define([
 			let randomDensity = WorldCreatorRandom.randomInt(seed * l * x + y + x, minDensity, maxDensity + 1);
 			if (sectorVO.isCamp) randomDensity = 5;
 			
-			let density = sectorTemplateVO.buildingDensity || (levelDensity + randomDensity) / 2;
+			let density = WorldCreatorHelper.getValueFromTemplateOrNew(sectorTemplateVO, "buildingDensity", (levelDensity + randomDensity) / 2);
 
 			if (sectorVO.hasFeature(WorldConstants.FEATURE_STRUCTURE_GIGA_CENTER)) {
 				density = 7;
@@ -1394,6 +1438,11 @@ define([
 			if (sectorVO.hasFeature(WorldConstants.FEATURE_HOLE_WELL)) {
 				minDensity = 0;
 				maxDensity = 3;
+			}
+
+			if (minDensity > maxDensity) {
+				log.w("generateTexture: minDensity is higher than maxDensity", "world");
+				maxDensity = minDensity;
 			}
 
 			sectorVO.buildingDensity = MathUtils.clamp(Math.round(density), minDensity, maxDensity);
@@ -1415,7 +1464,15 @@ define([
 			if (distanceToSurface == 0) maxActivity = 1;
 			if (sectorVO.sectorType === SectorConstants.SECTOR_TYPE_MAINTENANCE) maxActivity = 1;
 			if (sectorVO.hasFeature(WorldConstants.FEATURE_TRAIN_TRACKS_NEW)) minActivity = 2;
-			sectorVO.activity = MathUtils.clamp(sectorTemplateVO.activity || WorldCreatorRandom.randomInt(seed + x + y, minActivity, maxActivity + 1), 0, 10);
+			sectorVO.activity = MathUtils.clamp(
+				WorldCreatorHelper.getValueFromTemplateOrNew(
+					sectorTemplateVO,
+					"activity",
+					WorldCreatorRandom.randomInt(seed + x + y, minActivity, maxActivity + 1)
+				),
+				0,
+				10
+			);
 
 			// wealth
 			if (sectorVO.sectorType == SectorConstants.SECTOR_TYPE_MAINTENANCE) {
@@ -1691,7 +1748,11 @@ define([
 			
 			// define springs (saved to template)
 			if ((col.water > 0 || sca.water > 0) && this.canHaveSpring(levelVO, sectorVO)) {
-				sectorVO.hasSpring = sectorTemplateVO.hasSpring || WorldCreatorRandom.random(7777 + seed % 987 + ll * 7 + y * 71) < 0.2;
+				sectorVO.hasSpring = WorldCreatorHelper.getValueFromTemplateOrNew(
+					sectorTemplateVO,
+					"hasSpring",
+					WorldCreatorRandom.random(7777 + seed % 987 + ll * 7 + y * 71) < 0.2
+				);
 			} else {
 				sectorVO.hasSpring = false;
 			}
@@ -1861,9 +1922,9 @@ define([
 				// a couple of random ingredients
 				let numRandomIngredients = Math.min(2, levelVO.campOrdinal);
 				for (let i = 0; i < numRandomIngredients; i++) {
-					var s1 = 4200 + seed % 3000 + (levelVO.level + 5) * 217 + i * 991;
-					var r1 = WorldCreatorRandom.random(s1);
-					var ingredient = this.itemsHelper.getUsableIngredient(null, r1);
+					let s1 = 4200 + seed % 3000 + (levelVO.level + 5) * 217 + i * 991;
+					let r1 = WorldCreatorRandom.random(s1);
+					let ingredient = this.itemsHelper.getUsableIngredientForCamp(null, levelVO.campOrdinal, r1);
 					if (ingredient) addItemLocation(ingredient.id, stageVO.stage, "random");
 				}
 			}
@@ -2518,7 +2579,7 @@ define([
 				let value = neighbours[i].sunlit;
 				if (value > 0.5) numSunlit++;
 				if (this.hasSunlitFeature(neighbours[i])) value = 2;
-				numSunlitWeighted = value;
+				numSunlitWeighted += value;
 			}
 
 			if (numSunlit <= 0) return;
@@ -2528,11 +2589,15 @@ define([
 			let sunlightThreshold = MathUtils.map(sectorVO.buildingDensity, 0, 10, 3/4, 5/6);
 			let halfThreshold = MathUtils.map(sectorVO.buildingDensity, 0, 10, 1/4, 4/5);
 
+			let neighbourSunlit = 0;
 			if (neighbourSunlitRatio >= sunlightThreshold) {
-				sectorVO.sunlit = max;
-				sectorVO.sunlitReason = SectorConstants.SUNLIT_REASON_NEIGHBOUR;
+				neighbourSunlit = max;
 			} else if (neighbourSunlitRatio >= halfThreshold) {
-				sectorVO.sunlit = Math.min(0.5, max);
+				neighbourSunlit = Math.min(0.5, max);
+			}
+
+			if (neighbourSunlit > sectorVO.sunlit) {
+				sectorVO.sunlit = neighbourSunlit;
 				sectorVO.sunlitReason = SectorConstants.SUNLIT_REASON_NEIGHBOUR;
 			}
 		},

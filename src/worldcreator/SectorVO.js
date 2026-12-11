@@ -14,7 +14,7 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 			this.districtIndex = 0;
 			this.examineSpots = []; // list of id
 			this.features = []; // list of type
-			this.graffiti = 0;
+			this.graffiti = null;
 			this.hasBuildableWorkshop = false;
 			this.hasClearableWorkshop = false;
 			this.hasHeap = false;
@@ -30,6 +30,7 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 			this.itemsScavengeable = [];
 			this.locales = [];
 			this.movementBlockers = {}; // direction -> type
+			this.movementBlockerReasons = {}; // direction -> generation reason
 			this.numLocaleEnemies = {}; // localeID -> int
 			this.passageDownType = null;
 			this.passageUpType = null;
@@ -60,6 +61,8 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 			this.distanceToCamp = -1;
 			this.isConnectionPoint = false;
 			delete this.pathID;
+			delete this.shapeID;
+			delete this.shape;
 			this.requiredFeatures = {};
 			this.requiredResources = new ResourcesVO();
 		},
@@ -91,17 +94,24 @@ function (Ash, WorldConstants, WorldCreatorConstants, WorldCreatorLogger, Resour
 		},
 		
 		addToCriticalPath: function (path) {
-			if (this.criticalPathTypes.indexOf(path.type) < 0) this.criticalPathTypes.push(path.type);
+			if (this.criticalPathTypes.indexOf(path.type) >= 0) return;
+
+			this.criticalPathTypes.push(path.type);
+			this.criticalPathTypes.sort();
 		},
 		
-		addBlocker: function (direction, blockerType, canOverride) {
+		addBlocker: function (direction, blockerType, reason) {
 			var existingType = this.movementBlockers[direction];
-			if (existingType === blockerType) return;
+			if (existingType === blockerType) {
+				if (reason && !this.movementBlockerReasons[direction]) this.movementBlockerReasons[direction] = reason;
+				return;
+			}
 			if (existingType) {
 				WorldCreatorLogger.w("movement blocker already exists:" + this.movementBlockers[direction] + " (trying to add: " + blockerType + ")");
 				return;
 			}
 			this.movementBlockers[direction] = blockerType;
+			if (reason) this.movementBlockerReasons[direction] = reason;
 		},
 		
 		getBlockerByDirection: function (direction) {

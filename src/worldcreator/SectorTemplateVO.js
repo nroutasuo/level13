@@ -16,6 +16,7 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 			this.buildingDensity = sectorVO.buildingDensity;
 			this.damage = sectorVO.damage;
 			this.examineSpots = sectorVO.examineSpots;
+			this.graffiti = sectorVO.graffiti || null;
 			this.hasClearableWorkshop = sectorVO.hasClearableWorkshop;
 			this.hasBuildableWorkshop = sectorVO.hasBuildableWorkshop;
 			this.hasHeap = sectorVO.hasHeap;
@@ -30,6 +31,7 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 			this.itemsScavengeable = sectorVO.itemsScavengeable;
 			this.locales = sectorVO.locales;
 			this.movementBlockers = sectorVO.movementBlockers;
+			this.movementBlockerReasons = sectorVO.movementBlockerReasons || {};
 			this.numLocaleEnemies = sectorVO.numLocaleEnemies;
 			this.passageDownType = sectorVO.passageDownType;
 			this.passageUpType = sectorVO.passageUpType;
@@ -56,10 +58,11 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 			if (this.buildingDensity !== this.DEFAULT_TEXTURE_VALUE) copy.t_bd = this.buildingDensity;
 			if (this.damage) copy.damage = this.damage;
 			if (this.examineSpots.length > 0) copy.examineSpots = this.examineSpots;
+			if (this.graffiti) copy.graffiti = this.graffiti;
 			if (this.hasClearableWorkshop) copy.hasClearableWorkshop = this.hasClearableWorkshop;
 			if (this.hasBuildableWorkshop) copy.hasBuildableWorkshop = this.hasBuildableWorkshop;
 			if (this.hasHeap) copy.hasHeap = this.hasHeap;
-			if (this.hasSpring) copy.hasSpring = this.hasSpring;
+			copy.hasSpring = this.hasSpring;
 			if (this.hasTradeConnectorSpot) copy.hasTradeConnectorSpot = this.hasTradeConnectorSpot;
 			if (this.hasWorkshop) copy.hasWorkshop = this.hasWorkshop;
 			copy.hazards = this.hazards.getCustomSaveObject();
@@ -75,6 +78,7 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 				}
 			}
 			if (Object.keys(this.movementBlockers).length > 0) copy.movementBlockers = this.movementBlockers;
+			if (Object.keys(this.movementBlockerReasons).length > 0) copy.movementBlockerReasons = this.movementBlockerReasons;
 			if (Object.keys(this.numLocaleEnemies).length > 0)copy.numLocaleEnemies = this.numLocaleEnemies;
 			if (this.passageDownType) copy.passageDownType = this.passageDownType;
 			if (this.passageUpType) copy.passageUpType = this.passageUpType;
@@ -87,7 +91,7 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 			if (this.sunlit) copy.sunlit = this.sunlit;
 			if (this.sunlitReason) copy.sunlitReason = this.sunlitReason;
 			if (this.wealth > 0) copy.wealth = this.wealth;
-			if (this.wear) copy.wear = this.wear;
+			copy.wear = this.wear;
 			if (this.workshopResource) copy.workshopResource = this.workshopResource;
 			copy.zone = this.zone;
 
@@ -101,13 +105,14 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 
 			this.activity = saveObject.t_a;
 			if (this.activity === undefined) this.activity = this.DEFAULT_TEXTURE_VALUE;
-			this.buildingDensity = saveObject.t_bd || this.DEFAULT_TEXTURE_VALUE;
+			this.buildingDensity = saveObject.t_bd ?? this.DEFAULT_TEXTURE_VALUE;
 			this.damage = saveObject.damage || 0;
 			this.examineSpots = saveObject.examineSpots || [];
+			this.graffiti = saveObject.graffiti || null;
 			this.hasBuildableWorkshop = saveObject.hasBuildableWorkshop || false;
 			this.hasClearableWorkshop = saveObject.hasClearableWorkshop || false;
 			this.hasHeap = saveObject.hasHeap ? true : false;
-			this.hasSpring = saveObject.hasSpring || false;
+			this.hasSpring = saveObject.hasSpring;
 			this.hasTradeConnectorSpot = saveObject.hasTradeConnectorSpot || false;
 			this.hasWorkshop = saveObject.hasWorkshop || false;
 			this.hazards = new EnvironmentalHazardsVO();
@@ -126,6 +131,7 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 				}
 			}
 			this.movementBlockers = saveObject.movementBlockers || {};
+			this.movementBlockerReasons = saveObject.movementBlockerReasons || {};
 			this.numLocaleEnemies = saveObject.numLocaleEnemies || {};
 			this.passageDownType = saveObject.passageDownType || null;
 			this.passageUpType = saveObject.passageUpType || null;
@@ -139,7 +145,7 @@ function (Ash, WorldConstants, ResourcesVO, EnvironmentalHazardsVO, LocaleVO, Po
 			this.sunlit = saveObject.sunlit ? saveObject.sunlit : 0;
 			this.sunlitReason = saveObject.sunlitReason ? saveObject.sunlitReason : null;
 			this.wealth = saveObject.wealth || 0;
-			this.wear = saveObject.wear || 0;
+			this.wear = saveObject.wear;
 			this.workshopResource = saveObject.workshopResource || null;
 			this.zone = saveObject.zone;
 		},

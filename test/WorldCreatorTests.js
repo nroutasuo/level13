@@ -1,7 +1,6 @@
 define([
 	'test/TestUtils',
 	'worldcreator/WorldCreator', 
-	'game/constants/UpgradeConstants', 
 	'game/constants/WorldConstants', 
 	'worldcreator/WorldCreatorDebug', 
 	'worldcreator/WorldCreatorRandom', 
@@ -9,7 +8,7 @@ define([
 	'worldcreator/WorldTemplateVO',
 	'game/helpers/ItemsHelper',
 	'game/GameGlobals',
-], function (TestUtils, WorldCreator, UpgradeConstants, WorldConstants, WorldCreatorDebug, WorldCreatorRandom, WorldValidator, WorldTemplateVO, ItemsHelper, GameGlobals) {
+], function (TestUtils, WorldCreator, WorldConstants, WorldCreatorDebug, WorldCreatorRandom, WorldValidator, WorldTemplateVO, ItemsHelper, GameGlobals) {
 
 	let worldSeeds = [ 24, 7534, WorldCreatorRandom.getNewSeed(), WorldCreatorRandom.getNewSeed() ];
 
@@ -121,6 +120,22 @@ define([
 			let levels2 = getAllLevels(worldVO2);
 			await WorldCreator.generateLevels(seed, worldVO2, null, levels2, mockItemsHelper, defaultProgressionConfig);
 
+			assertWorldVOsEqual(assert, worldVO1, worldVO2);
+		});
+
+		QUnit.test.each("world created from saved template matches source template", worldSeeds, async function (assert, seed) {
+			let worldVO1 = await WorldCreator.createWorld(seed, null, defaultProgressionConfig);
+			let levels1 = getAllLevels(worldVO1);
+			await WorldCreator.generateLevels(seed, worldVO1, null, levels1, itemsHelper, defaultProgressionConfig);
+
+			let savedTemplate = new WorldTemplateVO(worldVO1).getCustomSaveObject();
+			let loadedTemplate = new WorldTemplateVO();
+			loadedTemplate.customLoadFromSave(savedTemplate);
+
+			let worldVO2 = await WorldCreator.createWorld(seed, loadedTemplate, defaultProgressionConfig);
+			let levels2 = getAllLevels(worldVO2);
+			await WorldCreator.generateLevels(seed, worldVO2, loadedTemplate, levels2, itemsHelper, defaultProgressionConfig);
+			
 			assertWorldVOsEqual(assert, worldVO1, worldVO2);
 		});
 

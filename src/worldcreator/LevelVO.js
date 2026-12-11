@@ -92,6 +92,10 @@ function (Ash, VOCache, WorldCreatorConstants, WorldCreatorLogger, LevelConstant
 			this.sectorsByPos = [];
 			this.sectorsByStage = [];
 
+			delete this.centralStructureType;
+			delete this.requiredPaths;
+			delete this.structureSettings;
+
 			for (let i = 0; i < this.sectors.length; i++) {
 				let sectorVO = this.sectors[i];
 				sectorVO.resetCaches();

@@ -129,8 +129,8 @@ define([
 			}
 					
 			// add blocker
-			sectorVO.addBlocker(direction, blockerType);
-			neighbourVO.addBlocker(neighbourDirection, blockerType);
+			sectorVO.addBlocker(direction, blockerType, options.reason);
+			neighbourVO.addBlocker(neighbourDirection, blockerType, options.reason);
 
 			//WorldCreatorLogger.i("add movement blocker " + blockerType + " at " + sectorVO.position);
 

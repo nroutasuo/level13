@@ -331,10 +331,11 @@ function (Ash, WorldConstants, ItemConstants, ResourcesVO, LocaleConstants) {
 			this.isEasy = saveObject.isEasy ? true : false;
 			this.isEarly = saveObject.isEarly ? true : false;
 
-			this.explorerID = saveObject.explorerID || null;
+			if (saveObject.explorerID) this.explorerID = saveObject.explorerID;
+			if (saveObject.luxuryResource) this.luxuryResource = saveObject.luxuryResource;
+			if (saveObject.textKey) this.textKey = saveObject.textKey;
+
 			this.hasBlueprints = saveObject.hasBlueprints ? true : false;
-			this.luxuryResource = saveObject.luxuryResource || null;
-			this.textKey = saveObject.textKey || null;
 
 			this.updateCostsAndRequirements();
 		},

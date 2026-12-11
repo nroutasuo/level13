@@ -44,7 +44,7 @@ define([
 				
 				for (let s = 0; s < levelVO.sectors.length; s++) {
 					let sectorVO = levelVO.sectors[s];
-					sectorVO.graffiti = this.generateGraffiti(seed, worldVO, levelVO, sectorVO);
+					sectorVO.graffiti = this.generateGraffiti(seed, worldVO, levelVO, sectorVO) || null;
 				}
 			}
 
@@ -206,7 +206,7 @@ define([
 					WorldCreatorHelper.canSectorHaveGang(levelVO, sectorVO, direction, true) &&
 					WorldCreatorHelper.canSectorHaveGang(levelVO, neighbourVO, neighbourDirection, true);
 				if (canHaveGang) {
-					var blockerSettings = { addDiagonals: addDiagonals };
+					var blockerSettings = { addDiagonals: addDiagonals, reason: "gang" };
 					// callback is called twice, once for each sector
 					SectorGeneratorHelper.addMovementBlocker(worldVO, levelVO, sectorVO, neighbourVO, blockerType, blockerSettings, function (s, direction) {
 						s.numLocaleEnemies[LocaleConstants.getPassageLocaleId(direction)] = 3;

@@ -36,7 +36,7 @@ define(function () {
 		addVO: function (context, key, vo) {
 			if (!this.caches[context]) this.create(context, this.defaultMaxKeys);
 			this.caches[context].items[key] = {
-				vo: Object.assign({}, vo),
+				vo: Array.isArray(vo) ? vo.slice() : Object.assign({}, vo),
 				addtime: new Date().getTime(),
 				accesstime: null
 			};

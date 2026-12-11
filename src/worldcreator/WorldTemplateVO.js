@@ -63,7 +63,7 @@ function (Ash, SaveUtils, LevelTemplateVO, PositionVO, WorldFeatureVO) {
 			this.topLevel = saveObject.topLevel;
 			this.bottomLevel = saveObject.bottomLevel;
 			
-			this.campPositions = [];
+			this.campPositions = {};
 			for (let l = this.topLevel; l >= this.bottomLevel; l--) {
 				let saveObjectCampPosition = saveObject.campPositions[l];
 				if (saveObjectCampPosition) {

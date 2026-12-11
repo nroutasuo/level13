@@ -67,11 +67,15 @@ define([
 					for (let j = 0; j < sectorTemplateVO.stashes.length; j++) {
 						let stashVO = sectorTemplateVO.stashes[j];
 						result.push({ sectorVO: sectorVO, sectorTemplateVO: sectorTemplateVO, stashVO: stashVO });
-						break;
 					}
 				}
 			}
 			return result;
+		},
+
+		getValueFromTemplateOrNew: function (templateVO, key, newValue) {
+			let templateValue = templateVO ? templateVO[key] : undefined;
+			return templateValue ?? newValue;
 		},
 		
 		addCriticalPath: function (worldVO, criticalPathVO) {
