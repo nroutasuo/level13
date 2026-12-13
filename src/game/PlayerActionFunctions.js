@@ -751,7 +751,6 @@ define(['ash',
 			let sector = this.playerLocationNodes.head.entity;
 			let sectorStatus = this.playerLocationNodes.head.entity.get(SectorStatusComponent);
 			let featuresComponent = this.playerLocationNodes.head.entity.get(SectorFeaturesComponent);
-			let improvements = this.playerLocationNodes.head.entity.get(SectorImprovementsComponent);
 			
 			if (sectorStatus.scouted) {
 				log.w("Sector already scouted.", this);
@@ -787,7 +786,7 @@ define(['ash',
 				showResultPopup = true;
 
 				let textFragment = {};
-				textFragment.textKey = customKey ||"ui.actions.scout_completed_found_generic_addendum";
+				textFragment.textKey = customKey || "ui.actions.scout_completed_found_generic_addendum";
 				textFragment.textParams = {};
 				if (name) textFragment.textParams.name = name;
 
@@ -835,7 +834,7 @@ define(['ash',
 			let sectorLocalesComponent = sector.get(SectorLocalesComponent);
 			if (sectorLocalesComponent.locales.length > 0) {
 				let locale = sectorLocalesComponent.locales[0];
-				let localeName = UIConstants.highlight(TextConstants.getLocaleName(locale, featuresComponent, true).toLowerCase());
+				let localeName = TextConstants.getLocaleName(locale, featuresComponent, true).toLowerCase();
 
 				if (sectorLocalesComponent.locales.length > 1) {
 					recordFoundObject(PRIORITY_ONLY_POPUP, "ui.actions.scout_completed_locale_multiple_addendum");

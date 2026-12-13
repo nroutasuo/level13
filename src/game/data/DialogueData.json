@@ -9047,12 +9047,16 @@
 			]
 		},
 		"explorer_template_bureaucrat_interact_outside_01": {
+			"conditions": {
+				"inCamp": false
+			},
 			"pages": [
 				"explorer_template_bureaucrat_interact_outside_01_p1"
 			]
 		},
 		"explorer_template_bureaucrat_interact_outside_02": {
 			"conditions": {
+				"inCamp": false,
 				"vicinity": "unexplored_sector"
 			},
 			"pages": [

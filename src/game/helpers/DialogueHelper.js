@@ -122,6 +122,8 @@ define(['ash',
             getDialogueTextParams: function (dialogueVO, pageVO, resultVO, isExplorer) {
                 let dialogueComponent = this.dialogueNodes.head.dialogue;
                 let staticTextParams = dialogueComponent.textParams;
+                let currentSector = GameGlobals.playerHelper.getLocation();
+                let sectorFeatures = currentSector.get(SectorFeaturesComponent);
                 
                 let result = staticTextParams || {};
 
@@ -172,7 +174,7 @@ define(['ash',
                     let data = GameGlobals.levelHelper.getInvestigatableLocaleData();
                     if (data) {
                         result.level = data.level;
-                        result.locale = TextConstants.getLocaleName(data.localeVO);
+                        result.locale = TextConstants.getLocaleName(data.localeVO, sectorFeatures);
                     }
                 }
 
