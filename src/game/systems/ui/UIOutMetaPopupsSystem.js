@@ -1,17 +1,18 @@
 define([
 	'ash',
+	'text/Text',
 	'utils/UIList',
 	'game/GameGlobals',
 	'game/GlobalSignals',
 	'game/constants/GameConstants',
-], function (Ash, UIList, GameGlobals, GlobalSignals, GameConstants) {
+], function (Ash, Text, UIList, GameGlobals, GlobalSignals, GameConstants) {
 	
     let UIOutMetaPopupsSystem = Ash.System.extend({
 
         metaMessages: [],
 
 		constructor: function () {
-            this.showLanguageSelection = GameConstants.isDebugVersion;
+            this.showLanguageSelection = false;
             this.initElements();
 			return this;
 		},
@@ -33,15 +34,23 @@ define([
 			$("#settings-checkbox-sfx-enabled").change(() => sys.onSettingToggled());
 			$("#settings-checkbox-hotkeys-enabled").change(() => sys.onSettingToggled());
 			$("#settings-checkbox-hotkeys-numpad").change(() => sys.onSettingToggled());
+			$("#language-dropdown").change(() => sys.onLanguageSelected());
 
             let languageOptions = "";
+            let numLanguageOptions = 0;
             for (var key in GameGlobals.textLoader.textSources) {
                 if (key == "default") continue;
                 let source = GameGlobals.textLoader.textSources[key];
-                languageOptions += "<option value='" + key + "' id='language-dropdown-option-" + key + "'>" + source.name + "</option>";
+                if (source.isDebugOnly && !GameConstants.isDebugVersion) continue;
+                let lang = key.split("_")[0].toLowerCase();
+                languageOptions += "<option value='" + key + "' id='language-dropdown-option-" + key + "' lang='" + lang + "'>" + source.name + "</option>";
+                numLanguageOptions++;
             }
 
             $("#language-dropdown").append(languageOptions);
+
+            // only show language selection if there is something to choose from
+            this.showLanguageSelection = numLanguageOptions > 1;
         },
 
         loadMetaMessages: function () {
@@ -84,7 +93,7 @@ define([
         showMetaMessage: function (message) {
             let text = message.text;
             if (!text) return;
-            GameGlobals.uiFunctions.showInfoPopup("System Message", text, "Continue");
+            GameGlobals.uiFunctions.showInfoPopup(Text.t("ui.meta.system_message_popup_title"), text, Text.t("ui.common.continue_button_label"));
         },
 
         refreshSettingsPopup: function () {
@@ -101,6 +110,7 @@ define([
             $("#settings-checkbox-hotkeys-numpad").parent().toggleClass("dimmed", !GameGlobals.gameState.settings.hotkeysEnabled);
             
             GameGlobals.uiFunctions.toggle($("#language-selection"), this.showLanguageSelection);
+            $("#language-dropdown").val(this.getCurrentLanguage());
         },
         
         updateHotkeyList: function () {
@@ -154,10 +164,20 @@ define([
             }
         },
 
+        getCurrentLanguage: function () {
+            let language = GameGlobals.metaState.settings ? GameGlobals.metaState.settings.language : null;
+            return GameGlobals.textLoader.isSupportedLanguage(language) && language != "default" ? language : "EN_GB";
+        },
+
         getSelectedValidLanguage: function () {
             if (!this.showLanguageSelection) return null;
             let language = $("#language-dropdown").val();
             return GameGlobals.textLoader.isSupportedLanguage(language) ? language : null;
+        },
+
+        onLanguageSelected: function () {
+            this.saveSettings();
+            GlobalSignals.settingsChangedSignal.dispatch();
         },
 
         onSettingToggled: function () {

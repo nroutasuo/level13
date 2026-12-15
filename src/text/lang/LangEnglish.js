@@ -4,6 +4,8 @@
 define(function () {
 	var English = {
 
+		code: "en",
+
 		getIndefiniteArticle: function (word) {
 			word = word.replaceAll("|", "");
 			

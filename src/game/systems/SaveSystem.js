@@ -29,6 +29,7 @@ define([
 			this.lastDefaultSaveTimestamp = new Date().getTime();
 			GlobalSignals.add(this, GlobalSignals.saveGameSignal, this.onSaveGameSignal);
 			GlobalSignals.add(this, GlobalSignals.restartGameSignal, this.onRestart);
+			GlobalSignals.add(this, GlobalSignals.settingsChangedSignal, this.onSettingsChanged);
 		},
 
 		removeFromEngine: function (engine) {
@@ -271,6 +272,11 @@ define([
 				result.push("save");
 			}
 			return result;
+		},
+
+		onSettingsChanged: function () {
+			// meta settings (such as language) should persist even if the game itself hasn't been saved yet
+			this.saveMetaState();
 		},
 
 		onSaveGameSignal: function (slotID, isPlayerInitiated) {

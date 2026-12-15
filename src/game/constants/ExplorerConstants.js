@@ -1,4 +1,5 @@
 define(['ash',
+	'text/Text',
 	'utils/ArrayUtils',
 	'utils/MathUtils',
 	'game/vos/ExplorerVO',
@@ -7,6 +8,7 @@ define(['ash',
 	'game/constants/ItemConstants',
 	'game/constants/WorldConstants'
 ], function (Ash,
+	Text,
 	ArrayUtils,
 	MathUtils,
 	ExplorerVO,
@@ -857,10 +859,10 @@ define(['ash',
 		},
 		
 		getPronoun: function (explorer) {
-			if (this.isAnimal(explorer.abilityType)) return "it";
-			if (explorer.gender == CultureConstants.genders.FEMALE) return "she";
-			if (explorer.gender == CultureConstants.genders.MALE) return "he";
-			return "they";
+			if (this.isAnimal(explorer.abilityType)) return Text.t("ui.party.explorer_pronoun_animal");
+			if (explorer.gender == CultureConstants.genders.FEMALE) return Text.t("ui.party.explorer_pronoun_female");
+			if (explorer.gender == CultureConstants.genders.MALE) return Text.t("ui.party.explorer_pronoun_male");
+			return Text.t("ui.party.explorer_pronoun_neutral");
 		},
 		
 		getAbilityLevel: function (explorer, abilityType) {

@@ -168,13 +168,13 @@ define([
 
             if (injuryRiskMax > 0 || inventoryRiskMax > 0 || fightRiskMax > 0) {
                 if (content.length > 0 || enabledContent.length) enabledContent += "<hr/>";
-                let inventoryRiskLabel = action === "despair" ? "drop items" : "drop item";
+                let inventoryRiskLabel = action === "despair" ? Text.t("ui.action.risk_lose_items_label") : Text.t("ui.action.risk_lose_item_label");
                 if (injuryRiskMax > 0)
-                    enabledContent += "<span class='action-risk action-risk-injury warning'>injury: <span class='action-risk-value'></span>%</span>";
+                    enabledContent += "<span class='action-risk action-risk-injury warning'>" + Text.t("ui.action.risk_injury_label") + ": <span class='action-risk-value'></span>%</span>";
                 if (inventoryRiskMax > 0)
                     enabledContent += "<span class='action-risk action-risk-inventory warning'>" + inventoryRiskLabel + ": <span class='action-risk-value'></span>%</span>";
                 if (fightRiskMax > 0)
-                    enabledContent += "<span class='action-risk action-risk-fight warning'>fight: <span class='action-risk-value'></span>%</span>";
+                    enabledContent += "<span class='action-risk action-risk-fight warning'>" + Text.t("ui.action.risk_fight_label") + ": <span class='action-risk-value'></span>%</span>";
                 hasContent = true;
             }
 
