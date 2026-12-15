@@ -315,7 +315,7 @@ define([
 			for (let i in namedKeys) ignoredKeys.push(namedKeys[i].key);
 			let diff = ObjectUtils.diff(sectorTemplateVO, resultSectorTemplateVO, { ignoredKeys: ignoredKeys });
 			for (let key in diff.byKey) {
-				result.push({ level: level, type: this.CHANGE_TYPE_GENERIC, detail: "sector property " + key + " changed at" + sectorVO.position });
+				result.push({ level: level, type: this.CHANGE_TYPE_GENERIC, detail: "sector property " + key + " changed at " + sectorVO.position });
 			}
 
 			// - added or removed locales

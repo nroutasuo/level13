@@ -1093,8 +1093,9 @@ define([
 				score -= levelVO.getNeighbourCount(sectorVO.position.sectorX, sectorVO.position.sectorY);
 				if (pair) {
 					let distanceToPair = PositionConstants.getDistanceTo(sectorVO.position, pair.position);
+					score += distanceToPair;
 					let pathToPair = WorldCreatorRandom.findPath(worldVO, sectorVO.position, pair.position);
-					score += pathToPair.length / distanceToPair * 5; 
+					score += pathToPair.length / distanceToPair * 5;
 					if (sectorVO.position.sectorX == pair.position.sectorX) score++;
 					if (sectorVO.position.sectorY == pair.position.sectorY) score++;
 					if (sectorVO.stage == pair.stage) score++;

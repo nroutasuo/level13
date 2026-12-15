@@ -828,7 +828,7 @@ define([
 			let firstSunlitCampOrdinal = 2;
 
 			let minSunlitPercentage = 0;
-			if (levelVO.campOrdinal == firstSunlitCampOrdinal && levelVO.isCampable) minSunlitPercentage = 0.02;
+			if (levelVO.campOrdinal > firstSunlitCampOrdinal && levelVO.isCampable) minSunlitPercentage = 0.02;
 			if (levelVO.level == worldVO.topLevel) minSunlitPercentage = 0.9;
 
 			let maxSunlitPercentage = 0.2;
