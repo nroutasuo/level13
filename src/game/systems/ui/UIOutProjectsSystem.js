@@ -311,7 +311,7 @@ define([
 			}
 			
 			if (project.action) {
-				if (project.action.startsWith("clear_debris_e") || project.action == "bridge_gap" || project.action.startsWith("clear_explosives")) {
+				if (project.action.startsWith("clear_debris") || project.action == "bridge_gap" || project.action.startsWith("clear_explosives")) {
 					let neighbourPosition = PositionConstants.getPositionOnPath(project.position.getPosition(), project.direction, 1);
 					let neighbourLocation = neighbourPosition.getInGameFormat();
 					info = "between " + location + " and " + neighbourLocation + levelText;
