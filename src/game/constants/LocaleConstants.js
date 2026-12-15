@@ -45,7 +45,7 @@ define(['ash', 'utils/MathUtils', 'game/constants/PlayerStatConstants'], functio
 				case localeTypes.restaurant: difficulty = 0.25; break;
 				case localeTypes.seedDepot: difficulty = 0.6; break;
 				case localeTypes.shelter: difficulty = 0.15; break;
-				case localeTypes.shortcut: difficulty = 0; break;
+				case localeTypes.shortcut: return PlayerStatConstants.SHORTCUT_LOCALE_STAMINA_COST;
 				case localeTypes.spaceFactory: difficulty = 1; break;
 				case localeTypes.store: difficulty = 0.3; break;
 				case localeTypes.tradingpartner: difficulty = 0.15; break;
