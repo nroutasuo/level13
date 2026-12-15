@@ -1,4 +1,4 @@
-define(['ash', 'game/vos/PositionVO'], function (Ash, PositionVO) {
+define(['ash', 'text/Text', 'game/vos/PositionVO'], function (Ash, Text, PositionVO) {
 
 	var PositionConstants = {
 	
@@ -503,6 +503,17 @@ define(['ash', 'game/vos/PositionVO'], function (Ash, PositionVO) {
 			return "unknown";
 		},
 		
+		// translated direction name for display (getDirectionName is used for internal ids and English-only templates)
+		getDirectionDisplayName: function (direction, short) {
+			let key = this.getDirectionTextKey(direction, short);
+			if (key) return Text.t(key);
+			switch (direction) {
+				case this.DIRECTION_UP: return Text.t(short ? "ui.map.direction_up_name_short" : "ui.map.direction_up_name");
+				case this.DIRECTION_DOWN: return Text.t(short ? "ui.map.direction_down_name_short" : "ui.map.direction_down_name");
+			}
+			return this.getDirectionName(direction, short);
+		},
+
 		getDirectionTextKey: function (direction, short) {
 			let key = null;
 

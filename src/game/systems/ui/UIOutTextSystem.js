@@ -27,6 +27,8 @@ define([
 		},
 
 		updateTexts: function () {
+			// so that screen readers use the right pronunciation
+			document.documentElement.lang = Text.getLanguageCode();
 			GameGlobals.uiFunctions.updateTexts();
 		},
 

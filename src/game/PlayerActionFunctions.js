@@ -1058,7 +1058,7 @@ define(['ash',
 				sequenceSteps.push({ id: "result", type: "custom", f: options.successCallback });
 			
 			if (options.outroLogKey) 
-				sequenceSteps.push({ id: "log", type: "log", textKey: options.outroLogKey, textParams: { name: localeNameShort } });
+				sequenceSteps.push({ id: "log", type: "log", textKey: options.outroLogKey, textParams: { name: localeNameShort, nameWithArticle: Text.addArticle(localeName) } });
 
 			return sequenceSteps;
 		},
@@ -1252,7 +1252,7 @@ define(['ash',
 		},
 
 		getLocaleLogKey: function (localeVO, localeName, isScouted) {
-			let result = "Scouted " +  Text.addArticle(localeName);
+			let result = "ui.log.scouted_locale_message";
 
 			if (localeVO.type == localeTypes.shortcut) {
 				if (isScouted) {
