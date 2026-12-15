@@ -36,14 +36,15 @@ define(function () {
 				}
 				// 2nd pass: replace standard vars (may depend on the result of the 1st pass)
 				for (let i = 0; i < vars.length; i++) {
-					var v = vars[i].substring(1, vars[i].length - 1);
+					let vRaw = vars[i];
+					let v = vRaw.substring(1, vRaw.length - 1);
 					if (!this.isPredefinedVar(v)) continue;
 					if (!replacedVars[v]) replacedVars[v] = 0;
 					var var_ordinal = replacedVars[v] || 0;
 					var word_ordinal = this.getWordOrdinal(v, var_ordinal, result);
 					var replacement = this.getPredefinedParam(v, word_ordinal, result);
 					if (this.isDebugMode) replacement = this.parametrify(replacement);
-					result = result.replace(vars[i], replacement);
+					result = result.replace(vRaw, replacement);
 					replacedVars[v]++;
 				}
 			}
