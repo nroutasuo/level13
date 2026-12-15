@@ -6,8 +6,9 @@ define([
 	'game/constants/GameConstants',
 	'text/Text',
 	'text/TextBuilder',
-	'text/lang/LangEnglish'
-], function (module, jQuery, ConsoleLogger, Level13, GameConstants, Text, TextBuilder, LangEnglish) {
+	'text/lang/LangEnglish',
+	'text/lang/LangSpanish'
+], function (module, jQuery, ConsoleLogger, Level13, GameConstants, Text, TextBuilder, LangEnglish, LangSpanish) {
 	'use strict';
 
 	function Level13App() {
@@ -54,6 +55,7 @@ define([
 			Text.isDebugMode = config.isDebugVersion;
 			Text.language = LangEnglish;
 			Text.defaultLanguageUtil = LangEnglish;
+			Text.registerLanguageUtil("ES_ES", LangSpanish);
 			TextBuilder.isDebugMode = config.isDebugVersion;
 			TextBuilder.language = LangEnglish;
 
