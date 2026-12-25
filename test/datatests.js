@@ -13,7 +13,7 @@
 		urlArgs: "bust=" + (new Date()).getTime(),
 	});
 
-	require([ "test/DialogueDataTests", "test/TextStyleDataTests" ], function () {
+	require([ "test/DialogueDataTests", "test/TextStyleDataTests", "test/ItemsComponentTests" ], function () {
 		QUnit.start();
 	});
 }());

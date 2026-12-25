@@ -191,16 +191,20 @@ function (Ash, ItemVO, ItemConstants) {
 				let bestItem = null;
 				let bestItemBonus = 0;
 				let bestItemTiebreakerBonus = 0;
+				let bestItemTotalBonus = 0;
 				for (let i = 0; i < this.items[key].length; i++) {
 					let item = this.items[key][i];
 					if (!item.equippable) continue;
 					if (!includeNotCarried && !item.carried) continue;
 					let itemBonus = ItemConstants.getItemBonusComparisonValue(item, itemBonusType);
 					let tiebreakerBonus = defaultBonusType ? ItemConstants.getItemBonusComparisonValue(item, defaultBonusType) : ItemConstants.getItemBonusComparisonValue(item);
-					if (itemBonus > bestItemBonus || (itemBonus == bestItemBonus && tiebreakerBonus > bestItemTiebreakerBonus)) {
+					let totalBonus = ItemConstants.getItemBonusComparisonValue(item);
+					let isBetterTie = tiebreakerBonus > bestItemTiebreakerBonus || (bestItem != null && tiebreakerBonus == bestItemTiebreakerBonus && totalBonus > bestItemTotalBonus);
+					if (itemBonus > bestItemBonus || (itemBonus == bestItemBonus && isBetterTie)) {
 						bestItem = item;
 						bestItemBonus = itemBonus;
 						bestItemTiebreakerBonus = tiebreakerBonus;
+						bestItemTotalBonus = totalBonus;
 					}
 				}
 				
